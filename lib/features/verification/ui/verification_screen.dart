@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:intl/intl.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:url_launcher/url_launcher.dart';
 
 import '../../../app/theme/tokens.dart';
 import '../../../core/api/api_error.dart';
@@ -326,7 +327,7 @@ class _WizardState extends ConsumerState<_Wizard> {
       switch (step) {
         0 => _RegistrationStep(v: v, dp: widget.dp),
         1 => _DegreesStep(v: v, dp: widget.dp),
-        2 => const _IdentityStep(),
+        2 => _IdentityStep(v: v),
         _ => _ReviewStep(v: v, onEdit: go),
       },
       if (step < 3) ...[
@@ -789,19 +790,39 @@ class _QualFormState extends ConsumerState<_QualForm> {
 
 // Step 3 ──────────────────────────────────────────────────────────
 
-class _IdentityStep extends StatelessWidget {
-  const _IdentityStep();
+class _IdentityStep extends ConsumerWidget {
+  const _IdentityStep({required this.v});
+  final VerificationState v;
   @override
-  Widget build(BuildContext context) => Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-        _heading("Confirm it's you",
-            'A quick selfie check matched to your ID protects patients, and you, from someone pretending to be you.'),
-        // Production runs KYC_PROVIDER=manual. If Persona is ever switched on, this step needs its hosted
-        // page and an app link back (BLOCKERS.md).
+  Widget build(BuildContext context, WidgetRef ref) {
+    final n = ref.read(verificationProvider.notifier);
+    return Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+      _heading("Confirm it's you",
+          'A quick selfie check matched to your ID protects patients, and you, from someone pretending to be you.'),
+      if (v.identityManual)
+        // Production: KYC_PROVIDER=manual.
         const Notice(
           "Nothing to do here: our team confirms your identity by hand when they review your documents. If we need "
           "anything else, we'll ask you here and by email.",
-        ),
-      ]);
+        )
+      else ...[
+        // An automatic provider (Persona, or "log" in development). Its page returns to the web, so
+        // the dentist comes back here and checks again (BLOCKERS.md: app links).
+        if (v.identityTestMode) const Notice('Test mode: the identity check passes at once.', color: T.warning, icon: 'alert'),
+        for (final r in stepReqs(v, 2)) _ReqLine(done: r.done, label: r.label),
+        if (!v.done('identity') && v.canEdit) ...[
+          const Gap(8),
+          _Action('Start identity check', busy: 'Starting…', run: () async {
+            final url = await n.startIdentity();
+            await launchUrl(Uri.parse(url), mode: LaunchMode.externalApplication);
+          }),
+          const Gap(8),
+          _Action("I've finished: check again", busy: 'Checking…', run: n.refreshIdentity),
+          Text('${v.identityAttemptsLeft} attempts left.', style: T.small),
+        ],
+      ],
+    ]);
+  }
 }
 
 // Step 4 ──────────────────────────────────────────────────────────

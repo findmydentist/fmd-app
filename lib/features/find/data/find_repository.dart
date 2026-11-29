@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../core/models/json.dart';
@@ -11,6 +13,10 @@ const emptySearch = (q: '', specialty: null, treatment: null, language: null, so
 
 /// GET /providers. The order is the server's: never sorted, filtered or re-ranked here.
 final searchProvider = FutureProvider.autoDispose.family<ProviderSearch, SearchParams>((ref, s) async {
+  // Back from a profile shows the same page without a new search; dropped after 5 minutes.
+  final link = ref.keepAlive();
+  final timer = Timer(const Duration(minutes: 5), link.close);
+  ref.onDispose(timer.cancel);
   final r = await ref.read(apiProvider).get<J>('/providers', query: {
     'q': s.q,
     'specialty': s.specialty,
@@ -19,7 +25,6 @@ final searchProvider = FutureProvider.autoDispose.family<ProviderSearch, SearchP
     'sort': s.sort,
     'page': s.page,
   });
-  ref.keepAlive(); // back from a profile shows the same page without a new search
   return ProviderSearch.fromJson(r);
 });
 

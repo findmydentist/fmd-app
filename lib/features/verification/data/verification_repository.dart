@@ -48,5 +48,10 @@ class VerificationNotifier extends AsyncNotifier<VerificationState> {
 
   Future<void> removeDocument(String id) => _set(ref.read(apiProvider).delete<J>('/me/verification/documents/$id'));
 
+  /// Only when an automatic identity provider is on (never in production: KYC_PROVIDER=manual).
+  Future<String> startIdentity() async =>
+      (await ref.read(apiProvider).post<J>('/me/verification/identity'))['url'] as String;
+  Future<void> refreshIdentity() => _set(ref.read(apiProvider).post<J>('/me/verification/identity/refresh'));
+
   Future<void> submit() => _set(ref.read(apiProvider).post<J>('/me/verification/submit', {'consent': true}));
 }
