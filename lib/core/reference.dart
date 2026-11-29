@@ -31,7 +31,7 @@ final treatmentsProvider = FutureProvider<List<Treatment>>((ref) async => [
 
 /// Language search is the server's (`/reference/languages?q=`): same order as the web.
 final languageSearchProvider = FutureProvider.family<List<J>, String>((ref, q) async =>
-    (await ref.read(apiProvider).get<List<dynamic>>('/reference/languages', query: {'q': q, 'limit': 20})).cast<J>());
+    (await ref.read(apiProvider).get<List<dynamic>>('/reference/languages', query: {'q': q, 'limit': q.isEmpty ? 50 : 20})).cast<J>());
 
 final collegeSearchProvider = FutureProvider.family<List<String>, String>((ref, q) async =>
     q.trim().length < 2
