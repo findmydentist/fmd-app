@@ -18,6 +18,7 @@ import '../features/find/ui/find_screen.dart';
 import '../features/find/ui/how_screen.dart';
 import '../features/find/ui/profile_screen.dart';
 import '../features/home/home_screen.dart';
+import '../features/notifications/ui/notifications_screen.dart';
 import '../features/records/ui/clinic_shared_screen.dart';
 import '../features/records/ui/record_screen.dart';
 import '../features/records/ui/records_screen.dart';
@@ -131,6 +132,7 @@ final routerProvider = Provider<GoRouter>((ref) {
       r('/clinic', (_) => const ClinicGate()),
       r('/record/:id', (s) => RecordScreen(s.pathParameters['id']!)),
       r('/clinic-shared', (_) => const ClinicSharedScreen()),
+      r('/notifications', (_) => const NotificationsScreen()),
       r('/clinic-patient/:id', (s) => PatientScreen(s.pathParameters['id']!)),
       r('/clinic/email', (_) => const ClinicEmailGate()),
       r('/clinic/register', (_) => const RegisterClinicScreen()),

@@ -15,6 +15,7 @@ import '../../rules/rules.dart' as rules;
 import 'demo_data.dart';
 
 part 'demo_clinic_ops.dart';
+part 'demo_notifications.dart';
 part 'demo_records.dart';
 
 /// The demo's answer: status, JSON body (or raw bytes), cookies to set.
@@ -157,6 +158,15 @@ class DemoBackend implements HttpClientAdapter {
   List<String> _startSession(J user, String method, RequestOptions o) {
     _sessions.remove(_cookie(o, 'fmd_access')); // signing in again replaces this device's session
     final sid = _id('s');
+    if (method != 'signup') {
+      _notify(
+        user['id'],
+        'security',
+        'New sign-in to your account',
+        "If this wasn't you, change your password and sign out other devices.",
+        '/account?tab=security',
+      );
+    }
     _sessions[sid] = {
       'user_id': user['id'],
       'created_at': _now(),
@@ -349,6 +359,7 @@ class DemoBackend implements HttpClientAdapter {
     final age = DateTime.now().difference(DateTime.parse(c['submitted_at'] as String)).inSeconds;
     if (c['status'] == 'submitted' && age >= 20) c['status'] = 'in_review';
     if (c['status'] == 'in_review' && age >= 60) {
+      _notify(a['id'], 'verification', 'You\'re verified', 'Patients can now see your registration badge.', '/verify');
       final dp = a['dentist_profile'] as J;
       c
         ..['status'] = 'approved'
@@ -769,6 +780,7 @@ class DemoBackend implements HttpClientAdapter {
         'created_at': _now(),
       };
       _appointmentList.add(a);
+      _notifyBooking(a, 'New appointment request', 'A patient asked for a time on FMD');
       return _Res(201, read(a));
     }
     if (m == 'POST' && seg.length == 2 && seg[1] == 'reschedule') {
@@ -779,6 +791,7 @@ class DemoBackend implements HttpClientAdapter {
           .any((d) => d['date'] == b['date'] && (d['slots'] as List).contains(b['time']));
       if (!open) _conflict("That time isn't open any more. Please pick another.");
       a.addAll({'date': b['date'], 'time': b['time'], 'status': 'requested', 'created_at': _now()});
+      _notifyBooking(a, 'A patient moved their appointment', 'Please confirm the new time');
       return _Res(200, read(a));
     }
     if (m == 'POST' && seg.length == 2 && seg[1] == 'cancel') {
@@ -786,6 +799,7 @@ class DemoBackend implements HttpClientAdapter {
       if (a == null) _notFound('Appointment not found');
       if (a['status'] == 'cancelled') _conflict('This appointment is already cancelled.');
       a['status'] = 'cancelled';
+      _notifyBooking(a, 'A patient cancelled', 'The time is free again');
       return _Res(200, read(a));
     }
     _notFound('Not Found');
@@ -1078,6 +1092,14 @@ class DemoBackend implements HttpClientAdapter {
             ..['email'] = email
             ..['email_verified'] = false;
         }
+        _notifyClinic(
+          found.clinic,
+          'clinic',
+          'An invite was accepted',
+          '${me['full_name']} joined',
+          '/clinic/staff',
+          roles: ['owner'],
+        );
         members.add({'user_id': me['id'], 'role': found.invite['role'], 'status': 'active', 'created_at': _now()});
         (found.clinic['invitations'] as List).remove(found.invite);
         return _Res(200, {'clinic_id': found.clinic['id'], 'role': found.invite['role']});
@@ -1311,6 +1333,13 @@ class DemoBackend implements HttpClientAdapter {
         if (b['current_password'] != (me['password'] ?? _password)) _unauth('Enter your current password to continue.');
         if (_passwordProblem(b['new_password'] as String?) case final pw?) _invalid(pw);
         me['password'] = b['new_password'];
+        _notify(
+          me['id'],
+          'security',
+          'Your password was changed',
+          'Other devices were signed out.',
+          '/account?tab=security',
+        );
         final current = _cookie(o, 'fmd_access');
         _sessions.removeWhere((sid, s) => (s as J)['user_id'] == me['id'] && sid != current);
         return _Res(204);
@@ -1485,6 +1514,7 @@ class DemoBackend implements HttpClientAdapter {
       return _Res(200, _dentistRead(me));
     }
 
+    if (seg.length >= 2 && seg[1] == 'notifications') return _notificationRoutes(m, seg.skip(2).toList(), b, me);
     if (seg.length >= 2 && seg[1] == 'records') return _recordRoutes(m, seg.skip(2).toList(), q, me, o);
     if (seg.length >= 2 && seg[1] == 'shares') return _shareRoutes(m, seg.skip(2).toList(), b, me);
     if (seg.length >= 2 && seg[1] == 'appointments') return _appointmentRoutes(m, seg.skip(2).toList(), b, me);
@@ -1632,6 +1662,13 @@ class DemoBackend implements HttpClientAdapter {
           if (!r.done) r.label,
       ];
       if (missing.isNotEmpty) _conflict('Still needed: ${missing.join(', ')}');
+      _notify(
+        me['id'],
+        'verification',
+        'Verification submitted',
+        'Our team usually finishes within 2 working days.',
+        '/verify',
+      );
       c.addAll({
         'status': 'submitted',
         'submitted_at': _now(),

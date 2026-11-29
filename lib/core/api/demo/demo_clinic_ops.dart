@@ -201,6 +201,16 @@ extension DemoClinicOps on DemoBackend {
           final fmd = _appointments.where((x) => x['id'] == id).firstOrNull;
           // An FMD booking is the patient's own record too: they see the new status.
           fmd != null ? fmd['status'] = status : (ops['status'] as J)[id] = status;
+          if (fmd != null) {
+            final text = const {
+              'confirmed': 'Your appointment is confirmed',
+              'cancelled': 'The clinic cancelled your appointment',
+              'checked_in': "You're checked in",
+              'no_show': 'Your appointment was marked missed',
+              'completed': 'Your visit is complete',
+            }[status]!;
+            _notify(fmd['user_id'], 'appointments', text, clinic['name'] as String, '/appointments');
+          }
           return _Res(200, {'ok': true});
         }
       case 'patients':

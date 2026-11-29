@@ -19,6 +19,7 @@ import '../../auth/ui/auth_screens.dart' show fillOut;
 import '../../booking/ui/schedule_editor.dart';
 import '../../clinic_ops/data/ops_repository.dart';
 import '../../clinic_ops/ui/ops_screens.dart';
+import '../../notifications/ui/notifications_screen.dart';
 import '../data/clinic_repository.dart';
 
 class _Product extends StatelessWidget {
@@ -332,6 +333,7 @@ class ClinicHomeScreen extends ConsumerWidget {
           children: [
             Expanded(child: _Product()),
             AppSwitcherButton(),
+            if (Config.demo) ...[SizedBox(width: 8), NotificationBell()],
           ],
         ),
         const Gap(18),

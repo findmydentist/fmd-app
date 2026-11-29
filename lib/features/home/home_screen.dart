@@ -9,6 +9,7 @@ import '../../core/state.dart';
 import '../../core/widgets/scaffolds.dart';
 import '../../core/widgets/ui.dart';
 import '../../shells/app_switcher.dart';
+import '../notifications/ui/notifications_screen.dart';
 import '../verification/data/verification_repository.dart';
 import '../verification/ui/verification_banner.dart';
 
@@ -34,7 +35,13 @@ class HomeScreen extends ConsumerWidget {
         if (dp != null) ref.invalidate(verificationProvider);
       },
       children: [
-        const Align(alignment: Alignment.centerRight, child: AppSwitcherButton()),
+        const Row(
+          mainAxisAlignment: MainAxisAlignment.end,
+          children: [
+            AppSwitcherButton(),
+            if (Config.demo) ...[SizedBox(width: 10), NotificationBell()],
+          ],
+        ),
         const Gap(8),
         const VerificationBanner(),
         const Eyebrow('FMD Main'),

@@ -9,7 +9,7 @@ its backend exists. Ask the backend team for the order; this is a suggestion.
 | 2 | Booking and appointments (patient), clinic locations and timings | Missing | 🟡 Demo only (apis-phase2.md) |
 | 3 | Clinic OS: today, calendar, patients, tasks | Missing | 🟡 Demo only (apis-phase3.md) |
 | 4 | Patient records and sharing (vault, access history) | Missing | 🟡 Demo only (apis-phase4.md) |
-| 5 | Notifications and push | Missing | ⬜ Not started |
+| 5 | Notifications and push | Missing | 🟡 In-app only, demo (apis-phase5.md); no push yet |
 | 6 | Explore (posts, clips, Moments), chat, FMD AI assistant | Missing | ⬜ Not started |
 | 7 | Jobs and consultations, billing, reports, memberships and payments | Missing | ⬜ Not started |
 | 8 | Dental students (FMD Scholar), dental companies | Missing | ⬜ Not started |
@@ -34,6 +34,10 @@ dental chart and files (on the website, not in the app).
 **Phase 4** — private record library with thumbnails and a zoom viewer, upload, share with a dentist or clinic
 for 7 or 30 days, stop at any time, access history; clinics see what is shared with them. Left: real API, secure
 file storage and links, treatment journeys, warranty certificates, export.
+
+**Phase 5** — bell with unread count, inbox, per-category settings, events from bookings, records, verification,
+invites and sign-ins; never any health details. Left: real API, **push** (Firebase/APNs project and backend),
+SMS/email/WhatsApp choices, reminders before visits.
 
 ## Don't copy these from the full draft
 

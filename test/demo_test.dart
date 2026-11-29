@@ -20,6 +20,7 @@ import 'package:fmd_app/features/clinic/data/clinic_repository.dart';
 import 'package:fmd_app/features/clinic_ops/data/ops_repository.dart';
 import 'package:fmd_app/features/dentist_profile/data/dentist_profile_repository.dart';
 import 'package:fmd_app/features/find/data/find_repository.dart';
+import 'package:fmd_app/features/notifications/data/notifications_repository.dart';
 import 'package:fmd_app/features/records/data/records_repository.dart';
 import 'package:fmd_app/features/verification/data/verification_repository.dart';
 
@@ -415,6 +416,61 @@ void main() {
     await repo.delete(mine.id);
     expect(await patient.read(recordsProvider.future), hasLength(6));
     keep.close();
+  });
+
+  test('notifications (Phase 5): events notify the right people, no health details, read and preferences', () async {
+    final backend = DemoBackend(data, await DemoDb.open(data), latency: Duration.zero);
+    final patient = await newApp(backend: backend);
+    await signIn(patient, '9000000001');
+    final owner = await newApp(backend: backend);
+    await signIn(owner, '9000000003');
+    final desk = await newApp(backend: backend);
+    await signIn(desk, '9000000009');
+    Future<List<J>> inbox(ProviderContainer app) async =>
+        objs(await app.read(apiProvider).get<List<dynamic>>('/me/notifications'));
+    List<String> titles(List<J> list) => [for (final n in list) n['title'] as String];
+
+    expect(titles(await inbox(patient)), ['New sign-in to your account']);
+    final dentistId = owner.read(sessionProvider).value!.dentistProfile!.publicId;
+    final slot = patient.listen(slotsProvider(dentistId), (_, _) {});
+    final day = (await patient.read(slotsProvider(dentistId).future)).last;
+    final booked = await patient
+        .read(bookingRepoProvider)
+        .book(publicId: dentistId, date: day.date, time: day.slots.first, reason: 'cleaning', note: 'my gums hurt');
+    slot.close();
+    for (final staff in [owner, desk]) {
+      expect(titles(await inbox(staff)).first, 'New appointment request');
+    }
+    await owner.read(apiProvider).patch<J>('/clinics/smile-studio/appointments/${booked.id}?date=${booked.date}', {
+      'status': 'confirmed',
+    });
+    expect(titles(await inbox(patient)).first, 'Your appointment is confirmed');
+
+    await patient.read(apiProvider).post<J>('/me/shares', {
+      'recipient_kind': 'clinic',
+      'recipient_id': 'smile-studio',
+      'recipient_name': 'Smile Studio',
+      'record_ids': ['rec-xray'],
+      'days': 7,
+    });
+    expect(titles(await inbox(owner)).first, 'A patient shared records with you');
+    expect(titles(await inbox(desk)), isNot(contains('A patient shared records with you')));
+    // Nothing about health: no record titles, visit reasons or notes anywhere.
+    final all = [...await inbox(patient), ...await inbox(owner), ...await inbox(desk)];
+    expect(
+      all.map((n) => '${n['title']} ${n['body']}').join(' ').toLowerCase(),
+      isNot(anyOf(contains('x-ray'), contains('gums'), contains('cleaning'))),
+    );
+
+    final repo = patient.read(notificationsRepoProvider);
+    await repo.markRead();
+    expect((await inbox(patient)).every((n) => n['read'] == true), isTrue);
+    await repo.setPreference('appointments', false);
+    final before = (await inbox(patient)).length;
+    await owner.read(apiProvider).patch<J>('/clinics/smile-studio/appointments/${booked.id}?date=${booked.date}', {
+      'status': 'checked_in',
+    });
+    expect((await inbox(patient)).length, before);
   });
 
   test('state persists between launches and sign-out ends the session', () async {

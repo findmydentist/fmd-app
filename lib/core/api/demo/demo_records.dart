@@ -158,6 +158,19 @@ extension DemoRecords on DemoBackend {
         'revoked_at': null,
       };
       shares.add(s);
+      final target = s['recipient_kind'] == 'clinic'
+          ? _clinics.where((c) => c['id'] == s['recipient_id']).firstOrNull
+          : _clinicOfDentist(s['recipient_id'] as String);
+      if (target != null) {
+        _notifyClinic(
+          target,
+          'records',
+          'A patient shared records with you',
+          '${me['full_name']}',
+          '/clinic-shared',
+          roles: ['owner', 'dentist'],
+        );
+      }
       for (final id in ids) {
         _logAccess(vault, id, 'You', 'shared with ${to['name']}');
       }
@@ -214,6 +227,13 @@ extension DemoRecords on DemoBackend {
       }
       final r = objs(found.$2['records']).firstWhere((r) => r['id'] == seg[2]);
       _logAccess(found.$2, seg[2], '${me['full_name']} (${clinic['name']})', 'viewed');
+      _notify(
+        found.$1['id'],
+        'records',
+        'A record you shared was opened',
+        clinic['name'] as String,
+        '/record/${seg[2]}',
+      );
       return _Res(200, await _recordBytes(r));
     }
     _notFound('Not Found');
