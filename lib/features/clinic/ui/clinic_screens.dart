@@ -118,8 +118,9 @@ class _ClinicFormState extends ConsumerState<_ClinicForm> {
     if (gstin.isNotEmpty && !RegExp(r'^[0-9]{2}[A-Za-z0-9]{13}$').hasMatch(gstin)) {
       return setState(() => _error = 'Please match the requested format: 15-character GSTIN, e.g. 23ABCDE1234F1Z5.');
     }
-    if (email.isNotEmpty && rules.emailProblem(email) != null)
+    if (email.isNotEmpty && rules.emailProblem(email) != null) {
       return setState(() => _error = rules.emailProblem(email));
+    }
     final problem = rules.phoneProblem(_phone.text);
     if (problem != null) return setState(() => _error = problem);
     final body = <String, dynamic>{

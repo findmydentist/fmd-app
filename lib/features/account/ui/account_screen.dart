@@ -257,8 +257,9 @@ class _ProfilePhotoRowState extends ConsumerState<ProfilePhotoRow> {
     final file = await ImagePicker().pickImage(source: source, maxWidth: 2048, maxHeight: 2048);
     if (file == null) return;
     final name = file.name.toLowerCase();
-    if (!RegExp(r'\.(jpe?g|png|webp)$').hasMatch(name))
+    if (!RegExp(r'\.(jpe?g|png|webp)$').hasMatch(name)) {
       return setState(() => _error = 'Choose a photo (JPG, PNG or WebP).');
+    }
     final bytes = await file.readAsBytes();
     if (bytes.length > 10 * 1024 * 1024) return setState(() => _error = 'That photo is over 10 MB. Try a smaller one.');
     setState(() {
