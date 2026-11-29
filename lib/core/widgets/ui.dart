@@ -256,7 +256,7 @@ class Field extends StatelessWidget {
     return Padding(
       padding: const EdgeInsets.only(bottom: 14),
       child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-        FieldLabel(label, optional: optional),
+        if (label.isNotEmpty) FieldLabel(label, optional: optional),
         input,
         if (help != null) Padding(padding: const EdgeInsets.only(top: 6), child: Text(help!, style: T.small)),
       ]),
