@@ -169,7 +169,7 @@ void main() {
     var me = app.read(sessionProvider).value!;
     app.read(sessionProvider.notifier).set(await acc.updateDetails({...me.personalDetails, 'gender': 'female'}));
     expect(app.read(sessionProvider).value!.gender, 'female');
-    final bytes = File('data/photos/karthik.jpg').readAsBytesSync();
+    final bytes = File('data/photos/nikhil-joshi.jpg').readAsBytesSync();
     app.read(sessionProvider.notifier).set(await acc.uploadPhoto(bytes, 'p.jpg'));
     final url = app.read(sessionProvider).value!.photoUrl!;
     expect((await app.read(ownPhotoProvider(url).future))!.length, bytes.length);

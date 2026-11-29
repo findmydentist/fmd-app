@@ -12,11 +12,13 @@ response shapes, rules and messages. Nothing leaves the phone.
 | `address.json` | PIN code and location lookups | Same |
 | `reference.json` | Councils, states, countries, specialties, areas, treatments, languages | The backend's `/reference/*` |
 | `languages.json` | Language catalogue for search | Recorded |
-| `photos/` | Dentist photos (test images from the prototype) | `fmd-website/phone_prototype/assets` |
+| `photos/`, `locations.json` | Dentist portraits and clinics | Website portraits (`python3 tool/make_portraits.py`, repeated across dentists) and the backend's test directory |
 
 All people, numbers and registrations are fictitious.
 
 ## Signing in
+
+The **Demo login** button (Welcome and Log in) signs in with one tap. To use the forms instead:
 
 Password for every account: `Demo@1234`. OTP for everything: `123456`.
 

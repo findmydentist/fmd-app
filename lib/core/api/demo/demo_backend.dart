@@ -159,7 +159,7 @@ class DemoBackend implements HttpClientAdapter {
       'created_at': _now(),
       'last_seen_at': _now(),
       'auth_method': method,
-      'ip': '192.168.1.8',
+      'ip': '203.0.113.10', // a documentation address
       'user_agent': '${o.headers['user-agent'] ?? ''}',
     };
     return _sessionCookies(sid);

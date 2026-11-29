@@ -4,7 +4,7 @@ import '../../models/json.dart';
 import '../../rules/rules.dart' as rules;
 
 /// Where the app keeps the demo's changes.
-const demoStateKey = 'fmd_demo_state';
+const demoStateKey = 'fmd_demo_state_v2'; // bump when data/accounts.json changes shape or content
 
 /// Reads one file from data/ (the app uses rootBundle, tests read from disk).
 typedef DemoLoader = Future<String> Function(String path);
