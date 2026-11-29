@@ -1,0 +1,42 @@
+# After Phase 1
+
+The prototype's "Full idea" mode (about 140 screens, 5 roles) is the long-term map. Build each part only when
+its backend exists. Ask the backend team for the order; this is a suggestion.
+
+| Phase | What | Backend today |
+|---|---|---|
+| 1 | Sign-in, account, Find a dentist, dentist verification and profile, Clinic OS basics | **Ready** (03-phase1-screens.md) |
+| 2 | Booking and appointments (patient), clinic locations and timings | Missing |
+| 3 | Clinic OS: today, calendar, patients, tasks | Missing |
+| 4 | Patient records and sharing (vault, access history) | Missing |
+| 5 | Notifications and push | Missing |
+| 6 | Explore (posts, clips, Moments), chat, FMD AI assistant | Missing |
+| 7 | Jobs and consultations, billing, reports, memberships and payments | Missing |
+| 8 | Dental students (FMD Scholar), dental companies | Missing |
+
+## Don't copy these from the full draft
+
+They conflict with backend rules or owner decisions:
+
+- **Sponsored or paid ranking**, "Sponsored placements are capped and labelled", ranking by "clinical rating,
+  distance, live availability". Owner decision: no payment, membership, clicks or popularity in search, ever.
+- **Ratings and reviews** (e.g. "4.0 ★"): no backend, and no decision to have them.
+- **Dentists typing their own specialty** ("Specialty: Oral surgeon"): specialties come only from a verified MDS.
+- **Fees, booking, clinic address on the dentist profile**: not in the backend yet ("Online booking is coming soon").
+- **Instant "blue tick" verification**: verification is a staff review with statuses (02-backend.md).
+- **Five account types at sign-up** (patient, dentist, clinic, student, company): the backend has patient or
+  dentist; clinics are created afterwards; students and companies don't exist.
+- **Authenticator-app two-step**: two-step is by SMS today.
+- **Invites by mobile number**: invites are by email.
+- **Data download / delete account toggles**: not built (planned with India's DPDP Act duties).
+
+## Keep from the full draft
+
+The Draft 01 look, the dock, one account with role switching, the per-role tab ideas, empty/loading/offline
+states, and these product rules:
+
+- Only verified dentists (and later clinic owners and students) post in Explore; patients never post.
+- FMD AI never diagnoses or gives doses; urgent symptoms (swelling of face, jaw, neck, eye; trouble breathing or
+  swallowing; heavy bleeding; knocked-out or broken tooth; accident) lead to a dentist today.
+- Patient–clinician chats say "Not medical advice".
+- Health records are private by default, shared for a limited time, with visible access history.

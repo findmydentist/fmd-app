@@ -1,0 +1,1652 @@
+{
+ "note": "Real responses from main-websie/server @ bef000c, run locally on its own test directory (fictitious dentists). Shapes are exact; values are test data.",
+ "GET /providers?q=bleeding gums (first 2 items)": {
+  "items": [
+   {
+    "public_id": "FMD-D-79635325",
+    "name": "Thomas Varghese",
+    "photo_url": "/api/v1/providers/FMD-D-79635325/photo?v=74567c340c04",
+    "council_name": "Kerala Dental Council",
+    "degrees": [
+     "BDS",
+     "MDS"
+    ],
+    "specialties": [
+     "Periodontology"
+    ],
+    "experience_years": 19,
+    "specialist_years": 16,
+    "languages": [
+     "Malayalam",
+     "English",
+     "Hindi"
+    ],
+    "practice_areas": [
+     "Gum care",
+     "Implant dentistry"
+    ],
+    "new_on_fmd": false,
+    "reasons": [
+     "Verified MDS in Periodontology",
+     "Offers deep cleaning (root planing)",
+     "Practises gum care"
+    ]
+   },
+   {
+    "public_id": "FMD-D-61319997",
+    "name": "Chethan Murthy",
+    "photo_url": "/api/v1/providers/FMD-D-61319997/photo?v=f49a24c0f0a8",
+    "council_name": "Karnataka State Dental Council",
+    "degrees": [
+     "BDS",
+     "MDS"
+    ],
+    "specialties": [
+     "Periodontology"
+    ],
+    "experience_years": 21,
+    "specialist_years": 17,
+    "languages": [
+     "Kannada",
+     "English",
+     "Hindi"
+    ],
+    "practice_areas": [
+     "Gum care",
+     "Implant dentistry"
+    ],
+    "new_on_fmd": false,
+    "reasons": [
+     "Verified MDS in Periodontology",
+     "Offers deep cleaning (root planing)",
+     "Practises gum care"
+    ]
+   }
+  ],
+  "total": 7,
+  "page": 1,
+  "pages": 1,
+  "interpreted_as": [
+   "Gum problems"
+  ],
+  "corrected_query": null,
+  "relax": []
+ },
+ "GET /providers?q=orthodentist (typo corrected, first item)": {
+  "items": [
+   {
+    "public_id": "FMD-D-43667430",
+    "name": "Aishwarya Srinivas",
+    "photo_url": "/api/v1/providers/FMD-D-43667430/photo?v=0c8f89155610",
+    "council_name": "Karnataka State Dental Council",
+    "degrees": [
+     "BDS",
+     "MDS"
+    ],
+    "specialties": [
+     "Orthodontics & Dentofacial Orthopaedics"
+    ],
+    "experience_years": 18,
+    "specialist_years": 13,
+    "languages": [
+     "Kannada",
+     "English",
+     "Tamil",
+     "Hindi"
+    ],
+    "practice_areas": [
+     "Braces and aligners",
+     "Dentistry for children"
+    ],
+    "new_on_fmd": false,
+    "reasons": [
+     "Verified MDS in Orthodontics & Dentofacial Orthopaedics",
+     "Offers metal braces",
+     "Practises braces and aligners"
+    ]
+   }
+  ],
+  "total": 8,
+  "page": 1,
+  "pages": 1,
+  "interpreted_as": [
+   "Orthodontics & Dentofacial Orthopaedics"
+  ],
+  "corrected_query": "orthodontist",
+  "relax": []
+ },
+ "GET /providers?q=hair transplant (nothing found)": {
+  "items": [],
+  "total": 0,
+  "page": 1,
+  "pages": 1,
+  "interpreted_as": [],
+  "corrected_query": null,
+  "relax": [
+   {
+    "drop": "q",
+    "total": 89
+   }
+  ]
+ },
+ "GET /providers/suggest?q=gum": [
+  {
+   "kind": "specialty",
+   "label": "Periodontology",
+   "hint": "gum specialist",
+   "params": {
+    "specialty": "periodontology"
+   },
+   "public_id": null
+  },
+  {
+   "kind": "concern",
+   "label": "Gum problems",
+   "hint": null,
+   "params": {
+    "q": "bleeding gums"
+   },
+   "public_id": null
+  },
+  {
+   "kind": "treatment",
+   "label": "Gum grafting",
+   "hint": null,
+   "params": {
+    "treatment": "gum_grafting"
+   },
+   "public_id": null
+  },
+  {
+   "kind": "treatment",
+   "label": "Gum (flap) surgery",
+   "hint": null,
+   "params": {
+    "treatment": "flap_surgery"
+   },
+   "public_id": null
+  },
+  {
+   "kind": "treatment",
+   "label": "Gum depigmentation",
+   "hint": null,
+   "params": {
+    "treatment": "gum_depigmentation"
+   },
+   "public_id": null
+  },
+  {
+   "kind": "practice_area",
+   "label": "Gum care",
+   "hint": null,
+   "params": {
+    "q": "gum care"
+   },
+   "public_id": null
+  }
+ ],
+ "GET /providers/{public_id}": {
+  "public_id": "FMD-D-79635325",
+  "name": "Thomas Varghese",
+  "has_photo": true,
+  "council_name": "Kerala Dental Council",
+  "registration_no": "KDC-3877",
+  "registration_year": 2007,
+  "degrees": [
+   {
+    "degree": "BDS",
+    "specialty": null,
+    "institute": "Government Dental College, Kozhikode",
+    "year": 2006,
+    "specialty_name": null
+   },
+   {
+    "degree": "MDS",
+    "specialty": "periodontology",
+    "institute": "Government Dental College, Thiruvananthapuram",
+    "year": 2010,
+    "specialty_name": "Periodontology"
+   }
+  ],
+  "specialties": [
+   "Periodontology"
+  ],
+  "experience_years": 19,
+  "specialist_years": 16,
+  "about": "I trained and practised in Kerala before moving to Whitefield in 2018. I treat gum disease and place implants.",
+  "languages": [
+   "Malayalam",
+   "English",
+   "Hindi"
+  ],
+  "practice_areas": [
+   "Gum care",
+   "Implant dentistry"
+  ],
+  "treatments": [
+   "Scaling and polishing (teeth cleaning)",
+   "Deep cleaning (root planing)",
+   "Gum (flap) surgery",
+   "Gum grafting",
+   "Gum depigmentation",
+   "Crown lengthening",
+   "Laser gum treatment",
+   "Bad breath treatment",
+   "Single tooth implant"
+  ],
+  "awards": [],
+  "memberships": [
+   {
+    "id": "01a225da-064e-768d-966b-ad5df90db6c4",
+    "kind": "membership",
+    "code": null,
+    "label": "Indian Society of Periodontology",
+    "title": "Indian Society of Periodontology",
+    "organisation": null,
+    "city": null,
+    "start_year": null,
+    "end_year": null,
+    "hidden_reason": null
+   }
+  ],
+  "experience": [
+   {
+    "id": "01a225da-064e-768d-966b-ad5efd42b55e",
+    "kind": "experience",
+    "code": null,
+    "label": "Assistant Professor, Periodontology",
+    "title": "Assistant Professor, Periodontology",
+    "organisation": "Malabar Institute of Dental Sciences",
+    "city": "Kozhikode",
+    "start_year": 2011,
+    "end_year": 2017,
+    "hidden_reason": null
+   },
+   {
+    "id": "01a225da-064e-768d-966b-ad5fba29b219",
+    "kind": "experience",
+    "code": null,
+    "label": "Consultant Periodontist",
+    "title": "Consultant Periodontist",
+    "organisation": "Greenleaf Gum & Implant Clinic",
+    "city": "Bengaluru",
+    "start_year": 2018,
+    "end_year": null,
+    "hidden_reason": null
+   }
+  ],
+  "photo_url": "/api/v1/providers/FMD-D-79635325/photo?v=74567c340c04"
+ },
+ "GET /providers/FMD-D-12345678 (not listed)": {
+  "__status": 404,
+  "error": {
+   "code": "not_found",
+   "message": "Dentist not found"
+  }
+ },
+ "GET /me/address/pincode/{pin} and /me/address/reverse": {
+  "110001": [
+   200,
+   {
+    "source": "india_post",
+    "postal_code": "110001",
+    "city": "Central Delhi",
+    "state": "DL",
+    "localities": [
+     "Baroda House",
+     "Bengali Market",
+     "Bhagat Singh Market",
+     "Connaught Place",
+     "Constitution House",
+     "Election Commission",
+     "Janpath",
+     "Krishi Bhawan",
+     "Lady Harding Medical College",
+     "New Delhi",
+     "North Avenue",
+     "Parliament House",
+     "Patiala House",
+     "Pragati Maidan",
+     "Pragati Maidan Camp",
+     "Rail Bhawan",
+     "Sansad Marg",
+     "Sansadiya Soudh",
+     "Secretariat North",
+     "Shastri Bhawan",
+     "Supreme Court"
+    ]
+   }
+  ],
+  "400001": [
+   200,
+   {
+    "source": "india_post",
+    "postal_code": "400001",
+    "city": "Mumbai",
+    "state": "MH",
+    "localities": [
+     "Bazargate",
+     "Elephanta Caves Po",
+     "M.P.T.",
+     "Mumbai",
+     "Stock Exchange",
+     "Tajmahal",
+     "Town Hall (Mumbai)"
+    ]
+   }
+  ],
+  "560034": [
+   200,
+   {
+    "source": "india_post",
+    "postal_code": "560034",
+    "city": "Bangalore",
+    "state": "KA",
+    "localities": [
+     "Agara",
+     "Koramangala",
+     "Koramangala I Block",
+     "St. John's Medical College"
+    ]
+   }
+  ],
+  "560038": [
+   200,
+   {
+    "source": "india_post",
+    "postal_code": "560038",
+    "city": "Bangalore",
+    "state": "KA",
+    "localities": [
+     "Indiranagar (Bangalore)"
+    ]
+   }
+  ],
+  "560076": [
+   200,
+   {
+    "source": "india_post",
+    "postal_code": "560076",
+    "city": "Bangalore",
+    "state": "KA",
+    "localities": [
+     "Bannerghatta Road",
+     "Hulimavu",
+     "JP Nagar VIII phase",
+     "Mico Layout",
+     "Mount St Joseph"
+    ]
+   }
+  ],
+  "600001": [
+   200,
+   {
+    "source": "india_post",
+    "postal_code": "600001",
+    "city": "Chennai",
+    "state": "TN",
+    "localities": [
+     "Chennai",
+     "Flower Bazaar",
+     "Govt Stanley Hospital",
+     "MPT AO",
+     "Mannady (Chennai)",
+     "Mint Building",
+     "Sowcarpet"
+    ]
+   }
+  ],
+  "682001": [
+   200,
+   {
+    "source": "india_post",
+    "postal_code": "682001",
+    "city": "Ernakulam",
+    "state": "KL",
+    "localities": [
+     "Kochi"
+    ]
+   }
+  ],
+  "999999": [
+   404,
+   {
+    "error": {
+     "code": "not_found",
+     "message": "We don't know that PIN code. Check it, or fill in the address."
+    }
+   }
+  ],
+  "reverse": [
+   200,
+   {
+    "source": "openstreetmap",
+    "country": "IN",
+    "state": "KA",
+    "city": "Bengaluru",
+    "address_line2": "7th Cross Road, Old Thippasandra, Indiranagar",
+    "postal_code": "560038"
+   }
+  ]
+ },
+ "GET /reference/*": {
+  "councils": [
+   {
+    "code": "AP",
+    "name": "Andhra Pradesh State Dental Council"
+   },
+   {
+    "code": "AR",
+    "name": "Arunachal Pradesh State Dental Council"
+   },
+   {
+    "code": "AS",
+    "name": "Assam Dental Council"
+   },
+   {
+    "code": "BR",
+    "name": "Bihar State Dental Council"
+   },
+   {
+    "code": "CH",
+    "name": "Dental Council of Chandigarh"
+   },
+   {
+    "code": "CG",
+    "name": "Chhattisgarh State Dental Council"
+   },
+   {
+    "code": "DL",
+    "name": "Delhi Dental Council"
+   },
+   {
+    "code": "GA",
+    "name": "Goa Dental Council"
+   },
+   {
+    "code": "GJ",
+    "name": "Gujarat State Dental Council"
+   },
+   {
+    "code": "HR",
+    "name": "Haryana State Dental Council"
+   },
+   {
+    "code": "HP",
+    "name": "Himachal Pradesh State Dental Council"
+   },
+   {
+    "code": "JK",
+    "name": "Jammu & Kashmir Dental Council"
+   },
+   {
+    "code": "JH",
+    "name": "Jharkhand State Dental Council"
+   },
+   {
+    "code": "KA",
+    "name": "Karnataka State Dental Council"
+   },
+   {
+    "code": "KL",
+    "name": "Kerala Dental Council"
+   },
+   {
+    "code": "MP",
+    "name": "Madhya Pradesh State Dental Council"
+   },
+   {
+    "code": "MH",
+    "name": "Maharashtra State Dental Council"
+   },
+   {
+    "code": "MN",
+    "name": "Manipur Dental Council"
+   },
+   {
+    "code": "ML",
+    "name": "Meghalaya Dental Council"
+   },
+   {
+    "code": "MZ",
+    "name": "Mizoram State Registration Tribunal (Dentists)"
+   },
+   {
+    "code": "NL",
+    "name": "Nagaland State Dental Council"
+   },
+   {
+    "code": "OD",
+    "name": "Odisha State Dental Council"
+   },
+   {
+    "code": "PB",
+    "name": "Punjab Dental Council"
+   },
+   {
+    "code": "PY",
+    "name": "Puducherry State Dental Council"
+   },
+   {
+    "code": "RJ",
+    "name": "Rajasthan State Dental Council"
+   },
+   {
+    "code": "SK",
+    "name": "Sikkim Dental Registration Tribunal"
+   },
+   {
+    "code": "TN",
+    "name": "Tamil Nadu Dental Council"
+   },
+   {
+    "code": "TS",
+    "name": "Telangana Dental Council"
+   },
+   {
+    "code": "TR",
+    "name": "Tripura Dental Council"
+   },
+   {
+    "code": "UP",
+    "name": "Uttar Pradesh State Dental Council"
+   },
+   {
+    "code": "UK",
+    "name": "Uttarakhand Dentists Registration Tribunal"
+   },
+   {
+    "code": "WB",
+    "name": "West Bengal Dental Council"
+   }
+  ],
+  "states": [
+   {
+    "code": "AN",
+    "name": "Andaman and Nicobar Islands"
+   },
+   {
+    "code": "AP",
+    "name": "Andhra Pradesh"
+   },
+   {
+    "code": "AR",
+    "name": "Arunachal Pradesh"
+   },
+   {
+    "code": "AS",
+    "name": "Assam"
+   },
+   {
+    "code": "BR",
+    "name": "Bihar"
+   },
+   {
+    "code": "CH",
+    "name": "Chandigarh"
+   },
+   {
+    "code": "CG",
+    "name": "Chhattisgarh"
+   },
+   {
+    "code": "DH",
+    "name": "Dadra and Nagar Haveli and Daman and Diu"
+   },
+   {
+    "code": "DL",
+    "name": "Delhi"
+   },
+   {
+    "code": "GA",
+    "name": "Goa"
+   },
+   {
+    "code": "GJ",
+    "name": "Gujarat"
+   },
+   {
+    "code": "HR",
+    "name": "Haryana"
+   },
+   {
+    "code": "HP",
+    "name": "Himachal Pradesh"
+   },
+   {
+    "code": "JK",
+    "name": "Jammu and Kashmir"
+   },
+   {
+    "code": "JH",
+    "name": "Jharkhand"
+   },
+   {
+    "code": "KA",
+    "name": "Karnataka"
+   },
+   {
+    "code": "KL",
+    "name": "Kerala"
+   },
+   {
+    "code": "LA",
+    "name": "Ladakh"
+   },
+   {
+    "code": "LD",
+    "name": "Lakshadweep"
+   },
+   {
+    "code": "MP",
+    "name": "Madhya Pradesh"
+   },
+   {
+    "code": "MH",
+    "name": "Maharashtra"
+   },
+   {
+    "code": "MN",
+    "name": "Manipur"
+   },
+   {
+    "code": "ML",
+    "name": "Meghalaya"
+   },
+   {
+    "code": "MZ",
+    "name": "Mizoram"
+   },
+   {
+    "code": "NL",
+    "name": "Nagaland"
+   },
+   {
+    "code": "OD",
+    "name": "Odisha"
+   },
+   {
+    "code": "PY",
+    "name": "Puducherry"
+   },
+   {
+    "code": "PB",
+    "name": "Punjab"
+   },
+   {
+    "code": "RJ",
+    "name": "Rajasthan"
+   },
+   {
+    "code": "SK",
+    "name": "Sikkim"
+   },
+   {
+    "code": "TN",
+    "name": "Tamil Nadu"
+   },
+   {
+    "code": "TS",
+    "name": "Telangana"
+   },
+   {
+    "code": "TR",
+    "name": "Tripura"
+   },
+   {
+    "code": "UP",
+    "name": "Uttar Pradesh"
+   },
+   {
+    "code": "UK",
+    "name": "Uttarakhand"
+   },
+   {
+    "code": "WB",
+    "name": "West Bengal"
+   }
+  ],
+  "countries": [
+   "AD",
+   "AE",
+   "AF",
+   "AG",
+   "AI",
+   "AL",
+   "AM",
+   "AO",
+   "AQ",
+   "AR",
+   "AS",
+   "AT",
+   "AU",
+   "AW",
+   "AX",
+   "AZ",
+   "BA",
+   "BB",
+   "BD",
+   "BE",
+   "BF",
+   "BG",
+   "BH",
+   "BI",
+   "BJ",
+   "BL",
+   "BM",
+   "BN",
+   "BO",
+   "BQ",
+   "BR",
+   "BS",
+   "BT",
+   "BV",
+   "BW",
+   "BY",
+   "BZ",
+   "CA",
+   "CC",
+   "CD",
+   "CF",
+   "CG",
+   "CH",
+   "CI",
+   "CK",
+   "CL",
+   "CM",
+   "CN",
+   "CO",
+   "CR",
+   "CU",
+   "CV",
+   "CW",
+   "CX",
+   "CY",
+   "CZ",
+   "DE",
+   "DJ",
+   "DK",
+   "DM",
+   "DO",
+   "DZ",
+   "EC",
+   "EE",
+   "EG",
+   "EH",
+   "ER",
+   "ES",
+   "ET",
+   "FI",
+   "FJ",
+   "FK",
+   "FM",
+   "FO",
+   "FR",
+   "GA",
+   "GB",
+   "GD",
+   "GE",
+   "GF",
+   "GG",
+   "GH",
+   "GI",
+   "GL",
+   "GM",
+   "GN",
+   "GP",
+   "GQ",
+   "GR",
+   "GS",
+   "GT",
+   "GU",
+   "GW",
+   "GY",
+   "HK",
+   "HM",
+   "HN",
+   "HR",
+   "HT",
+   "HU",
+   "ID",
+   "IE",
+   "IL",
+   "IM",
+   "IN",
+   "IO",
+   "IQ",
+   "IR",
+   "IS",
+   "IT",
+   "JE",
+   "JM",
+   "JO",
+   "JP",
+   "KE",
+   "KG",
+   "KH",
+   "KI",
+   "KM",
+   "KN",
+   "KP",
+   "KR",
+   "KW",
+   "KY",
+   "KZ",
+   "LA",
+   "LB",
+   "LC",
+   "LI",
+   "LK",
+   "LR",
+   "LS",
+   "LT",
+   "LU",
+   "LV",
+   "LY",
+   "MA",
+   "MC",
+   "MD",
+   "ME",
+   "MF",
+   "MG",
+   "MH",
+   "MK",
+   "ML",
+   "MM",
+   "MN",
+   "MO",
+   "MP",
+   "MQ",
+   "MR",
+   "MS",
+   "MT",
+   "MU",
+   "MV",
+   "MW",
+   "MX",
+   "MY",
+   "MZ",
+   "NA",
+   "NC",
+   "NE",
+   "NF",
+   "NG",
+   "NI",
+   "NL",
+   "NO",
+   "NP",
+   "NR",
+   "NU",
+   "NZ",
+   "OM",
+   "PA",
+   "PE",
+   "PF",
+   "PG",
+   "PH",
+   "PK",
+   "PL",
+   "PM",
+   "PN",
+   "PR",
+   "PS",
+   "PT",
+   "PW",
+   "PY",
+   "QA",
+   "RE",
+   "RO",
+   "RS",
+   "RU",
+   "RW",
+   "SA",
+   "SB",
+   "SC",
+   "SD",
+   "SE",
+   "SG",
+   "SH",
+   "SI",
+   "SJ",
+   "SK",
+   "SL",
+   "SM",
+   "SN",
+   "SO",
+   "SR",
+   "SS",
+   "ST",
+   "SV",
+   "SX",
+   "SY",
+   "SZ",
+   "TC",
+   "TD",
+   "TF",
+   "TG",
+   "TH",
+   "TJ",
+   "TK",
+   "TL",
+   "TM",
+   "TN",
+   "TO",
+   "TR",
+   "TT",
+   "TV",
+   "TW",
+   "TZ",
+   "UA",
+   "UG",
+   "UM",
+   "US",
+   "UY",
+   "UZ",
+   "VA",
+   "VC",
+   "VE",
+   "VG",
+   "VI",
+   "VN",
+   "VU",
+   "WF",
+   "WS",
+   "YE",
+   "YT",
+   "ZA",
+   "ZM",
+   "ZW"
+  ],
+  "specialties": [
+   {
+    "code": "prosthodontics",
+    "name": "Prosthodontics and Crown & Bridge"
+   },
+   {
+    "code": "periodontology",
+    "name": "Periodontology"
+   },
+   {
+    "code": "oral_surgery",
+    "name": "Oral & Maxillofacial Surgery"
+   },
+   {
+    "code": "endodontics",
+    "name": "Conservative Dentistry & Endodontics"
+   },
+   {
+    "code": "orthodontics",
+    "name": "Orthodontics & Dentofacial Orthopaedics"
+   },
+   {
+    "code": "oral_pathology",
+    "name": "Oral & Maxillofacial Pathology and Oral Microbiology"
+   },
+   {
+    "code": "public_health",
+    "name": "Public Health Dentistry"
+   },
+   {
+    "code": "paediatric",
+    "name": "Paediatric & Preventive Dentistry"
+   },
+   {
+    "code": "oral_medicine",
+    "name": "Oral Medicine & Radiology"
+   }
+  ],
+  "practiceAreas": [
+   {
+    "code": "general",
+    "name": "General dentistry",
+    "group": null
+   },
+   {
+    "code": "family",
+    "name": "Family dentistry",
+    "group": null
+   },
+   {
+    "code": "implants",
+    "name": "Implant dentistry",
+    "group": null
+   },
+   {
+    "code": "cosmetic",
+    "name": "Cosmetic dentistry",
+    "group": null
+   },
+   {
+    "code": "root_canal",
+    "name": "Root canal treatment",
+    "group": null
+   },
+   {
+    "code": "braces_aligners",
+    "name": "Braces and aligners",
+    "group": null
+   },
+   {
+    "code": "gum_care",
+    "name": "Gum care",
+    "group": null
+   },
+   {
+    "code": "children",
+    "name": "Dentistry for children",
+    "group": null
+   },
+   {
+    "code": "oral_surgery",
+    "name": "Oral surgery and extractions",
+    "group": null
+   },
+   {
+    "code": "dentures",
+    "name": "Dentures and full mouth rehabilitation",
+    "group": null
+   },
+   {
+    "code": "preventive",
+    "name": "Preventive dentistry",
+    "group": null
+   },
+   {
+    "code": "smile_design",
+    "name": "Smile design",
+    "group": null
+   },
+   {
+    "code": "laser",
+    "name": "Laser dentistry",
+    "group": null
+   },
+   {
+    "code": "sedation",
+    "name": "Sedation and anxious patients",
+    "group": null
+   },
+   {
+    "code": "elderly",
+    "name": "Dentistry for older adults",
+    "group": null
+   },
+   {
+    "code": "special_needs",
+    "name": "Patients with special needs",
+    "group": null
+   },
+   {
+    "code": "tmj",
+    "name": "Jaw joint (TMJ) and facial pain",
+    "group": null
+   },
+   {
+    "code": "sleep",
+    "name": "Snoring and sleep apnoea appliances",
+    "group": null
+   }
+  ],
+  "treatments": [
+   {
+    "code": "consultation",
+    "name": "Dental check-up and consultation",
+    "group": "Check-ups and prevention"
+   },
+   {
+    "code": "scaling",
+    "name": "Scaling and polishing (teeth cleaning)",
+    "group": "Check-ups and prevention"
+   },
+   {
+    "code": "fluoride",
+    "name": "Fluoride application",
+    "group": "Check-ups and prevention"
+   },
+   {
+    "code": "sealants",
+    "name": "Pit and fissure sealants",
+    "group": "Check-ups and prevention"
+   },
+   {
+    "code": "xray",
+    "name": "Dental X-ray (IOPA / OPG)",
+    "group": "Check-ups and prevention"
+   },
+   {
+    "code": "mouthguard",
+    "name": "Sports mouthguard",
+    "group": "Check-ups and prevention"
+   },
+   {
+    "code": "night_guard",
+    "name": "Night guard for grinding",
+    "group": "Check-ups and prevention"
+   },
+   {
+    "code": "filling_composite",
+    "name": "Tooth-coloured (composite) fillings",
+    "group": "Fillings and restorations"
+   },
+   {
+    "code": "filling_gic",
+    "name": "Glass ionomer fillings",
+    "group": "Fillings and restorations"
+   },
+   {
+    "code": "inlay_onlay",
+    "name": "Inlays and onlays",
+    "group": "Fillings and restorations"
+   },
+   {
+    "code": "core_buildup",
+    "name": "Core build-up",
+    "group": "Fillings and restorations"
+   },
+   {
+    "code": "tooth_sensitivity",
+    "name": "Treatment for sensitive teeth",
+    "group": "Fillings and restorations"
+   },
+   {
+    "code": "rct",
+    "name": "Root canal treatment",
+    "group": "Root canal"
+   },
+   {
+    "code": "rct_single_sitting",
+    "name": "Single-sitting root canal",
+    "group": "Root canal"
+   },
+   {
+    "code": "re_rct",
+    "name": "Root canal re-treatment",
+    "group": "Root canal"
+   },
+   {
+    "code": "apicoectomy",
+    "name": "Apicoectomy",
+    "group": "Root canal"
+   },
+   {
+    "code": "pulpotomy",
+    "name": "Pulpotomy",
+    "group": "Root canal"
+   },
+   {
+    "code": "deep_cleaning",
+    "name": "Deep cleaning (root planing)",
+    "group": "Gums"
+   },
+   {
+    "code": "flap_surgery",
+    "name": "Gum (flap) surgery",
+    "group": "Gums"
+   },
+   {
+    "code": "gum_grafting",
+    "name": "Gum grafting",
+    "group": "Gums"
+   },
+   {
+    "code": "gum_depigmentation",
+    "name": "Gum depigmentation",
+    "group": "Gums"
+   },
+   {
+    "code": "crown_lengthening",
+    "name": "Crown lengthening",
+    "group": "Gums"
+   },
+   {
+    "code": "laser_gum",
+    "name": "Laser gum treatment",
+    "group": "Gums"
+   },
+   {
+    "code": "crown_pfm",
+    "name": "Metal-ceramic crowns",
+    "group": "Crowns, bridges and dentures"
+   },
+   {
+    "code": "crown_zirconia",
+    "name": "Zirconia crowns",
+    "group": "Crowns, bridges and dentures"
+   },
+   {
+    "code": "crown_emax",
+    "name": "All-ceramic (E-max) crowns",
+    "group": "Crowns, bridges and dentures"
+   },
+   {
+    "code": "bridge",
+    "name": "Dental bridges",
+    "group": "Crowns, bridges and dentures"
+   },
+   {
+    "code": "denture_complete",
+    "name": "Complete dentures",
+    "group": "Crowns, bridges and dentures"
+   },
+   {
+    "code": "denture_partial",
+    "name": "Partial dentures",
+    "group": "Crowns, bridges and dentures"
+   },
+   {
+    "code": "denture_flexible",
+    "name": "Flexible dentures",
+    "group": "Crowns, bridges and dentures"
+   },
+   {
+    "code": "full_mouth_rehab",
+    "name": "Full mouth rehabilitation",
+    "group": "Crowns, bridges and dentures"
+   },
+   {
+    "code": "implant_single",
+    "name": "Single tooth implant",
+    "group": "Implants"
+   },
+   {
+    "code": "implant_multiple",
+    "name": "Multiple implants",
+    "group": "Implants"
+   },
+   {
+    "code": "implant_denture",
+    "name": "Implant-supported dentures",
+    "group": "Implants"
+   },
+   {
+    "code": "all_on_4",
+    "name": "All-on-4 / All-on-6",
+    "group": "Implants"
+   },
+   {
+    "code": "bone_graft",
+    "name": "Bone grafting",
+    "group": "Implants"
+   },
+   {
+    "code": "sinus_lift",
+    "name": "Sinus lift",
+    "group": "Implants"
+   },
+   {
+    "code": "braces_metal",
+    "name": "Metal braces",
+    "group": "Braces and aligners"
+   },
+   {
+    "code": "braces_ceramic",
+    "name": "Ceramic braces",
+    "group": "Braces and aligners"
+   },
+   {
+    "code": "braces_lingual",
+    "name": "Lingual braces",
+    "group": "Braces and aligners"
+   },
+   {
+    "code": "aligners",
+    "name": "Clear aligners",
+    "group": "Braces and aligners"
+   },
+   {
+    "code": "retainers",
+    "name": "Retainers",
+    "group": "Braces and aligners"
+   },
+   {
+    "code": "myofunctional",
+    "name": "Myofunctional appliances",
+    "group": "Braces and aligners"
+   },
+   {
+    "code": "whitening",
+    "name": "Teeth whitening",
+    "group": "Cosmetic"
+   },
+   {
+    "code": "veneers",
+    "name": "Veneers",
+    "group": "Cosmetic"
+   },
+   {
+    "code": "smile_makeover",
+    "name": "Smile makeover",
+    "group": "Cosmetic"
+   },
+   {
+    "code": "bonding",
+    "name": "Cosmetic bonding",
+    "group": "Cosmetic"
+   },
+   {
+    "code": "gap_closure",
+    "name": "Closing gaps between teeth",
+    "group": "Cosmetic"
+   },
+   {
+    "code": "extraction",
+    "name": "Tooth extraction",
+    "group": "Extractions and oral surgery"
+   },
+   {
+    "code": "wisdom_tooth",
+    "name": "Wisdom tooth removal",
+    "group": "Extractions and oral surgery"
+   },
+   {
+    "code": "impaction",
+    "name": "Impacted tooth surgery",
+    "group": "Extractions and oral surgery"
+   },
+   {
+    "code": "biopsy",
+    "name": "Oral biopsy",
+    "group": "Extractions and oral surgery"
+   },
+   {
+    "code": "cyst_removal",
+    "name": "Cyst removal",
+    "group": "Extractions and oral surgery"
+   },
+   {
+    "code": "frenectomy",
+    "name": "Frenectomy",
+    "group": "Extractions and oral surgery"
+   },
+   {
+    "code": "jaw_fracture",
+    "name": "Jaw fracture treatment",
+    "group": "Extractions and oral surgery"
+   },
+   {
+    "code": "kids_checkup",
+    "name": "Children's dental check-up",
+    "group": "Children"
+   },
+   {
+    "code": "kids_crowns",
+    "name": "Crowns for children",
+    "group": "Children"
+   },
+   {
+    "code": "space_maintainer",
+    "name": "Space maintainers",
+    "group": "Children"
+   },
+   {
+    "code": "habit_breaking",
+    "name": "Habit-breaking appliances",
+    "group": "Children"
+   },
+   {
+    "code": "bad_breath",
+    "name": "Bad breath treatment",
+    "group": "Other"
+   },
+   {
+    "code": "tmj_treatment",
+    "name": "TMJ treatment",
+    "group": "Other"
+   },
+   {
+    "code": "emergency",
+    "name": "Emergency dental care",
+    "group": "Other"
+   },
+   {
+    "code": "home_visit",
+    "name": "Home visits",
+    "group": "Other"
+   },
+   {
+    "code": "oral_cancer_screening",
+    "name": "Oral cancer screening",
+    "group": "Other"
+   }
+  ],
+  "languagesCommon": [
+   {
+    "code": "en",
+    "name": "English",
+    "native": null
+   },
+   {
+    "code": "hi",
+    "name": "Hindi",
+    "native": "हिन्दी"
+   },
+   {
+    "code": "bn",
+    "name": "Bengali",
+    "native": "বাংলা"
+   },
+   {
+    "code": "mr",
+    "name": "Marathi",
+    "native": "मराठी"
+   },
+   {
+    "code": "te",
+    "name": "Telugu",
+    "native": "తెలుగు"
+   },
+   {
+    "code": "ta",
+    "name": "Tamil",
+    "native": "தமிழ்"
+   },
+   {
+    "code": "gu",
+    "name": "Gujarati",
+    "native": "ગુજરાતી"
+   },
+   {
+    "code": "ur",
+    "name": "Urdu",
+    "native": "اردو"
+   },
+   {
+    "code": "kn",
+    "name": "Kannada",
+    "native": "ಕನ್ನಡ"
+   },
+   {
+    "code": "or",
+    "name": "Odia",
+    "native": "ଓଡ଼ିଆ"
+   },
+   {
+    "code": "ml",
+    "name": "Malayalam",
+    "native": "മലയാളം"
+   },
+   {
+    "code": "pa",
+    "name": "Punjabi",
+    "native": "ਪੰਜਾਬੀ"
+   },
+   {
+    "code": "as",
+    "name": "Assamese",
+    "native": "অসমীয়া"
+   },
+   {
+    "code": "mai",
+    "name": "Maithili",
+    "native": "मैथिली"
+   },
+   {
+    "code": "sat",
+    "name": "Santali",
+    "native": "ᱥᱟᱱᱛᱟᱲᱤ"
+   },
+   {
+    "code": "ks",
+    "name": "Kashmiri",
+    "native": "कॉशुर"
+   },
+   {
+    "code": "ne",
+    "name": "Nepali",
+    "native": "नेपाली"
+   },
+   {
+    "code": "sd",
+    "name": "Sindhi",
+    "native": "सिन्धी"
+   },
+   {
+    "code": "kok",
+    "name": "Konkani",
+    "native": "कोंकणी"
+   },
+   {
+    "code": "doi",
+    "name": "Dogri",
+    "native": "डोगरी"
+   }
+  ],
+  "languages50": [
+   {
+    "code": "en",
+    "name": "English",
+    "native": null
+   },
+   {
+    "code": "hi",
+    "name": "Hindi",
+    "native": "हिन्दी"
+   },
+   {
+    "code": "bn",
+    "name": "Bengali",
+    "native": "বাংলা"
+   },
+   {
+    "code": "mr",
+    "name": "Marathi",
+    "native": "मराठी"
+   },
+   {
+    "code": "te",
+    "name": "Telugu",
+    "native": "తెలుగు"
+   },
+   {
+    "code": "ta",
+    "name": "Tamil",
+    "native": "தமிழ்"
+   },
+   {
+    "code": "gu",
+    "name": "Gujarati",
+    "native": "ગુજરાતી"
+   },
+   {
+    "code": "ur",
+    "name": "Urdu",
+    "native": "اردو"
+   },
+   {
+    "code": "kn",
+    "name": "Kannada",
+    "native": "ಕನ್ನಡ"
+   },
+   {
+    "code": "or",
+    "name": "Odia",
+    "native": "ଓଡ଼ିଆ"
+   },
+   {
+    "code": "ml",
+    "name": "Malayalam",
+    "native": "മലയാളം"
+   },
+   {
+    "code": "pa",
+    "name": "Punjabi",
+    "native": "ਪੰਜਾਬੀ"
+   },
+   {
+    "code": "as",
+    "name": "Assamese",
+    "native": "অসমীয়া"
+   },
+   {
+    "code": "mai",
+    "name": "Maithili",
+    "native": "मैथिली"
+   },
+   {
+    "code": "sat",
+    "name": "Santali",
+    "native": "ᱥᱟᱱᱛᱟᱲᱤ"
+   },
+   {
+    "code": "ks",
+    "name": "Kashmiri",
+    "native": "कॉशुर"
+   },
+   {
+    "code": "ne",
+    "name": "Nepali",
+    "native": "नेपाली"
+   },
+   {
+    "code": "sd",
+    "name": "Sindhi",
+    "native": "सिन्धी"
+   },
+   {
+    "code": "kok",
+    "name": "Konkani",
+    "native": "कोंकणी"
+   },
+   {
+    "code": "doi",
+    "name": "Dogri",
+    "native": "डोगरी"
+   },
+   {
+    "code": "mni",
+    "name": "Manipuri",
+    "native": "ꯃꯤꯇꯩꯂꯣꯟ"
+   },
+   {
+    "code": "brx",
+    "name": "Bodo",
+    "native": "बड़ो"
+   },
+   {
+    "code": "sa",
+    "name": "Sanskrit",
+    "native": "संस्कृतम्"
+   },
+   {
+    "code": "tcy",
+    "name": "Tulu",
+    "native": "ತುಳು"
+   },
+   {
+    "code": "bho",
+    "name": "Bhojpuri",
+    "native": "भोजपुरी"
+   },
+   {
+    "code": "raj",
+    "name": "Rajasthani",
+    "native": "राजस्थानी"
+   },
+   {
+    "code": "ins",
+    "name": "Indian Sign Language",
+    "native": null
+   }
+  ]
+ }
+}
