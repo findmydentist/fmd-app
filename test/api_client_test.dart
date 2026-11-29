@@ -1,0 +1,159 @@
+import 'dart:convert';
+import 'dart:typed_data';
+
+import 'package:cookie_jar/cookie_jar.dart';
+import 'package:dio/dio.dart';
+import 'package:fmd_app/core/api/api_client.dart';
+import 'package:fmd_app/core/api/api_error.dart';
+import 'package:flutter_test/flutter_test.dart';
+
+/// Answers by path from [routes]; records every call.
+class FakeAdapter implements HttpClientAdapter {
+  FakeAdapter(this.routes);
+  final Map<String, (int, Object?, Map<String, List<String>>) Function(RequestOptions)> routes;
+  final calls = <String>[];
+
+  @override
+  Future<ResponseBody> fetch(RequestOptions o, Stream<Uint8List>? body, Future<void>? cancel) async {
+    calls.add('${o.method} ${o.path}');
+    await Future<void>.delayed(const Duration(milliseconds: 5));
+    final route = routes[o.path];
+    if (route == null) throw DioException.connectionError(requestOptions: o, reason: 'offline');
+    final (status, data, headers) = route(o);
+    return ResponseBody.fromString(data == null ? '' : jsonEncode(data), status, headers: {
+      'content-type': ['application/json'],
+      ...headers,
+    });
+  }
+
+  @override
+  void close({bool force = false}) {}
+}
+
+Map<String, Object> err(String code, String message) => {
+      'error': {'code': code, 'message': message},
+    };
+
+void main() {
+  late CookieJar jar;
+  setUp(() => jar = CookieJar());
+
+  ApiClient client(FakeAdapter a) =>
+      ApiClient(baseUrl: 'http://api.test/api/v1', jar: jar, userAgent: 'FMD/test', adapter: a);
+
+  group('error mapping', () {
+    test('app error shows the message as-is', () {
+      final e = ApiError.fromResponse(409, err('conflict', 'This GSTIN is already registered'));
+      expect((e.message, e.status, e.code), ('This GSTIN is already registered', 409, 'conflict'));
+    });
+    test('422 shows detail[0].msg without "Value error, "', () {
+      final e = ApiError.fromResponse(422, {
+        'detail': [
+          {'loc': ['body'], 'msg': "Value error, Registration year can't be in the future"},
+        ],
+      });
+      expect(e.message, "Registration year can't be in the future");
+      expect(e.code, 'validation');
+    });
+    test('no response = offline', () async {
+      final c = client(FakeAdapter({}));
+      await expectLater(c.get<void>('/nowhere'),
+          throwsA(isA<ApiError>().having((e) => e.offline, 'offline', isTrue)));
+    });
+    test('toString never carries the message', () {
+      expect(const ApiError('secret 123456').toString(), isNot(contains('123456')));
+    });
+  });
+
+  group('refresh', () {
+    test('two expired calls share one refresh, then each retries once', () async {
+      var refreshed = false;
+      final a = FakeAdapter({
+        '/auth/me': (o) => refreshed
+            ? (200, {'ok': o.headers['cookie']}, {})
+            : (401, err('unauthorized', 'Not authenticated'), {}),
+        '/auth/refresh': (o) {
+          refreshed = true;
+          return (204, null, {
+            'set-cookie': ['fmd_access=new; Path=/; HttpOnly'],
+          });
+        },
+      });
+      final c = client(a);
+      await jar.saveFromResponse(Uri.parse('http://api.test/api/v1'),
+          [Cookie('fmd_access', 'old')..path = '/', Cookie('fmd_refresh', 'r')..path = '/']);
+      final results = await Future.wait([
+        c.get<Map<String, dynamic>>('/auth/me'),
+        c.get<Map<String, dynamic>>('/auth/me'),
+      ]);
+      expect(a.calls.where((x) => x == 'POST /auth/refresh').length, 1);
+      expect(a.calls.where((x) => x == 'GET /auth/me').length, 4);
+      for (final r in results) {
+        expect(r['ok'], 'fmd_access=new; fmd_refresh=r'); // the stale access cookie is dropped
+      }
+    });
+
+    test('any other 401 is never retried and never refreshes', () async {
+      final a = FakeAdapter({
+        '/auth/login/otp': (o) =>
+            (401, err('unauthorized', 'That OTP is wrong or has expired. Request a new one.'), {}),
+      });
+      await expectLater(
+          client(a).post<void>('/auth/login/otp', {'identifier': 'x', 'code': '000000'}),
+          throwsA(isA<ApiError>().having((e) => e.message, 'message', contains('OTP is wrong'))));
+      expect(a.calls, ['POST /auth/login/otp']);
+    });
+
+    test('a failed refresh clears the session once and ends it', () async {
+      var ended = 0;
+      final a = FakeAdapter({
+        '/auth/me': (o) => (401, err('unauthorized', 'Not authenticated'), {}),
+        '/auth/refresh': (o) =>
+            (401, err('unauthorized', 'Your session has ended. Log in again.'), {}),
+      });
+      final c = client(a)..onSessionEnded = () => ended++;
+      await jar.saveFromResponse(
+          Uri.parse('http://api.test/api/v1'), [Cookie('fmd_refresh', 'r')..path = '/']);
+      final f1 = c.get<void>('/auth/me');
+      final f2 = c.get<void>('/auth/me');
+      for (final f in [f1, f2]) {
+        await expectLater(f, throwsA(isA<ApiError>().having((e) => e.sessionEnded, 'ended', isTrue)));
+      }
+      expect(ended, 1);
+      expect(a.calls.where((x) => x == 'POST /auth/refresh').length, 1);
+      expect(await jar.loadForRequest(Uri.parse('http://api.test/api/v1')), isEmpty);
+    });
+
+    test('signed out (no refresh cookie): no refresh, the 401 comes straight back', () async {
+      var ended = 0;
+      final a = FakeAdapter({'/auth/me': (o) => (401, err('unauthorized', 'Not authenticated'), {})});
+      final c = client(a)..onSessionEnded = () => ended++;
+      await expectLater(c.get<void>('/auth/me'), throwsA(isA<ApiError>().having((e) => e.status, 'status', 401)));
+      expect(a.calls, ['GET /auth/me']);
+      expect(ended, 0);
+    });
+
+    test('the retried call is not refreshed again if it 401s a second time', () async {
+      final a = FakeAdapter({
+        '/auth/me': (o) => (401, err('unauthorized', 'Not authenticated'), {}),
+        '/auth/refresh': (o) => (204, null, {}),
+      });
+      await jar.saveFromResponse(Uri.parse('http://api.test/api/v1'), [Cookie('fmd_refresh', 'r')..path = '/']);
+      await expectLater(client(a).get<void>('/auth/me'), throwsA(isA<ApiError>()));
+      expect(a.calls, ['GET /auth/me', 'POST /auth/refresh', 'GET /auth/me']);
+    });
+
+    test('sends no Origin header and the app User-Agent', () async {
+      late RequestOptions seen;
+      final a = FakeAdapter({
+        '/clinics': (o) {
+          seen = o;
+          return (201, {}, {});
+        },
+      });
+      await client(a).post<void>('/clinics', {'name': 'x'});
+      expect(seen.headers.keys.map((k) => k.toLowerCase()), isNot(contains('origin')));
+      expect(seen.headers['user-agent'], 'FMD/test');
+    });
+  });
+}

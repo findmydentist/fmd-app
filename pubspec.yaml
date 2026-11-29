@@ -7,9 +7,9 @@ environment:
   sdk: ^3.14.0
 
 dependencies:
-  app_links: ^7.2.2
   cached_network_image: ^4.0.7
   cookie_jar: ^4.0.9
+  cupertino_ui: ^1.1.7
   device_info_plus: ^13.3.0
   dio: ^5.11.1
   dio_cookie_manager: ^3.5.0
@@ -39,3 +39,9 @@ dev_dependencies:
 
 flutter:
   uses-material-design: true
+  assets:
+    - assets/img/
+  fonts:
+    - family: PlusJakartaSans
+      fonts:
+        - asset: assets/fonts/PlusJakartaSans.ttf

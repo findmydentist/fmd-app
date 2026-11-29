@@ -1,16 +1,39 @@
+import 'package:cookie_jar/cookie_jar.dart';
+import 'package:flutter/services.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
-void main() {
-  runApp(const MainApp());
+import 'app/config.dart';
+import 'app/router.dart';
+import 'app/theme/tokens.dart';
+import 'core/api/api_client.dart';
+import 'core/api/user_agent.dart';
+import 'core/state.dart';
+import 'core/storage/secure_cookie_storage.dart';
+
+Future<void> main() async {
+  WidgetsFlutterBinding.ensureInitialized();
+  SystemChrome.setSystemUIOverlayStyle(SystemUiOverlayStyle.light.copyWith(
+    statusBarColor: Colors.transparent,
+    systemNavigationBarColor: T.bg,
+  ));
+  final api = ApiClient(
+    baseUrl: Config.apiBase,
+    jar: PersistCookieJar(storage: SecureCookieStorage(), persistSession: true),
+    userAgent: await buildUserAgent(),
+    gateUser: Config.gateUser,
+    gatePassword: Config.gatePassword,
+  );
+  runApp(ProviderScope(overrides: [apiProvider.overrideWithValue(api)], child: const FmdApp()));
 }
 
-class MainApp extends StatelessWidget {
-  const MainApp({super.key});
-
+class FmdApp extends ConsumerWidget {
+  const FmdApp({super.key});
   @override
-  Widget build(BuildContext context) {
-    return const MaterialApp(
-      home: Scaffold(body: Center(child: Text('Hello World!'))),
-    );
-  }
+  Widget build(BuildContext context, WidgetRef ref) => MaterialApp.router(
+        title: 'FMD',
+        debugShowCheckedModeBanner: false,
+        theme: buildTheme(),
+        routerConfig: ref.watch(routerProvider),
+      );
 }
