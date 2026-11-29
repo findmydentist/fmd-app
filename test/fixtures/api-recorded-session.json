@@ -1,0 +1,1465 @@
+{
+ "errors": {
+  "login_unknown_phone": {
+   "error": {
+    "code": "not_found",
+    "message": "No FMD account uses this mobile number. Register instead."
+   }
+  },
+  "wrong_otp": {
+   "error": {
+    "code": "unauthorized",
+    "message": "That OTP is wrong or has expired. Request a new one."
+   }
+  },
+  "signup_phone_taken": {
+   "error": {
+    "code": "conflict",
+    "message": "An account with this mobile number already exists. Sign in instead."
+   }
+  },
+  "otp_cooldown": {
+   "error": {
+    "code": "too_many_requests",
+    "message": "Please wait 30 seconds before requesting another OTP."
+   }
+  },
+  "registration_future_year": {
+   "detail": [
+    {
+     "type": "value_error",
+     "loc": [
+      "body",
+      "registration_year"
+     ],
+     "msg": "Value error, Registration year can't be in the future",
+     "input": 2099,
+     "ctx": {
+      "error": {}
+     }
+    }
+   ]
+  },
+  "registration_unknown_council": {
+   "detail": [
+    {
+     "type": "value_error",
+     "loc": [
+      "body",
+      "council"
+     ],
+     "msg": "Value error, Choose your State Dental Council from the list",
+     "input": "ZZ",
+     "ctx": {
+      "error": {}
+     }
+    }
+   ]
+  },
+  "bds_after_registration": {
+   "error": {
+    "code": "conflict",
+    "message": "Your BDS (2017) can't be after the year you registered with the council (2016). Check both years."
+   }
+  },
+  "duplicate_degree": {
+   "error": {
+    "code": "conflict",
+    "message": "You've already added this degree."
+   }
+  },
+  "mds_without_specialty": {
+   "detail": [
+    {
+     "type": "value_error",
+     "loc": [
+      "body"
+     ],
+     "msg": "Value error, Choose the specialty of your MDS",
+     "input": {
+      "degree": "MDS",
+      "university": "X College",
+      "year": 2020
+     },
+     "ctx": {
+      "error": {}
+     }
+    }
+   ]
+  },
+  "mds_too_soon": {
+   "error": {
+    "code": "conflict",
+    "message": "Your MDS (2016) must be at least 3 years after your BDS (2015). Check both years of passing."
+   }
+  },
+  "name_differs_without_name": {
+   "detail": [
+    {
+     "type": "value_error",
+     "loc": [
+      "body"
+     ],
+     "msg": "Value error, Enter the name exactly as it appears on your certificates",
+     "input": {
+      "registration_type": "permanent",
+      "name_differs": true
+     },
+     "ctx": {
+      "error": {}
+     }
+    }
+   ]
+  },
+  "submit_incomplete": {
+   "error": {
+    "code": "conflict",
+    "message": "Still needed: A certificate for every degree you listed, Proof of name change, Registration renewal receipt"
+   }
+  },
+  "registration_locked": {
+   "error": {
+    "code": "conflict",
+    "message": "Your registration is being reviewed. You can change it once the review ends."
+   }
+  },
+  "case_locked": {
+   "detail": [
+    {
+     "type": "string_too_short",
+     "loc": [
+      "body",
+      "university"
+     ],
+     "msg": "String should have at least 2 characters",
+     "input": "X",
+     "ctx": {
+      "min_length": 2
+     }
+    }
+   ]
+  },
+  "experience_no_org": {
+   "error": {
+    "code": "bad_request",
+    "message": "Experience, entry 1: add the clinic, hospital or college"
+   }
+  },
+  "treatment_short": {
+   "error": {
+    "code": "bad_request",
+    "message": "Treatments offered, entry 1: name the treatment in 3 to 100 characters"
+   }
+  },
+  "areas_too_many": {
+   "error": {
+    "code": "bad_request",
+    "message": "Areas of practice: add up to 10."
+   }
+  },
+  "address_incomplete": {
+   "detail": [
+    {
+     "type": "value_error",
+     "loc": [
+      "body"
+     ],
+     "msg": "Value error, Add the city, state, PIN code to complete your address, or clear the address",
+     "input": {
+      "full_name": "Karthik Iyer",
+      "address_line1": "Flat 4B"
+     },
+     "ctx": {
+      "error": {}
+     }
+    }
+   ]
+  },
+  "contact_half": {
+   "detail": [
+    {
+     "type": "value_error",
+     "loc": [
+      "body"
+     ],
+     "msg": "Value error, Give both a name and a mobile number for your emergency contact",
+     "input": {
+      "full_name": "Karthik Iyer",
+      "emergency_contact_name": "Asha"
+     },
+     "ctx": {
+      "error": {}
+     }
+    }
+   ]
+  },
+  "clinic_without_verified_email": {
+   "error": {
+    "code": "forbidden",
+    "message": "Verify your email before registering a clinic on Clinic OS."
+   }
+  },
+  "password_wrong_current": {
+   "error": {
+    "code": "unauthorized",
+    "message": "Enter your current password to continue."
+   }
+  },
+  "bad_login": {
+   "error": {
+    "code": "unauthorized",
+    "message": "Incorrect mobile number, email or password"
+   }
+  }
+ },
+ "states": {
+  "0_signup": {
+   "case": {
+    "id": "01a225e0-6d4e-7311-9318-8d9b9b058d1c",
+    "status": "draft",
+    "council": null,
+    "registration_no": null,
+    "registration_year": null,
+    "registration_type": "permanent",
+    "registration_valid_until": null,
+    "hpr_id": null,
+    "dci_id": null,
+    "name_differs": false,
+    "name_on_documents": null,
+    "submitted_at": null,
+    "decided_at": null,
+    "decision_code": null,
+    "decision_note": null,
+    "qualifications": [],
+    "documents": [],
+    "checks": []
+   },
+   "requirements": [
+    {
+     "key": "registration",
+     "label": "Council, registration number and year",
+     "done": false
+    },
+    {
+     "key": "registration_certificate",
+     "label": "Registration certificate",
+     "done": false
+    },
+    {
+     "key": "bds",
+     "label": "BDS degree",
+     "done": false
+    },
+    {
+     "key": "degree_certificates",
+     "label": "A certificate for every degree you listed",
+     "done": false
+    },
+    {
+     "key": "identity",
+     "label": "Identity (our team will confirm it by hand)",
+     "done": true
+    }
+   ],
+   "can_edit": true,
+   "can_submit": false,
+   "identity_attempts_left": 3,
+   "identity_test_mode": false,
+   "identity_manual": true
+  },
+  "1_registration": {
+   "case": {
+    "id": "01a225e0-6d4e-7311-9318-8d9b9b058d1c",
+    "status": "draft",
+    "council": null,
+    "registration_no": null,
+    "registration_year": null,
+    "registration_type": "permanent",
+    "registration_valid_until": null,
+    "hpr_id": null,
+    "dci_id": null,
+    "name_differs": false,
+    "name_on_documents": null,
+    "submitted_at": null,
+    "decided_at": null,
+    "decision_code": null,
+    "decision_note": null,
+    "qualifications": [],
+    "documents": [],
+    "checks": []
+   },
+   "requirements": [
+    {
+     "key": "registration",
+     "label": "Council, registration number and year",
+     "done": true
+    },
+    {
+     "key": "registration_certificate",
+     "label": "Registration certificate",
+     "done": false
+    },
+    {
+     "key": "bds",
+     "label": "BDS degree",
+     "done": false
+    },
+    {
+     "key": "degree_certificates",
+     "label": "A certificate for every degree you listed",
+     "done": false
+    },
+    {
+     "key": "identity",
+     "label": "Identity (our team will confirm it by hand)",
+     "done": true
+    }
+   ],
+   "can_edit": true,
+   "can_submit": false,
+   "identity_attempts_left": 3,
+   "identity_test_mode": false,
+   "identity_manual": true
+  },
+  "2_reg_certificate": {
+   "case": {
+    "id": "01a225e0-6d4e-7311-9318-8d9b9b058d1c",
+    "status": "draft",
+    "council": null,
+    "registration_no": null,
+    "registration_year": null,
+    "registration_type": "permanent",
+    "registration_valid_until": null,
+    "hpr_id": null,
+    "dci_id": null,
+    "name_differs": false,
+    "name_on_documents": null,
+    "submitted_at": null,
+    "decided_at": null,
+    "decision_code": null,
+    "decision_note": null,
+    "qualifications": [],
+    "documents": [
+     {
+      "id": "01a225e0-6f46-72f0-83c9-10dce652fcc9",
+      "kind": "registration_certificate",
+      "qualification_id": null,
+      "filename": "registration.jpg",
+      "content_type": "image/jpeg",
+      "size_bytes": 156737,
+      "created_at": "2026-11-29T05:56:35.233340Z"
+     }
+    ],
+    "checks": []
+   },
+   "requirements": [
+    {
+     "key": "registration",
+     "label": "Council, registration number and year",
+     "done": true
+    },
+    {
+     "key": "registration_certificate",
+     "label": "Registration certificate",
+     "done": true
+    },
+    {
+     "key": "bds",
+     "label": "BDS degree",
+     "done": false
+    },
+    {
+     "key": "degree_certificates",
+     "label": "A certificate for every degree you listed",
+     "done": false
+    },
+    {
+     "key": "identity",
+     "label": "Identity (our team will confirm it by hand)",
+     "done": true
+    }
+   ],
+   "can_edit": true,
+   "can_submit": false,
+   "identity_attempts_left": 3,
+   "identity_test_mode": false,
+   "identity_manual": true
+  },
+  "3_bds": {
+   "case": {
+    "id": "01a225e0-6d4e-7311-9318-8d9b9b058d1c",
+    "status": "draft",
+    "council": null,
+    "registration_no": null,
+    "registration_year": null,
+    "registration_type": "permanent",
+    "registration_valid_until": null,
+    "hpr_id": null,
+    "dci_id": null,
+    "name_differs": false,
+    "name_on_documents": null,
+    "submitted_at": null,
+    "decided_at": null,
+    "decision_code": null,
+    "decision_note": null,
+    "qualifications": [
+     {
+      "id": "01a225e0-6f74-748a-be18-f866617c427e",
+      "degree": "BDS",
+      "specialty": null,
+      "university": "Government Dental College, Bangalore",
+      "year": 2015,
+      "verified": false,
+      "carried_over": false,
+      "specialty_name": null
+     }
+    ],
+    "documents": [
+     {
+      "id": "01a225e0-6f46-72f0-83c9-10dce652fcc9",
+      "kind": "registration_certificate",
+      "qualification_id": null,
+      "filename": "registration.jpg",
+      "content_type": "image/jpeg",
+      "size_bytes": 156737,
+      "created_at": "2026-11-29T05:56:35.233340Z"
+     }
+    ],
+    "checks": []
+   },
+   "requirements": [
+    {
+     "key": "registration",
+     "label": "Council, registration number and year",
+     "done": true
+    },
+    {
+     "key": "registration_certificate",
+     "label": "Registration certificate",
+     "done": true
+    },
+    {
+     "key": "bds",
+     "label": "BDS degree",
+     "done": true
+    },
+    {
+     "key": "degree_certificates",
+     "label": "A certificate for every degree you listed",
+     "done": false
+    },
+    {
+     "key": "identity",
+     "label": "Identity (our team will confirm it by hand)",
+     "done": true
+    }
+   ],
+   "can_edit": true,
+   "can_submit": false,
+   "identity_attempts_left": 3,
+   "identity_test_mode": false,
+   "identity_manual": true
+  },
+  "4_bds_certificate": {
+   "case": {
+    "id": "01a225e0-6d4e-7311-9318-8d9b9b058d1c",
+    "status": "draft",
+    "council": null,
+    "registration_no": null,
+    "registration_year": null,
+    "registration_type": "permanent",
+    "registration_valid_until": null,
+    "hpr_id": null,
+    "dci_id": null,
+    "name_differs": false,
+    "name_on_documents": null,
+    "submitted_at": null,
+    "decided_at": null,
+    "decision_code": null,
+    "decision_note": null,
+    "qualifications": [
+     {
+      "id": "01a225e0-6f74-748a-be18-f866617c427e",
+      "degree": "BDS",
+      "specialty": null,
+      "university": "Government Dental College, Bangalore",
+      "year": 2015,
+      "verified": false,
+      "carried_over": false,
+      "specialty_name": null
+     }
+    ],
+    "documents": [
+     {
+      "id": "01a225e0-6f46-72f0-83c9-10dce652fcc9",
+      "kind": "registration_certificate",
+      "qualification_id": null,
+      "filename": "registration.jpg",
+      "content_type": "image/jpeg",
+      "size_bytes": 156737,
+      "created_at": "2026-11-29T05:56:35.233340Z"
+     },
+     {
+      "id": "01a225e0-6fbc-7591-8144-61507f3825c8",
+      "kind": "degree_certificate",
+      "qualification_id": "01a225e0-6f74-748a-be18-f866617c427e",
+      "filename": "bds.jpg",
+      "content_type": "image/jpeg",
+      "size_bytes": 156737,
+      "created_at": "2026-11-29T05:56:35.368420Z"
+     }
+    ],
+    "checks": []
+   },
+   "requirements": [
+    {
+     "key": "registration",
+     "label": "Council, registration number and year",
+     "done": true
+    },
+    {
+     "key": "registration_certificate",
+     "label": "Registration certificate",
+     "done": true
+    },
+    {
+     "key": "bds",
+     "label": "BDS degree",
+     "done": true
+    },
+    {
+     "key": "degree_certificates",
+     "label": "A certificate for every degree you listed",
+     "done": true
+    },
+    {
+     "key": "identity",
+     "label": "Identity (our team will confirm it by hand)",
+     "done": true
+    }
+   ],
+   "can_edit": true,
+   "can_submit": true,
+   "identity_attempts_left": 3,
+   "identity_test_mode": false,
+   "identity_manual": true
+  },
+  "5_mds_no_certificate": {
+   "case": {
+    "id": "01a225e0-6d4e-7311-9318-8d9b9b058d1c",
+    "status": "draft",
+    "council": null,
+    "registration_no": null,
+    "registration_year": null,
+    "registration_type": "permanent",
+    "registration_valid_until": null,
+    "hpr_id": null,
+    "dci_id": null,
+    "name_differs": false,
+    "name_on_documents": null,
+    "submitted_at": null,
+    "decided_at": null,
+    "decision_code": null,
+    "decision_note": null,
+    "qualifications": [
+     {
+      "id": "01a225e0-6f74-748a-be18-f866617c427e",
+      "degree": "BDS",
+      "specialty": null,
+      "university": "Government Dental College, Bangalore",
+      "year": 2015,
+      "verified": false,
+      "carried_over": false,
+      "specialty_name": null
+     },
+     {
+      "id": "01a225e0-6fe0-72e1-a171-367e3561bcc6",
+      "degree": "MDS",
+      "specialty": "orthodontics",
+      "university": "SDM College of Dental Sciences",
+      "year": 2019,
+      "verified": false,
+      "carried_over": false,
+      "specialty_name": "Orthodontics & Dentofacial Orthopaedics"
+     }
+    ],
+    "documents": [
+     {
+      "id": "01a225e0-6f46-72f0-83c9-10dce652fcc9",
+      "kind": "registration_certificate",
+      "qualification_id": null,
+      "filename": "registration.jpg",
+      "content_type": "image/jpeg",
+      "size_bytes": 156737,
+      "created_at": "2026-11-29T05:56:35.233340Z"
+     },
+     {
+      "id": "01a225e0-6fbc-7591-8144-61507f3825c8",
+      "kind": "degree_certificate",
+      "qualification_id": "01a225e0-6f74-748a-be18-f866617c427e",
+      "filename": "bds.jpg",
+      "content_type": "image/jpeg",
+      "size_bytes": 156737,
+      "created_at": "2026-11-29T05:56:35.368420Z"
+     }
+    ],
+    "checks": []
+   },
+   "requirements": [
+    {
+     "key": "registration",
+     "label": "Council, registration number and year",
+     "done": true
+    },
+    {
+     "key": "registration_certificate",
+     "label": "Registration certificate",
+     "done": true
+    },
+    {
+     "key": "bds",
+     "label": "BDS degree",
+     "done": true
+    },
+    {
+     "key": "degree_certificates",
+     "label": "A certificate for every degree you listed",
+     "done": false
+    },
+    {
+     "key": "identity",
+     "label": "Identity (our team will confirm it by hand)",
+     "done": true
+    }
+   ],
+   "can_edit": true,
+   "can_submit": false,
+   "identity_attempts_left": 3,
+   "identity_test_mode": false,
+   "identity_manual": true
+  },
+  "6_expired_and_name_change": {
+   "case": {
+    "id": "01a225e0-6d4e-7311-9318-8d9b9b058d1c",
+    "status": "draft",
+    "council": null,
+    "registration_no": null,
+    "registration_year": null,
+    "registration_type": "permanent",
+    "registration_valid_until": "2025-03-31",
+    "hpr_id": null,
+    "dci_id": null,
+    "name_differs": true,
+    "name_on_documents": "Karthik S Iyer",
+    "submitted_at": null,
+    "decided_at": null,
+    "decision_code": null,
+    "decision_note": null,
+    "qualifications": [
+     {
+      "id": "01a225e0-6f74-748a-be18-f866617c427e",
+      "degree": "BDS",
+      "specialty": null,
+      "university": "Government Dental College, Bangalore",
+      "year": 2015,
+      "verified": false,
+      "carried_over": false,
+      "specialty_name": null
+     },
+     {
+      "id": "01a225e0-6fe0-72e1-a171-367e3561bcc6",
+      "degree": "MDS",
+      "specialty": "orthodontics",
+      "university": "SDM College of Dental Sciences",
+      "year": 2019,
+      "verified": false,
+      "carried_over": false,
+      "specialty_name": "Orthodontics & Dentofacial Orthopaedics"
+     }
+    ],
+    "documents": [
+     {
+      "id": "01a225e0-6f46-72f0-83c9-10dce652fcc9",
+      "kind": "registration_certificate",
+      "qualification_id": null,
+      "filename": "registration.jpg",
+      "content_type": "image/jpeg",
+      "size_bytes": 156737,
+      "created_at": "2026-11-29T05:56:35.233340Z"
+     },
+     {
+      "id": "01a225e0-6fbc-7591-8144-61507f3825c8",
+      "kind": "degree_certificate",
+      "qualification_id": "01a225e0-6f74-748a-be18-f866617c427e",
+      "filename": "bds.jpg",
+      "content_type": "image/jpeg",
+      "size_bytes": 156737,
+      "created_at": "2026-11-29T05:56:35.368420Z"
+     }
+    ],
+    "checks": []
+   },
+   "requirements": [
+    {
+     "key": "registration",
+     "label": "Council, registration number and year",
+     "done": true
+    },
+    {
+     "key": "registration_certificate",
+     "label": "Registration certificate",
+     "done": true
+    },
+    {
+     "key": "bds",
+     "label": "BDS degree",
+     "done": true
+    },
+    {
+     "key": "degree_certificates",
+     "label": "A certificate for every degree you listed",
+     "done": false
+    },
+    {
+     "key": "name_change_proof",
+     "label": "Proof of name change",
+     "done": false
+    },
+    {
+     "key": "renewal_receipt",
+     "label": "Registration renewal receipt",
+     "done": false
+    },
+    {
+     "key": "identity",
+     "label": "Identity (our team will confirm it by hand)",
+     "done": true
+    }
+   ],
+   "can_edit": true,
+   "can_submit": false,
+   "identity_attempts_left": 3,
+   "identity_test_mode": false,
+   "identity_manual": true
+  },
+  "7_complete": {
+   "case": {
+    "id": "01a225e0-6d4e-7311-9318-8d9b9b058d1c",
+    "status": "draft",
+    "council": null,
+    "registration_no": null,
+    "registration_year": null,
+    "registration_type": "permanent",
+    "registration_valid_until": null,
+    "hpr_id": null,
+    "dci_id": null,
+    "name_differs": false,
+    "name_on_documents": null,
+    "submitted_at": null,
+    "decided_at": null,
+    "decision_code": null,
+    "decision_note": null,
+    "qualifications": [
+     {
+      "id": "01a225e0-6f74-748a-be18-f866617c427e",
+      "degree": "BDS",
+      "specialty": null,
+      "university": "Government Dental College, Bangalore",
+      "year": 2015,
+      "verified": false,
+      "carried_over": false,
+      "specialty_name": null
+     },
+     {
+      "id": "01a225e0-6fe0-72e1-a171-367e3561bcc6",
+      "degree": "MDS",
+      "specialty": "orthodontics",
+      "university": "SDM College of Dental Sciences",
+      "year": 2019,
+      "verified": false,
+      "carried_over": false,
+      "specialty_name": "Orthodontics & Dentofacial Orthopaedics"
+     }
+    ],
+    "documents": [
+     {
+      "id": "01a225e0-6f46-72f0-83c9-10dce652fcc9",
+      "kind": "registration_certificate",
+      "qualification_id": null,
+      "filename": "registration.jpg",
+      "content_type": "image/jpeg",
+      "size_bytes": 156737,
+      "created_at": "2026-11-29T05:56:35.233340Z"
+     },
+     {
+      "id": "01a225e0-6fbc-7591-8144-61507f3825c8",
+      "kind": "degree_certificate",
+      "qualification_id": "01a225e0-6f74-748a-be18-f866617c427e",
+      "filename": "bds.jpg",
+      "content_type": "image/jpeg",
+      "size_bytes": 156737,
+      "created_at": "2026-11-29T05:56:35.368420Z"
+     },
+     {
+      "id": "01a225e0-7068-705e-a57b-38a5a868e393",
+      "kind": "degree_certificate",
+      "qualification_id": "01a225e0-6fe0-72e1-a171-367e3561bcc6",
+      "filename": "mds.jpg",
+      "content_type": "image/jpeg",
+      "size_bytes": 156737,
+      "created_at": "2026-11-29T05:56:35.527379Z"
+     }
+    ],
+    "checks": []
+   },
+   "requirements": [
+    {
+     "key": "registration",
+     "label": "Council, registration number and year",
+     "done": true
+    },
+    {
+     "key": "registration_certificate",
+     "label": "Registration certificate",
+     "done": true
+    },
+    {
+     "key": "bds",
+     "label": "BDS degree",
+     "done": true
+    },
+    {
+     "key": "degree_certificates",
+     "label": "A certificate for every degree you listed",
+     "done": true
+    },
+    {
+     "key": "identity",
+     "label": "Identity (our team will confirm it by hand)",
+     "done": true
+    }
+   ],
+   "can_edit": true,
+   "can_submit": true,
+   "identity_attempts_left": 3,
+   "identity_test_mode": false,
+   "identity_manual": true
+  },
+  "8_submitted": {
+   "case": {
+    "id": "01a225e0-6d4e-7311-9318-8d9b9b058d1c",
+    "status": "submitted",
+    "council": "KA",
+    "registration_no": "A-12345",
+    "registration_year": 2016,
+    "registration_type": "permanent",
+    "registration_valid_until": null,
+    "hpr_id": null,
+    "dci_id": null,
+    "name_differs": false,
+    "name_on_documents": null,
+    "submitted_at": "2026-11-29T05:56:35.603177Z",
+    "decided_at": null,
+    "decision_code": null,
+    "decision_note": null,
+    "qualifications": [
+     {
+      "id": "01a225e0-6f74-748a-be18-f866617c427e",
+      "degree": "BDS",
+      "specialty": null,
+      "university": "Government Dental College, Bangalore",
+      "year": 2015,
+      "verified": false,
+      "carried_over": false,
+      "specialty_name": null
+     },
+     {
+      "id": "01a225e0-6fe0-72e1-a171-367e3561bcc6",
+      "degree": "MDS",
+      "specialty": "orthodontics",
+      "university": "SDM College of Dental Sciences",
+      "year": 2019,
+      "verified": false,
+      "carried_over": false,
+      "specialty_name": "Orthodontics & Dentofacial Orthopaedics"
+     }
+    ],
+    "documents": [
+     {
+      "id": "01a225e0-6f46-72f0-83c9-10dce652fcc9",
+      "kind": "registration_certificate",
+      "qualification_id": null,
+      "filename": "registration.jpg",
+      "content_type": "image/jpeg",
+      "size_bytes": 156737,
+      "created_at": "2026-11-29T05:56:35.233340Z"
+     },
+     {
+      "id": "01a225e0-6fbc-7591-8144-61507f3825c8",
+      "kind": "degree_certificate",
+      "qualification_id": "01a225e0-6f74-748a-be18-f866617c427e",
+      "filename": "bds.jpg",
+      "content_type": "image/jpeg",
+      "size_bytes": 156737,
+      "created_at": "2026-11-29T05:56:35.368420Z"
+     },
+     {
+      "id": "01a225e0-7068-705e-a57b-38a5a868e393",
+      "kind": "degree_certificate",
+      "qualification_id": "01a225e0-6fe0-72e1-a171-367e3561bcc6",
+      "filename": "mds.jpg",
+      "content_type": "image/jpeg",
+      "size_bytes": 156737,
+      "created_at": "2026-11-29T05:56:35.527379Z"
+     }
+    ],
+    "checks": []
+   },
+   "requirements": [
+    {
+     "key": "registration",
+     "label": "Council, registration number and year",
+     "done": true
+    },
+    {
+     "key": "registration_certificate",
+     "label": "Registration certificate",
+     "done": true
+    },
+    {
+     "key": "bds",
+     "label": "BDS degree",
+     "done": true
+    },
+    {
+     "key": "degree_certificates",
+     "label": "A certificate for every degree you listed",
+     "done": true
+    },
+    {
+     "key": "identity",
+     "label": "Identity (our team will confirm it by hand)",
+     "done": true
+    }
+   ],
+   "can_edit": false,
+   "can_submit": false,
+   "identity_attempts_left": 3,
+   "identity_test_mode": false,
+   "identity_manual": true
+  }
+ },
+ "me_after_signup": {
+  "id": "01a225e0-6d12-72d5-a979-4948f744e925",
+  "full_name": "Karthik Iyer",
+  "phone": "+919811100078",
+  "email": null,
+  "email_verified": false,
+  "mfa_enabled": false,
+  "date_of_birth": null,
+  "year_of_birth": null,
+  "gender": null,
+  "address_line1": null,
+  "address_line2": null,
+  "landmark": null,
+  "city": null,
+  "state": null,
+  "state_name": null,
+  "postal_code": null,
+  "country": "IN",
+  "emergency_contact_name": null,
+  "emergency_contact_phone": null,
+  "photo_url": null,
+  "created_at": "2026-11-29T05:56:34.584790Z",
+  "mfa_method": null,
+  "mfa_methods": [],
+  "dentist_profile": {
+   "public_id": "FMD-D-83509255",
+   "council": null,
+   "registration_no": null,
+   "registration_year": null,
+   "full_name_on_certificate": null,
+   "renewal_valid_until": null,
+   "verification_status": "unverified",
+   "verified_at": null,
+   "listed_at": null,
+   "degrees": [],
+   "specialties": [],
+   "experience_years": null,
+   "specialist_years": null,
+   "about": null,
+   "about_hidden_reason": null,
+   "languages": [],
+   "photo_hidden_reason": null,
+   "practice_areas": [],
+   "treatments": [],
+   "awards": [],
+   "memberships": [],
+   "experience": [],
+   "suspended_reason": null,
+   "completeness": {
+    "percent": 0,
+    "missing": [
+     "Profile photo",
+     "Verified registration",
+     "About you",
+     "Areas of practice",
+     "Treatments offered",
+     "Languages you speak",
+     "Experience"
+    ]
+   },
+   "language_options": [],
+   "council_name": null
+  },
+  "workspaces": []
+ },
+ "sessions": [
+  {
+   "id": "01a225e0-6d63-779d-9e76-139a1a00a52a",
+   "created_at": "2026-11-29T05:56:34.584790Z",
+   "last_seen_at": "2026-11-29T05:56:34.785952Z",
+   "auth_method": "signup",
+   "ip": "127.0.0.1",
+   "user_agent": "Python-urllib/3.14",
+   "current": true
+  }
+ ],
+ "dentist_profile": {
+  "public_id": "FMD-D-83509255",
+  "council": "KA",
+  "registration_no": "A-12345",
+  "registration_year": 2016,
+  "full_name_on_certificate": null,
+  "renewal_valid_until": null,
+  "verification_status": "pending",
+  "verified_at": null,
+  "listed_at": null,
+  "degrees": [],
+  "specialties": [],
+  "experience_years": null,
+  "specialist_years": null,
+  "about": null,
+  "about_hidden_reason": null,
+  "languages": [],
+  "photo_hidden_reason": null,
+  "practice_areas": [],
+  "treatments": [],
+  "awards": [],
+  "memberships": [],
+  "experience": [],
+  "suspended_reason": null,
+  "completeness": {
+   "percent": 0,
+   "missing": [
+    "Profile photo",
+    "Verified registration",
+    "About you",
+    "Areas of practice",
+    "Treatments offered",
+    "Languages you speak",
+    "Experience"
+   ]
+  },
+  "language_options": [],
+  "council_name": "Karnataka State Dental Council"
+ },
+ "dentist_profile_filled": {
+  "public_id": "FMD-D-83509255",
+  "council": "KA",
+  "registration_no": "A-12345",
+  "registration_year": 2016,
+  "full_name_on_certificate": null,
+  "renewal_valid_until": null,
+  "verification_status": "pending",
+  "verified_at": null,
+  "listed_at": null,
+  "degrees": [],
+  "specialties": [],
+  "experience_years": null,
+  "specialist_years": null,
+  "about": "I completed my MDS in Orthodontics and have treated patients for nine years.",
+  "about_hidden_reason": null,
+  "languages": [
+   "kn",
+   "en"
+  ],
+  "photo_hidden_reason": null,
+  "practice_areas": [],
+  "treatments": [
+   {
+    "id": "01a225e0-70e9-758d-9125-84d803fb74ec",
+    "kind": "treatment",
+    "code": "aligners",
+    "label": "Clear aligners",
+    "title": null,
+    "organisation": null,
+    "city": null,
+    "start_year": null,
+    "end_year": null,
+    "hidden_reason": null
+   },
+   {
+    "id": "01a225e0-70e9-758d-9125-84d9a8fd36d7",
+    "kind": "treatment",
+    "code": "braces_metal",
+    "label": "Metal braces",
+    "title": null,
+    "organisation": null,
+    "city": null,
+    "start_year": null,
+    "end_year": null,
+    "hidden_reason": null
+   },
+   {
+    "id": "01a225e0-70e9-758d-9125-84dab96fde13",
+    "kind": "treatment",
+    "code": null,
+    "label": "Lingual retainers",
+    "title": "Lingual retainers",
+    "organisation": null,
+    "city": null,
+    "start_year": null,
+    "end_year": null,
+    "hidden_reason": null
+   }
+  ],
+  "awards": [],
+  "memberships": [],
+  "experience": [],
+  "suspended_reason": null,
+  "completeness": {
+   "percent": 43,
+   "missing": [
+    "Profile photo",
+    "Verified registration",
+    "Areas of practice",
+    "Experience"
+   ]
+  },
+  "language_options": [
+   {
+    "code": "kn",
+    "name": "Kannada",
+    "native": "ಕನ್ನಡ"
+   },
+   {
+    "code": "en",
+    "name": "English",
+    "native": null
+   }
+  ],
+  "council_name": "Karnataka State Dental Council"
+ },
+ "address": {
+  "560038": [
+   200,
+   {
+    "source": "india_post",
+    "postal_code": "560038",
+    "city": "Bangalore",
+    "state": "KA",
+    "localities": [
+     "Indiranagar (Bangalore)"
+    ]
+   }
+  ],
+  "560034": [
+   200,
+   {
+    "source": "india_post",
+    "postal_code": "560034",
+    "city": "Bangalore",
+    "state": "KA",
+    "localities": [
+     "Agara",
+     "Koramangala",
+     "Koramangala I Block",
+     "St. John's Medical College"
+    ]
+   }
+  ],
+  "560076": [
+   200,
+   {
+    "source": "india_post",
+    "postal_code": "560076",
+    "city": "Bangalore",
+    "state": "KA",
+    "localities": [
+     "Bannerghatta Road",
+     "Hulimavu",
+     "JP Nagar VIII phase",
+     "Mico Layout",
+     "Mount St Joseph"
+    ]
+   }
+  ],
+  "400001": [
+   200,
+   {
+    "source": "india_post",
+    "postal_code": "400001",
+    "city": "Mumbai",
+    "state": "MH",
+    "localities": [
+     "Bazargate",
+     "Elephanta Caves Po",
+     "M.P.T.",
+     "Mumbai",
+     "Stock Exchange",
+     "Tajmahal",
+     "Town Hall (Mumbai)"
+    ]
+   }
+  ],
+  "110001": [
+   200,
+   {
+    "source": "india_post",
+    "postal_code": "110001",
+    "city": "Central Delhi",
+    "state": "DL",
+    "localities": [
+     "Baroda House",
+     "Bengali Market",
+     "Bhagat Singh Market",
+     "Connaught Place",
+     "Constitution House",
+     "Election Commission",
+     "Janpath",
+     "Krishi Bhawan",
+     "Lady Harding Medical College",
+     "New Delhi",
+     "North Avenue",
+     "Parliament House",
+     "Patiala House",
+     "Pragati Maidan",
+     "Pragati Maidan Camp",
+     "Rail Bhawan",
+     "Sansad Marg",
+     "Sansadiya Soudh",
+     "Secretariat North",
+     "Shastri Bhawan",
+     "Supreme Court"
+    ]
+   }
+  ],
+  "600001": [
+   200,
+   {
+    "source": "india_post",
+    "postal_code": "600001",
+    "city": "Chennai",
+    "state": "TN",
+    "localities": [
+     "Chennai",
+     "Flower Bazaar",
+     "Govt Stanley Hospital",
+     "MPT AO",
+     "Mannady (Chennai)",
+     "Mint Building",
+     "Sowcarpet"
+    ]
+   }
+  ],
+  "682001": [
+   200,
+   {
+    "source": "india_post",
+    "postal_code": "682001",
+    "city": "Ernakulam",
+    "state": "KL",
+    "localities": [
+     "Kochi"
+    ]
+   }
+  ],
+  "999999": [
+   404,
+   {
+    "error": {
+     "code": "not_found",
+     "message": "We don't know that PIN code. Check it, or fill in the address."
+    }
+   }
+  ],
+  "reverse": [
+   200,
+   {
+    "source": "openstreetmap",
+    "country": "IN",
+    "state": "KA",
+    "city": "Bengaluru",
+    "address_line2": "7th Cross Road, Old Thippasandra, Indiranagar",
+    "postal_code": "560038"
+   }
+  ]
+ },
+ "languages": {
+  "fr": [
+   {
+    "code": "fr",
+    "name": "French",
+    "native": "Français"
+   },
+   {
+    "code": "fy",
+    "name": "Western Frisian",
+    "native": null
+   },
+   {
+    "code": "af",
+    "name": "Afrikaans",
+    "native": null
+   }
+  ],
+  "francais": [
+   {
+    "code": "fr",
+    "name": "French",
+    "native": "Français"
+   }
+  ],
+  "Français": [
+   {
+    "code": "fr",
+    "name": "French",
+    "native": "Français"
+   }
+  ],
+  "tam": [
+   {
+    "code": "ta",
+    "name": "Tamil",
+    "native": "தமிழ்"
+   }
+  ],
+  "sign": [
+   {
+    "code": "ins",
+    "name": "Indian Sign Language",
+    "native": null
+   },
+   {
+    "code": "ase",
+    "name": "American Sign Language",
+    "native": null
+   },
+   {
+    "code": "bfi",
+    "name": "British Sign Language",
+    "native": null
+   }
+  ],
+  "ka": [
+   {
+    "code": "ka",
+    "name": "Georgian",
+    "native": "ქართული"
+   },
+   {
+    "code": "kn",
+    "name": "Kannada",
+    "native": "ಕನ್ನಡ"
+   },
+   {
+    "code": "ks",
+    "name": "Kashmiri",
+    "native": "कॉशुर"
+   },
+   {
+    "code": "kfr",
+    "name": "Kachchi",
+    "native": null
+   },
+   {
+    "code": "kl",
+    "name": "Kalaallisut",
+    "native": null
+   },
+   {
+    "code": "kk",
+    "name": "Kazakh",
+    "native": "Қазақ"
+   },
+   {
+    "code": "kok",
+    "name": "Konkani",
+    "native": "कोंकणी"
+   },
+   {
+    "code": "af",
+    "name": "Afrikaans",
+    "native": null
+   }
+  ],
+  "e": [
+   {
+    "code": "en",
+    "name": "English",
+    "native": null
+   },
+   {
+    "code": "eo",
+    "name": "Esperanto",
+    "native": null
+   },
+   {
+    "code": "et",
+    "name": "Estonian",
+    "native": "Eesti"
+   },
+   {
+    "code": "ee",
+    "name": "Ewe",
+    "native": null
+   },
+   {
+    "code": "eu",
+    "name": "Basque",
+    "native": "Euskara"
+   },
+   {
+    "code": "es",
+    "name": "Spanish",
+    "native": "Español"
+   },
+   {
+    "code": "bn",
+    "name": "Bengali",
+    "native": "বাংলা"
+   },
+   {
+    "code": "te",
+    "name": "Telugu",
+    "native": "తెలుగు"
+   }
+  ],
+  "bangla": [
+   {
+    "code": "bn",
+    "name": "Bengali",
+    "native": "বাংলা"
+   }
+  ],
+  "isl": [
+   {
+    "code": "ins",
+    "name": "Indian Sign Language",
+    "native": null
+   },
+   {
+    "code": "is",
+    "name": "Icelandic",
+    "native": "Íslenska"
+   },
+   {
+    "code": "bi",
+    "name": "Bislama",
+    "native": null
+   }
+  ],
+  "zz": []
+ }
+}
