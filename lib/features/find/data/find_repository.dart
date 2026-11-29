@@ -18,6 +18,15 @@ class VisitFilter extends Notifier<({String? area, bool today})> {
   void set({String? area, required bool today}) => state = (area: area, today: today);
 }
 
+/// Filters another screen (FMD AI) wants Find to show.
+final findPresetProvider = NotifierProvider<FindPreset, ({String? specialty, String? treatment})?>(FindPreset.new);
+
+class FindPreset extends Notifier<({String? specialty, String? treatment})?> {
+  @override
+  ({String? specialty, String? treatment})? build() => null;
+  void set(({String? specialty, String? treatment})? v) => state = v;
+}
+
 const emptySearch = (q: '', specialty: null, treatment: null, language: null, sort: 'relevance', page: 1);
 
 /// GET /providers. The order is the server's: never sorted, filtered or re-ranked here.

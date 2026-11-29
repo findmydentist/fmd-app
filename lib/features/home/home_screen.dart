@@ -39,7 +39,7 @@ class HomeScreen extends ConsumerWidget {
           mainAxisAlignment: MainAxisAlignment.end,
           children: [
             AppSwitcherButton(),
-            if (Config.demo) ...[SizedBox(width: 10), NotificationBell()],
+            if (Config.demo) ...[SizedBox(width: 8), _ChatButton(), SizedBox(width: 8), NotificationBell()],
           ],
         ),
         const Gap(8),
@@ -137,6 +137,7 @@ class HomeScreen extends ConsumerWidget {
           onPressed: () => context.go('/verify'),
         ),
         if (dp.council != null) Btn.small('Edit registration', onPressed: () => context.push('/profile/registration')),
+        if (Config.demo) Btn.small('My profile', onPressed: () => context.go('/profile')),
       ],
     );
   }
@@ -193,4 +194,10 @@ class _Card extends StatelessWidget {
       ],
     ),
   );
+}
+
+class _ChatButton extends StatelessWidget {
+  const _ChatButton();
+  @override
+  Widget build(BuildContext context) => RoundIconButton('chat', label: 'Chats', onTap: () => context.push('/chats'));
 }

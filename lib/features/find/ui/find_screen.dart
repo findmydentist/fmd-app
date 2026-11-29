@@ -130,6 +130,21 @@ class _FindScreenState extends ConsumerState<FindScreen> {
       if (_s.language != null) ('language', langs[_s.language] ?? _s.language!, () => _run(_with(language: null))),
     ];
     final visit = ref.watch(visitFilterProvider);
+    final preset = ref.watch(findPresetProvider);
+    if (preset != null) {
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        ref.read(findPresetProvider.notifier).set(null);
+        _q.clear();
+        _run((
+          q: '',
+          specialty: preset.specialty,
+          treatment: preset.treatment,
+          language: null,
+          sort: 'relevance',
+          page: 1,
+        ));
+      });
+    }
     final suggestions = _focus.hasFocus && _typing.length >= 2 ? ref.watch(suggestProvider(_typing)).value : null;
 
     final body = <Widget>[

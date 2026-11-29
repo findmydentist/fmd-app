@@ -6,6 +6,10 @@ import 'icon_paths.dart';
 
 /// A few more in the same style, for actions the prototype draws as text.
 const _extra = <String, String>{
+  'heart': '<path d="M12 20s-7-4.4-9-9.2C1.7 7.5 4 4.5 7.2 4.5c2 0 3.6 1 4.8 2.7 1.2-1.7 2.8-2.7 4.8-2.7 3.200 0 5.500 3 4.200 6.300C19 15.6 12 20 12 20z"/>',
+  'play': '<path d="M7 4.5v15l12-7.5z"/>',
+  'more': '<path d="M5 12h.01M12 12h.01M19 12h.01"/>',
+  'forward': '<path d="m13 5 7 7-7 7v-4c-5 0-7.500 1.5-9 4 0-6 3-10 9-10z"/>',
   'tooth': '<path d="M12 5c-2-2-7-2-7 3 0 3 1.5 4 2 7s1 5 2 5 1-5 3-5 2 5 3 5 1.5-2 2-5 2-4 2-7c0-5-5-5-7-3z"/>',
   'x': '<path d="M6 6l12 12M18 6 6 18"/>',
   'trash': '<path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/>',

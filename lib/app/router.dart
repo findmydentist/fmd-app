@@ -5,11 +5,14 @@ import 'package:material_ui/material_ui.dart';
 import '../core/state.dart';
 import '../features/account/ui/account_screen.dart';
 import '../features/account/ui/edit_details_screen.dart';
+import '../features/assistant/assistant_screen.dart';
 import '../features/auth/ui/auth_screens.dart';
 import '../features/booking/ui/appointments_screen.dart';
 import '../features/booking/ui/book_screen.dart';
 import '../features/clinic/ui/clinic_screens.dart';
+import '../features/chat/chat_screens.dart';
 import '../features/clinic_ops/ui/ops_screens.dart';
+import '../features/explore/ui/explore_screen.dart';
 import '../features/dentist_profile/ui/become_dentist_screen.dart';
 import '../features/dentist_profile/ui/my_profile_screen.dart';
 import '../features/dentist_profile/ui/registration_screen.dart';
@@ -133,6 +136,8 @@ final routerProvider = Provider<GoRouter>((ref) {
       r('/record/:id', (s) => RecordScreen(s.pathParameters['id']!)),
       r('/clinic-shared', (_) => const ClinicSharedScreen()),
       r('/notifications', (_) => const NotificationsScreen()),
+      r('/chats', (_) => const ChatsScreen()),
+      r('/chat/:id', (s) => ChatScreen(s.pathParameters['id']!)),
       r('/clinic-patient/:id', (s) => PatientScreen(s.pathParameters['id']!)),
       r('/clinic/email', (_) => const ClinicEmailGate()),
       r('/clinic/register', (_) => const RegisterClinicScreen()),
@@ -146,11 +151,12 @@ final routerProvider = Provider<GoRouter>((ref) {
               tabs: [
                 const DockTab('home', 'Home', 0),
                 const DockTab('search', 'Find', 1),
-                if (dentist) const DockTab('tooth', 'Profile', 2),
-                if (dentist) const DockTab('shield', 'Verify', 3),
-                // Patients get Visits in the bar; dentists (five tabs already) reach it from Home.
-                if (Config.demo && !dentist) const DockTab('cal', 'Visits', 5),
-                if (Config.demo && !dentist) const DockTab('folder', 'Records', 6),
+                // The website's phone tabs (demo): Explore and FMD AI. Visits, Records, and a dentist's profile and
+                // verification are reached from Home.
+                if (Config.demo) const DockTab('compass', 'Explore', 7),
+                if (Config.demo) const DockTab('spark', 'FMD AI', 8),
+                if (!Config.demo && dentist) const DockTab('tooth', 'Profile', 2),
+                if (!Config.demo && dentist) const DockTab('shield', 'Verify', 3),
                 const DockTab('user', 'Me', 4),
               ],
             );
@@ -164,6 +170,8 @@ final routerProvider = Provider<GoRouter>((ref) {
           StatefulShellBranch(routes: [r('/account', (s) => AccountScreen(tab: s.uri.queryParameters['tab']))]),
           StatefulShellBranch(routes: [r('/appointments', (_) => const AppointmentsScreen())]),
           StatefulShellBranch(routes: [r('/records', (_) => const RecordsScreen())]),
+          StatefulShellBranch(routes: [r('/explore', (_) => const ExploreScreen())]),
+          StatefulShellBranch(routes: [r('/assistant', (_) => const AssistantScreen())]),
         ],
       ),
       StatefulShellRoute.indexedStack(

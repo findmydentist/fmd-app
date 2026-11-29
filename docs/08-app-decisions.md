@@ -104,3 +104,10 @@ Where the demo is simpler than the backend, so check these against the real one:
 - Patients get a Records tab (demo); dentists reach it from Home (their dock is full).
 - Sharing is for 7 or 30 days only. The website also offers "until I stop"; left out, to keep shares limited in time.
 - Record images are the website's mock documents (`fmd-website/web/public/img/records`). All demo data.
+
+## Phase 6: Explore, chat, FMD AI (29 Nov 2026)
+
+- Demo tabs now match the website's phone view: Home, Find, Explore, FMD AI, Me (in the draft's dock). Visits,
+  Records, and a dentist's My profile and Verification are reached from Home. API builds keep the Phase 1 tabs.
+- FMD AI is scripted (owner's choice). Photos are the website's CC0 / public-domain pictures; reels are FMD's own.
+- Added `video_player` for the clips.

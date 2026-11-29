@@ -1,0 +1,280 @@
+part of 'demo_backend.dart';
+
+// Phase 6 (no backend yet, docs/apis-phase6.md): Explore, chats and FMD AI with scripted replies.
+// Rules (07-roadmap.md): only verified dentists, clinic owners and students post, patients never; FMD AI never
+// diagnoses or gives doses; urgent symptoms get "see a dentist today"; chats say "Not medical advice";
+// nothing is paid or sponsored.
+
+extension DemoExplore on DemoBackend {
+  J get _social =>
+      (_s['social'] ??= <String, dynamic>{
+            'liked': <String, dynamic>{},
+            'kept': <String, dynamic>{},
+            'following': <String, dynamic>{},
+            'seen': <String, dynamic>{},
+            'comments': <String, dynamic>{},
+            'posts': <dynamic>[],
+            'chats': <String, dynamic>{},
+            'ai': <String, dynamic>{},
+          })
+          as J;
+
+  List<dynamic> _listFor(String table, String key) => ((_social[table] as J)[key] ??= <dynamic>[]) as List<dynamic>;
+
+  String _ago(num hours) => DateTime.now().toUtc().subtract(Duration(minutes: (hours * 60).round())).toIso8601String();
+
+  J _creator(String id, [J? me]) {
+    final c = objs(data.explore['creators']).where((c) => c['id'] == id).firstOrNull;
+    final base = c ?? {'id': id, 'handle': id, 'name': _accountName(id), 'line': 'Dentist', 'book': null};
+    return {...base, 'following': me != null && _listFor('following', me['id'] as String).contains(id)};
+  }
+
+  /// Verified dentists and clinic owners may post. (Students would too, once they exist in the backend.)
+  bool _canPost(J me) =>
+      (me['dentist_profile'] as J?)?['verification_status'] == 'verified' ||
+      _clinics.any((c) => objs(c['members']).any((m) => m['user_id'] == me['id'] && m['role'] == 'owner'));
+
+  List<J> _allPosts() => [
+    ...objs(_social['posts']).reversed,
+    for (final p in objs(data.explore['posts'])) {...p, 'at': _ago(p['hours_ago'] as num)},
+  ];
+
+  J _postRead(J p, J? me) {
+    final id = p['id'] as String;
+    final uid = me?['id'] as String?;
+    final liked = uid != null && _listFor('liked', id).contains(uid);
+    return {
+      'id': id,
+      'creator': _creator(p['creator_id'] as String, me),
+      'images': [for (final i in strs(p['images'])) i.startsWith('data:') ? i : 'asset:data/explore/$i.webp'],
+      'label': p['label'],
+      'caption': p['caption'],
+      'tags': p['tags'],
+      'at': p['at'],
+      'likes': (p['likes'] as int? ?? 0) + _listFor('liked', id).length,
+      'liked': liked,
+      'kept': uid != null && _listFor('kept', uid).contains(id),
+      'comment_count': objs(p['comments']).length + _listFor('comments', id).length,
+    };
+  }
+
+  /// Public reading (visitors can browse); liking, commenting, following and posting need sign-in.
+  Future<_Res> _exploreRoutes(String m, List<String> seg, J b, Map<String, String> q, RequestOptions o) async {
+    J? me;
+    try {
+      me = _auth(o);
+    } on _Fail {
+      if (m != 'GET' || _cookie(o, 'fmd_refresh') != null) rethrow;
+    }
+    final what = seg.firstOrNull;
+    if (m == 'GET' && what == 'feed') {
+      var posts = _allPosts();
+      if (q['tab'] == 'following') {
+        final following = me == null ? const [] : _listFor('following', me['id'] as String);
+        posts = posts.where((p) => following.contains(p['creator_id'])).toList();
+      }
+      final text = (q['q'] ?? '').trim().toLowerCase().replaceAll('#', '');
+      if (text.isNotEmpty) {
+        posts = posts
+            .where(
+              (p) =>
+                  strs(p['tags']).any((t) => t.contains(text)) ||
+                  (p['caption'] as String).toLowerCase().contains(text) ||
+                  (_creator(p['creator_id'] as String)['name'] as String).toLowerCase().contains(text),
+            )
+            .toList();
+      }
+      return _Res(200, {
+        'posts': [for (final p in posts) _postRead(p, me)],
+        'can_post': me != null && _canPost(me),
+      });
+    }
+    if (m == 'GET' && what == 'topics') return _Res(200, data.explore['topics']);
+    if (m == 'GET' && what == 'clips') {
+      return _Res(200, [
+        for (final c in objs(data.explore['clips']))
+          {
+            ...c,
+            'video': 'data/reels/${c['id']}.mp4',
+            'poster': 'asset:data/reels/${c['id']}.jpg',
+            'likes': (c['likes'] as int) + _listFor('liked', c['id'] as String).length,
+            'liked': me != null && _listFor('liked', c['id'] as String).contains(me['id']),
+          },
+      ]);
+    }
+    if (m == 'GET' && what == 'moments') {
+      final seen = me == null ? const [] : _listFor('seen', me['id'] as String);
+      final rings = <String, List<J>>{};
+      for (final x in objs(data.explore['moments'])) {
+        (rings[x['creator_id'] as String] ??= []).add({
+          'image': 'asset:data/explore/${x['image']}.webp',
+          'caption': x['caption'],
+          'at': _ago(x['hours_ago'] as num),
+        });
+      }
+      return _Res(200, [
+        for (final e in rings.entries) {'creator': _creator(e.key, me), 'items': e.value, 'seen': seen.contains(e.key)},
+      ]);
+    }
+    if (what == 'posts' && seg.length == 3 && seg[2] == 'comments' && m == 'GET') {
+      final p = _allPosts().where((p) => p['id'] == seg[1]).firstOrNull;
+      if (p == null) _notFound('Post not found');
+      return _Res(200, [...objs(p['comments']), ...objs(_listFor('comments', seg[1]))]);
+    }
+
+    // Everything below changes something.
+    final user = me ?? _unauth('Not authenticated');
+    final uid = user['id'] as String;
+    _Res toggle(String table, String key, String value) {
+      final list = _listFor(table, key);
+      list.contains(value) ? list.remove(value) : list.add(value);
+      return _Res(204);
+    }
+
+    if (m == 'POST' && what == 'moments' && seg.length == 3 && seg[2] == 'seen') {
+      final list = _listFor('seen', uid);
+      if (!list.contains(seg[1])) list.add(seg[1]);
+      return _Res(204);
+    }
+    if (m == 'POST' && what == 'creators' && seg.length == 3 && seg[2] == 'follow') {
+      return toggle('following', uid, seg[1]);
+    }
+    if (m == 'POST' && what == 'clips' && seg.length == 3 && seg[2] == 'like') return toggle('liked', seg[1], uid);
+    if (m == 'POST' && what == 'posts' && seg.length == 3) {
+      if (!_allPosts().any((p) => p['id'] == seg[1])) _notFound('Post not found');
+      if (seg[2] == 'like') return toggle('liked', seg[1], uid);
+      if (seg[2] == 'keep') return toggle('kept', uid, seg[1]);
+      if (seg[2] == 'comments') {
+        final text = '${b['text'] ?? ''}'.trim();
+        if (text.isEmpty || text.length > 500) _invalid('Write a comment of up to 500 characters');
+        _listFor('comments', seg[1]).add(<String, dynamic>{'name': user['full_name'], 'text': text});
+        return _Res(201, {'ok': true});
+      }
+    }
+    if (m == 'POST' && what == 'posts' && seg.length == 1) {
+      if (!_canPost(user)) _forbid('Only verified dentists and clinic owners can post on FMD.');
+      final form = o.data as FormData;
+      final caption = ({for (final f in form.fields) f.key: f.value}['caption'] ?? '').trim();
+      if (caption.isEmpty || caption.length > 600) _invalid('Write a caption of up to 600 characters');
+      final file = form.files.firstOrNull?.value;
+      if (file == null) _invalid('Add a photo');
+      if (file.length > _maxRecordBytes) _bad('That photo is over 5 MB. Try a smaller one.');
+      (_social['posts'] as List).add(<String, dynamic>{
+        'id': _id('post'),
+        'creator_id': uid,
+        'images': ['data:image/jpeg;base64,${base64Encode(await _readAll(file))}'],
+        'caption': caption,
+        'tags': [for (final t in RegExp(r'#(\w+)').allMatches(caption)) t[1]!.toLowerCase()],
+        'likes': 0,
+        'comments': <dynamic>[],
+        'at': _now(),
+        'label': null,
+      });
+      return _Res(201, {'ok': true});
+    }
+    _notFound('Not Found');
+  }
+
+  // ───────────────────────────── chats ─────────────────────────────
+
+  List<dynamic> _chats(String userId) =>
+      ((_social['chats'] as J)[userId] ??= <dynamic>[
+            if (userId == data.explore['chat_owner'])
+              for (final c in objs(data.explore['chats']))
+                <String, dynamic>{
+                  'id': c['id'],
+                  'with_name': c['with_name'],
+                  'creator_id': c['creator_id'],
+                  'unread': c['unread'],
+                  'messages': <dynamic>[
+                    for (final x in objs(c['messages']))
+                      <String, dynamic>{'mine': x['mine'], 'text': x['text'], 'at': _ago(x['hours_ago'] as num)},
+                  ],
+                },
+          ])
+          as List<dynamic>;
+
+  _Res _chatRoutes(String m, List<String> seg, J b, J me) {
+    final chats = _chats(me['id'] as String);
+    if (m == 'GET' && seg.isEmpty) {
+      final list = objs(chats).toList()
+        ..sort(
+          (a, b) => (objs(b['messages']).lastOrNull?['at'] as String? ?? '').compareTo(
+            objs(a['messages']).lastOrNull?['at'] as String? ?? '',
+          ),
+        );
+      return _Res(200, [
+        for (final c in list) {...c}..['last'] = objs(c['messages']).lastOrNull,
+      ]);
+    }
+    if (m == 'POST' && seg.isEmpty) {
+      final c = _creator('${b['creator_id']}');
+      if (!objs(data.explore['creators']).any((x) => x['id'] == c['id'])) _notFound('Not found');
+      var chat = objs(chats).where((x) => x['creator_id'] == c['id']).firstOrNull;
+      if (chat == null) {
+        chat = <String, dynamic>{
+          'id': _id('chat'),
+          'with_name': c['name'],
+          'creator_id': c['id'],
+          'unread': 0,
+          'messages': <dynamic>[],
+        };
+        chats.add(chat);
+      }
+      return _Res(200, chat);
+    }
+    final chat = objs(chats).where((c) => c['id'] == seg.firstOrNull).firstOrNull;
+    if (chat == null) _notFound('Chat not found');
+    if (m == 'GET') {
+      chat['unread'] = 0;
+      return _Res(200, chat);
+    }
+    if (m == 'POST' && seg.length == 2 && seg[1] == 'messages') {
+      final text = '${b['text'] ?? ''}'.trim();
+      if (text.isEmpty || text.length > 1000) _invalid('Write a message of up to 1000 characters');
+      (chat['messages'] as List)
+        ..add(<String, dynamic>{'mine': true, 'text': text, 'at': _now()})
+        // Demo only: a canned answer, so the thread can be tried.
+        ..add(<String, dynamic>{
+          'mine': false,
+          'text': isUrgent(text)
+              ? 'If this is urgent, please call the clinic now, or go to the nearest emergency department.'
+              : "Thanks for your message. We'll get back to you during clinic hours. (Demo reply)",
+          'at': _now(),
+        });
+      return _Res(201, chat);
+    }
+    _notFound('Not Found');
+  }
+
+  // ───────────────────────────── FMD AI ─────────────────────────────
+
+  _Res _assistantRoutes(String m, List<String> seg, J b, J me) {
+    final uid = me['id'] as String;
+    final all = ((_social['ai'] as J)[uid] ??= <dynamic>[]) as List<dynamic>;
+    if (m == 'GET' && seg.length == 1 && seg[0] == 'conversations') return _Res(200, all.reversed.toList());
+    if (m == 'DELETE' && seg.firstOrNull == 'conversations') {
+      all.removeWhere((c) => seg.length == 1 || (c as Map)['id'] == seg[1]);
+      return _Res(204);
+    }
+    if (m == 'POST' && seg.length == 1 && seg[0] == 'messages') {
+      final text = '${b['text'] ?? ''}'.trim();
+      if (text.isEmpty || text.length > 1000) _invalid('Write up to 1000 characters');
+      var c = objs(all).where((c) => c['id'] == b['conversation_id']).firstOrNull;
+      if (c == null) {
+        c = <String, dynamic>{
+          'id': _id('ai'),
+          'title': text.length > 40 ? '${text.substring(0, 40)}…' : text,
+          'messages': <dynamic>[],
+        };
+        all.add(c);
+        if (all.length > 20) all.removeAt(0);
+      }
+      (c['messages'] as List)
+        ..add(<String, dynamic>{'role': 'user', 'text': text})
+        ..add(assistantReply(text));
+      return _Res(200, c);
+    }
+    _notFound('Not Found');
+  }
+}

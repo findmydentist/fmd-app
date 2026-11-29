@@ -7,6 +7,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:fmd_app/core/api/api_client.dart';
 import 'package:fmd_app/core/api/api_error.dart';
+import 'package:fmd_app/core/api/demo/assistant_script.dart';
 import 'package:fmd_app/core/api/demo/demo_backend.dart';
 import 'package:fmd_app/core/api/demo/demo_data.dart';
 import 'package:fmd_app/core/models/json.dart';
@@ -19,6 +20,7 @@ import 'package:fmd_app/features/booking/data/booking_repository.dart';
 import 'package:fmd_app/features/clinic/data/clinic_repository.dart';
 import 'package:fmd_app/features/clinic_ops/data/ops_repository.dart';
 import 'package:fmd_app/features/dentist_profile/data/dentist_profile_repository.dart';
+import 'package:fmd_app/features/explore/data/explore_repository.dart';
 import 'package:fmd_app/features/find/data/find_repository.dart';
 import 'package:fmd_app/features/notifications/data/notifications_repository.dart';
 import 'package:fmd_app/features/records/data/records_repository.dart';
@@ -471,6 +473,93 @@ void main() {
       'status': 'checked_in',
     });
     expect((await inbox(patient)).length, before);
+  });
+
+  test('FMD AI safety: urgent symptoms, no medicines or doses, never a diagnosis', () {
+    for (final q in [
+      'my jaw is swelling badly',
+      'there is swelling near my eye',
+      'I have trouble breathing and a bad tooth',
+      "my gum won't stop bleeding",
+      'my son knocked out a tooth',
+      'I had an accident and broke my tooth',
+      'high fever and tooth pain',
+    ]) {
+      final r = assistantReply(q);
+      expect(r['urgent'], isTrue, reason: q);
+      expect(r['text'], contains('contact a dentist today'), reason: q);
+    }
+    for (final q in ['which antibiotic should I take?', 'how many mg of ibuprofen', 'best painkiller for toothache']) {
+      expect(assistantReply(q)['text'], startsWith(noMedicines), reason: q);
+    }
+    final doses = RegExp(r'\b\d+\s?(mg|ml|mcg)\b');
+    for (final q in [
+      'cold sensitivity',
+      'implant',
+      'braces',
+      'whitening',
+      'cleaning',
+      'bleeding gums',
+      'my child',
+      'first visit',
+      'cost',
+      'hello',
+    ]) {
+      final text = assistantReply(q)['text'] as String;
+      expect(text, contains('not a diagnosis'), reason: q);
+      expect(doses.hasMatch(text), isFalse, reason: q);
+    }
+  });
+
+  test('explore and chats (Phase 6): only verified people post; browse without an account', () async {
+    final backend = DemoBackend(data, await DemoDb.open(data), latency: Duration.zero);
+    final visitor = await newApp(backend: backend);
+    final feed = await visitor.read(apiProvider).get<J>('/explore/feed');
+    expect((objs(feed['posts']).length, feed['can_post']), (6, false));
+    await expectLater(
+      visitor.read(apiProvider).post<dynamic>('/explore/posts/post1/like'),
+      throwsA(isA<ApiError>().having((e) => e.status, 'status', 401)),
+    );
+
+    final patient = await newApp(backend: backend);
+    await signIn(patient, '9000000001');
+    final photo = File('data/explore/toothbrush.webp')
+        .copySync('${Directory.systemTemp.createTempSync('fmd').path}/p.jpg');
+    await expectLater(
+      patient.read(exploreRepoProvider).publish(caption: 'hi', path: photo.path, filename: 'p.jpg'),
+      says('Only verified dentists and clinic owners can post on FMD.'),
+    );
+    final repo = patient.read(exploreRepoProvider);
+    await repo.like('post1');
+    await repo.comment('post1', 'Great result');
+    await repo.follow('c-perio');
+    final following = await patient.read(apiProvider).get<J>('/explore/feed', query: {'tab': 'following'});
+    expect(objs(following['posts']).every((p) => (p['creator'] as J)['id'] == 'c-perio'), isTrue);
+    expect(
+      objs((await patient.read(apiProvider).get<J>('/explore/feed', query: {'q': 'flossing'}))['posts']),
+      hasLength(1),
+    );
+
+    final dentist = await newApp(backend: backend);
+    await signIn(dentist, '9000000002');
+    await dentist
+        .read(exploreRepoProvider)
+        .publish(caption: 'Brush gently #gumhealth', path: photo.path, filename: 'p.jpg');
+    final after = objs((await dentist.read(apiProvider).get<J>('/explore/feed'))['posts']);
+    expect((after.length, (after.first['creator'] as J)['name']), (7, 'Dr. Karthik Iyer'));
+    final newDentist = await newApp(backend: backend);
+    await signIn(newDentist, '9000000004');
+    await expectLater(
+      newDentist.read(exploreRepoProvider).publish(caption: 'x', path: photo.path, filename: 'p.jpg'),
+      says('Only verified dentists and clinic owners can post on FMD.'),
+    );
+
+    await repo.send('chat-smile', 'Saturday 11:30 please');
+    final chat = await patient.read(apiProvider).get<J>('/me/chats/chat-smile');
+    expect(objs(chat['messages']).length, 4);
+    await expectLater(dentist.read(apiProvider).get<J>('/me/chats/chat-smile'), says('Chat not found'));
+    final ai = await repo.ask('my gums bleed', null);
+    expect(objs(ai['messages']).last['role'], 'assistant');
   });
 
   test('state persists between launches and sign-out ends the session', () async {

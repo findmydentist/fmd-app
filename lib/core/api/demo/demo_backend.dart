@@ -12,9 +12,11 @@ import 'package:flutter/foundation.dart' show debugPrint;
 
 import '../../models/json.dart';
 import '../../rules/rules.dart' as rules;
+import 'assistant_script.dart';
 import 'demo_data.dart';
 
 part 'demo_clinic_ops.dart';
+part 'demo_explore.dart';
 part 'demo_notifications.dart';
 part 'demo_records.dart';
 
@@ -1020,6 +1022,9 @@ class DemoBackend implements HttpClientAdapter {
       }
     }
 
+    if (seg.isNotEmpty && seg[0] == 'explore') return _exploreRoutes(m, seg.skip(1).toList(), b, q, o);
+    if (seg.isNotEmpty && seg[0] == 'assistant') return _assistantRoutes(m, seg.skip(1).toList(), b, _auth(o));
+
     // Find a dentist (public)
     if (route == 'GET /providers') return _Res(200, _searchWithVisits(q));
     if (route == 'GET /reference/areas') {
@@ -1514,6 +1519,7 @@ class DemoBackend implements HttpClientAdapter {
       return _Res(200, _dentistRead(me));
     }
 
+    if (seg.length >= 2 && seg[1] == 'chats') return _chatRoutes(m, seg.skip(2).toList(), b, me);
     if (seg.length >= 2 && seg[1] == 'notifications') return _notificationRoutes(m, seg.skip(2).toList(), b, me);
     if (seg.length >= 2 && seg[1] == 'records') return _recordRoutes(m, seg.skip(2).toList(), q, me, o);
     if (seg.length >= 2 && seg[1] == 'shares') return _shareRoutes(m, seg.skip(2).toList(), b, me);

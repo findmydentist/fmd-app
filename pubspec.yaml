@@ -27,6 +27,7 @@ dependencies:
   material_ui: ^1.11.1
   package_info_plus: ^10.2.2
   url_launcher: ^6.3.3
+  video_player: ^2.14.1
 
 dev_dependencies:
   flutter_test:
@@ -44,6 +45,8 @@ flutter:
     - data/
     - data/photos/
     - data/records/
+    - data/explore/
+    - data/reels/
   fonts:
     - family: PlusJakartaSans
       fonts:
