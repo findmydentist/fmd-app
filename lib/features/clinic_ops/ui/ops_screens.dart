@@ -259,6 +259,7 @@ class _CalendarScreenState extends ConsumerState<CalendarScreen> {
   });
 
   Future<void> _book(String clinic, String date) => showModalBottomSheet<void>(
+    useRootNavigator: true,
     context: context,
     isScrollControlled: true,
     showDragHandle: true,
@@ -454,6 +455,7 @@ class _PatientsScreenState extends ConsumerState<PatientsScreen> {
   });
 
   Future<void> _add(String clinic) => showModalBottomSheet<void>(
+    useRootNavigator: true,
     context: context,
     isScrollControlled: true,
     showDragHandle: true,

@@ -30,6 +30,7 @@ class DemoLoginButton extends ConsumerWidget {
       Btn.secondary('Demo login', icon: 'user', onPressed: () => _open(context, ref));
 
   Future<void> _open(BuildContext context, WidgetRef ref) => showModalBottomSheet<void>(
+    useRootNavigator: true,
     context: context,
     isScrollControlled: true,
     showDragHandle: true,

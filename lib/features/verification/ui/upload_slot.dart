@@ -68,6 +68,7 @@ class _UploadSlotState extends ConsumerState<UploadSlot> {
 
   Future<void> _choose() async {
     final pick = await showModalBottomSheet<String>(
+      useRootNavigator: true,
       context: context,
       showDragHandle: true,
       builder: (c) => SafeArea(

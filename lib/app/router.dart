@@ -18,6 +18,9 @@ import '../features/find/ui/find_screen.dart';
 import '../features/find/ui/how_screen.dart';
 import '../features/find/ui/profile_screen.dart';
 import '../features/home/home_screen.dart';
+import '../features/records/ui/clinic_shared_screen.dart';
+import '../features/records/ui/record_screen.dart';
+import '../features/records/ui/records_screen.dart';
 import '../features/invite/ui/invite_screen.dart';
 import '../features/verification/ui/verification_screen.dart';
 import '../shells/dock.dart';
@@ -126,6 +129,8 @@ final routerProvider = Provider<GoRouter>((ref) {
       r('/profile/treatments', (_) => const TreatmentsEditor()),
       r('/profile/rows/:kind', (s) => RowsEditor(s.pathParameters['kind']!)),
       r('/clinic', (_) => const ClinicGate()),
+      r('/record/:id', (s) => RecordScreen(s.pathParameters['id']!)),
+      r('/clinic-shared', (_) => const ClinicSharedScreen()),
       r('/clinic-patient/:id', (s) => PatientScreen(s.pathParameters['id']!)),
       r('/clinic/email', (_) => const ClinicEmailGate()),
       r('/clinic/register', (_) => const RegisterClinicScreen()),
@@ -143,6 +148,7 @@ final routerProvider = Provider<GoRouter>((ref) {
                 if (dentist) const DockTab('shield', 'Verify', 3),
                 // Patients get Visits in the bar; dentists (five tabs already) reach it from Home.
                 if (Config.demo && !dentist) const DockTab('cal', 'Visits', 5),
+                if (Config.demo && !dentist) const DockTab('folder', 'Records', 6),
                 const DockTab('user', 'Me', 4),
               ],
             );
@@ -155,6 +161,7 @@ final routerProvider = Provider<GoRouter>((ref) {
           StatefulShellBranch(routes: [r('/verify', (_) => const VerificationScreen())]),
           StatefulShellBranch(routes: [r('/account', (s) => AccountScreen(tab: s.uri.queryParameters['tab']))]),
           StatefulShellBranch(routes: [r('/appointments', (_) => const AppointmentsScreen())]),
+          StatefulShellBranch(routes: [r('/records', (_) => const RecordsScreen())]),
         ],
       ),
       StatefulShellRoute.indexedStack(

@@ -87,6 +87,15 @@ class HomeScreen extends ConsumerWidget {
             actions: [Btn.small('My appointments', onPressed: () => context.go('/appointments'))],
           ),
         ],
+        if (Config.demo) ...[
+          const Gap(12),
+          _Card(
+            icon: 'folder',
+            title: 'Health records',
+            body: 'Your X-rays, reports and prescriptions. Private unless you share them.',
+            actions: [Btn.small('Open records', onPressed: () => context.go('/records'))],
+          ),
+        ],
         if (ws > 0) ...[
           const Gap(12),
           _Card(

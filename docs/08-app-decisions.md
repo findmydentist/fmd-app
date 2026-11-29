@@ -98,3 +98,9 @@ Where the demo is simpler than the backend, so check these against the real one:
 - Clinic OS dock (demo): Today, Calendar, Patients, Tasks, Settings. Staff is reached from Today.
 - A demo clinic now confirms its own dentists' FMD requests; other dentists' requests still auto-confirm.
 - Receptionists run the desk but don't see clinical notes or visit details. Confirm this with the owner.
+
+## Phase 4: records (29 Nov 2026)
+
+- Patients get a Records tab (demo); dentists reach it from Home (their dock is full).
+- Sharing is for 7 or 30 days only. The website also offers "until I stop"; left out, to keep shares limited in time.
+- Record images are the website's mock documents (`fmd-website/web/public/img/records`). All demo data.

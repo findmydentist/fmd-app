@@ -20,6 +20,7 @@ import 'package:fmd_app/features/clinic/data/clinic_repository.dart';
 import 'package:fmd_app/features/clinic_ops/data/ops_repository.dart';
 import 'package:fmd_app/features/dentist_profile/data/dentist_profile_repository.dart';
 import 'package:fmd_app/features/find/data/find_repository.dart';
+import 'package:fmd_app/features/records/data/records_repository.dart';
 import 'package:fmd_app/features/verification/data/verification_repository.dart';
 
 late DemoData data;
@@ -358,6 +359,62 @@ void main() {
       patient.read(apiProvider).get<J>('/clinics/$c/today'),
       throwsA(isA<ApiError>().having((e) => e.status, 'status', 404)),
     );
+  });
+
+  test('records (Phase 4): private by default, time-limited sharing, access history, stop at once', () async {
+    final backend = DemoBackend(
+      data,
+      await DemoDb.open(data),
+      latency: Duration.zero,
+      asset: (p) async => File(p).readAsBytes(),
+    );
+    final patient = await newApp(backend: backend);
+    await signIn(patient, '9000000001');
+    final keep = patient.listen(recordsProvider, (_, _) {});
+    final records = await patient.read(recordsProvider.future);
+    expect(records, hasLength(6));
+    expect(records.any((r) => r.shared), isFalse);
+    // Someone else sees none of them.
+    final other = await newApp(backend: backend);
+    await signIn(other, '9000000005');
+    expect(await other.read(apiProvider).get<List<dynamic>>('/me/records'), isEmpty);
+    await expectLater(other.read(apiProvider).get<J>('/me/records/rec-xray'), says('Record not found'));
+
+    final repo = patient.read(recordsRepoProvider);
+    final to =
+        (await patient.read(apiProvider).get<List<dynamic>>('/me/records/recipients', query: {'q': 'smile'})).first
+            as J;
+    await expectLater(repo.share(recipient: to, records: ['rec-xray'], days: 365), says('Share for 7 or 30 days.'));
+    await repo.share(recipient: to, records: ['rec-xray'], days: 7);
+    expect((await patient.read(recordsProvider.future)).firstWhere((r) => r.id == 'rec-xray').shared, isTrue);
+
+    final desk = await newApp(backend: backend);
+    await signIn(desk, '9000000009');
+    await expectLater(
+      desk.read(apiProvider).get<List<dynamic>>('/clinics/smile-studio/shared'),
+      throwsA(isA<ApiError>().having((e) => e.status, 'status', 403)),
+    );
+    final dentist = await newApp(backend: backend);
+    await signIn(dentist, '9000000003');
+    final shared = objs(await dentist.read(apiProvider).get<List<dynamic>>('/clinics/smile-studio/shared')).single;
+    expect((shared['patient_name'], (shared['records'] as List).length), ('Priya Sharma', 1));
+    final file = '/clinics/smile-studio/shared/${shared['id']}/records/rec-xray/file';
+    final sub = dentist.listen(recordFileProvider(file), (_, _) {});
+    expect((await dentist.read(recordFileProvider(file).future)).length, greaterThan(1000));
+    sub.close();
+    final access = (await patient.read(apiProvider).get<J>('/me/records/rec-xray'))['access'] as List;
+    expect(objs(access).first['what'], 'viewed');
+    expect(objs(access).first['who'], contains('Smile Studio'));
+
+    await repo.stopSharing(shared['id'] as String);
+    await expectLater(dentist.read(apiProvider).get<dynamic>(file), says('This is no longer shared with you.'));
+    final image = File('data/records/xray.webp').copySync('${Directory.systemTemp.createTempSync('fmd').path}/old.jpg');
+    await repo.upload(path: image.path, filename: 'old.jpg', title: 'Old X-ray', type: 'xray');
+    final mine = (await patient.read(recordsProvider.future)).firstWhere((r) => r.source == 'you');
+    await expectLater(repo.delete('rec-plan'), says("Records from a clinic can't be deleted here."));
+    await repo.delete(mine.id);
+    expect(await patient.read(recordsProvider.future), hasLength(6));
+    keep.close();
   });
 
   test('state persists between launches and sign-out ends the session', () async {

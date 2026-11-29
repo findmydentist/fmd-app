@@ -43,6 +43,7 @@ flutter:
     - assets/img/
     - data/
     - data/photos/
+    - data/records/
   fonts:
     - family: PlusJakartaSans
       fonts:

@@ -305,6 +305,7 @@ class _FindScreenState extends ConsumerState<FindScreen> {
     }
     var sp = _s.specialty, tr = _s.treatment, la = _s.language;
     final apply = await showModalBottomSheet<bool>(
+      useRootNavigator: true,
       context: context,
       isScrollControlled: true,
       showDragHandle: true,

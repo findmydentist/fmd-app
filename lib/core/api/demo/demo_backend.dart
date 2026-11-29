@@ -15,6 +15,7 @@ import '../../rules/rules.dart' as rules;
 import 'demo_data.dart';
 
 part 'demo_clinic_ops.dart';
+part 'demo_records.dart';
 
 /// The demo's answer: status, JSON body (or raw bytes), cookies to set.
 class _Res {
@@ -1103,6 +1104,7 @@ class DemoBackend implements HttpClientAdapter {
         return _Res(201, _clinicRead(c));
       }
       final c = _clinic(seg[1]);
+      if (seg.length >= 3 && seg[2] == 'shared') return _sharedWithClinic(m, c, seg.skip(3).toList(), me);
       if (seg.length >= 3 && const ['today', 'appointments', 'patients', 'tasks'].contains(seg[2])) {
         return _opsRoutes(m, c, seg.skip(2).toList(), b, q, me);
       }
@@ -1483,6 +1485,8 @@ class DemoBackend implements HttpClientAdapter {
       return _Res(200, _dentistRead(me));
     }
 
+    if (seg.length >= 2 && seg[1] == 'records') return _recordRoutes(m, seg.skip(2).toList(), q, me, o);
+    if (seg.length >= 2 && seg[1] == 'shares') return _shareRoutes(m, seg.skip(2).toList(), b, me);
     if (seg.length >= 2 && seg[1] == 'appointments') return _appointmentRoutes(m, seg.skip(2).toList(), b, me);
     if (seg.length >= 2 && seg[1] == 'verification') return _verificationRoutes(m, seg.skip(2).toList(), b, me, o);
     _notFound('Not Found');

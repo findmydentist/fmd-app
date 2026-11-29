@@ -245,6 +245,7 @@ class _ProfilePhotoRowState extends ConsumerState<ProfilePhotoRow> {
 
   Future<void> _pick() async {
     final source = await showModalBottomSheet<ImageSource>(
+      useRootNavigator: true,
       context: context,
       showDragHandle: true,
       builder: (c) => SafeArea(

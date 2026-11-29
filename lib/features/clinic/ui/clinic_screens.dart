@@ -362,6 +362,20 @@ class ClinicHomeScreen extends ConsumerWidget {
         ),
         const Gap(18),
         if (Config.demo) TodaySection(k.id),
+        if (Config.demo && m.role != 'receptionist') ...[
+          CardBox(
+            onTap: () => context.push('/clinic-shared'),
+            child: Row(
+              children: [
+                const FmdIcon('folder', size: 22, color: T.accent),
+                const SizedBox(width: 12),
+                Expanded(child: Text('Records shared with us', style: T.h3)),
+                const FmdIcon('chev', size: 18, color: T.muted),
+              ],
+            ),
+          ),
+          const Gap(12),
+        ],
         if (m.owner) ...[
           CardBox(
             child: Column(

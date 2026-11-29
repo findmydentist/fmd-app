@@ -50,6 +50,7 @@ class AppSwitcherButton extends ConsumerWidget {
   }
 
   static Future<void> showSwitcher(BuildContext context, WidgetRef ref) => showModalBottomSheet<void>(
+    useRootNavigator: true,
     context: context,
     showDragHandle: true,
     builder: (sheet) {
