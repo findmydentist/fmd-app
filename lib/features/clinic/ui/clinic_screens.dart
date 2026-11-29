@@ -12,7 +12,6 @@ import '../../../core/rules/rules.dart' as rules;
 import '../../../core/state.dart';
 import '../../../core/widgets/scaffolds.dart';
 import '../../../core/widgets/ui.dart';
-import '../../../shells/app_switcher.dart';
 import '../../account/ui/security_widgets.dart';
 import '../../auth/ui/auth_screens.dart' show fillOut;
 import '../data/clinic_repository.dart';
@@ -323,12 +322,7 @@ class ClinicHomeScreen extends ConsumerWidget {
           ..invalidate(invitesProvider(k.id));
       },
       children: [
-        const Row(
-          children: [
-            Expanded(child: _Product()),
-            AppSwitcherButton(),
-          ],
-        ),
+        const _Product(),
         const Gap(18),
         Row(
           children: [

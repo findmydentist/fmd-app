@@ -1,6 +1,8 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../../../app/config.dart';
 import '../../../app/theme/tokens.dart';
 import '../../../core/api/api_error.dart';
 import '../../../core/models/me.dart' show ProfileItem;
@@ -135,10 +137,16 @@ List<Widget> publicProfileBody(ProviderDetail d) {
             style: T.small,
           ),
           const Gap(12),
-          const Notice(
-            "Online booking is coming soon. Until then, contact the dentist's clinic directly.",
-            icon: 'cal',
-          ),
+          if (Config.demo)
+            Builder(
+              builder: (context) =>
+                  Btn('Book an appointment', icon: 'cal', onPressed: () => context.push('/book/${d.publicId}')),
+            )
+          else
+            const Notice(
+              "Online booking is coming soon. Until then, contact the dentist's clinic directly.",
+              icon: 'cal',
+            ),
         ],
       ),
     ),

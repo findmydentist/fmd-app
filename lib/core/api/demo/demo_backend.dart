@@ -583,6 +583,99 @@ class DemoBackend implements HttpClientAdapter {
     ];
   }
 
+  // ───────────────────────────── appointments (Phase 2) ─────────────────────────────
+
+  List<dynamic> get _appointmentList => (_s['appointments'] ??= <dynamic>[]) as List<dynamic>;
+  List<J> get _appointments => objs(_appointmentList);
+
+  /// Mon–Sat for a week, India time, at least 2 hours ahead, minus what is already booked
+  /// (the website's POLICY in fmd-website/web/src/sample).
+  List<J> _openDays(String publicId) {
+    const times = [
+      '10:00',
+      '10:30',
+      '11:00',
+      '11:30',
+      '12:30',
+      '13:00',
+      '13:30',
+      '14:00',
+      '14:30',
+      '15:00',
+      '15:30',
+      '16:00',
+      '16:30',
+      '17:00',
+      '17:30',
+      '18:00',
+      '18:30',
+    ];
+    final earliest = DateTime.now().add(const Duration(hours: 2));
+    final today = DateTime.now().toUtc().add(const Duration(hours: 5, minutes: 30));
+    final taken = {
+      for (final a in _appointments)
+        if (a['public_id'] == publicId && a['status'] != 'cancelled') '${a['date']} ${a['time']}',
+    };
+    final days = <J>[];
+    for (var i = 0; i < 7; i++) {
+      final d = today.add(Duration(days: i));
+      if (d.weekday == DateTime.sunday) continue;
+      final date = d.toIso8601String().substring(0, 10);
+      final slots = [
+        for (final t in times)
+          if (!taken.contains('$date $t') && DateTime.parse('${date}T$t:00+05:30').isAfter(earliest)) t,
+      ];
+      if (slots.isNotEmpty) days.add({'date': date, 'slots': slots});
+    }
+    return days;
+  }
+
+  _Res _appointmentRoutes(String m, List<String> seg, J b, J me) {
+    J read(J a) {
+      // Demo stand-in for the clinic: a request is confirmed after 20 s.
+      if (a['status'] == 'requested' &&
+          DateTime.now().difference(DateTime.parse(a['created_at'] as String)).inSeconds >= 20) {
+        a['status'] = 'confirmed';
+      }
+      return {...a}..remove('user_id');
+    }
+
+    final mine = _appointments.where((a) => a['user_id'] == me['id']);
+    if (m == 'GET' && seg.isEmpty) return _Res(200, [for (final a in mine) read(a)]);
+    if (m == 'POST' && seg.isEmpty) {
+      final id = '${b['public_id']}';
+      final card = _cards()[id];
+      if (card == null) _notFound('Dentist not found');
+      if (!const ['consultation', 'cleaning', 'followup', 'treatment'].contains(b['reason'])) {
+        _invalid('Choose what the visit is for');
+      }
+      final open = _openDays(id).any((d) => d['date'] == b['date'] && (d['slots'] as List).contains(b['time']));
+      if (!open) _conflict("That time isn't open any more. Please pick another.");
+      final a = <String, dynamic>{
+        'id': _id('appt'),
+        'user_id': me['id'],
+        'public_id': id,
+        'dentist_name': card['name'],
+        'date': b['date'],
+        'time': b['time'],
+        'reason': b['reason'],
+        'note': b['note'],
+        'status': 'requested',
+        'created_at': _now(),
+      };
+      _appointmentList.add(a);
+      return _Res(201, read(a));
+    }
+    if (m == 'POST' && seg.length == 2 && seg[1] == 'cancel') {
+      final a = mine.where((a) => a['id'] == seg[0]).firstOrNull;
+      if (a == null) _notFound('Appointment not found');
+      if (a['status'] == 'cancelled') _conflict('This appointment is already cancelled.');
+      a['status'] = 'cancelled';
+      return _Res(200, read(a));
+    }
+    _notFound('Not Found');
+  }
+
   // ───────────────────────────── clinics ─────────────────────────────
 
   J _clinic(String id) => _clinics.firstWhere((c) => c['id'] == id, orElse: () => _notFound('Clinic not found'));
@@ -804,6 +897,11 @@ class DemoBackend implements HttpClientAdapter {
       final t = (q['q'] ?? '').trim();
       if (t.length < 2 || t.length > 60) _invalid('String should have at least 2 characters');
       return _Res(200, _suggest(t));
+    }
+    // Phase 2 (no backend yet, docs/apis-phase2.md): open times for a listed dentist.
+    if (m == 'GET' && seg.length == 3 && seg[0] == 'providers' && seg[2] == 'slots') {
+      if (!_cards().containsKey(seg[1])) _notFound('Dentist not found');
+      return _Res(200, {'days': _openDays(seg[1])});
     }
     if (m == 'GET' && seg.length >= 2 && seg[0] == 'providers') {
       final id = seg[1];
@@ -1255,6 +1353,7 @@ class DemoBackend implements HttpClientAdapter {
       return _Res(200, _dentistRead(me));
     }
 
+    if (seg.length >= 2 && seg[1] == 'appointments') return _appointmentRoutes(m, seg.skip(2).toList(), b, me);
     if (seg.length >= 2 && seg[1] == 'verification') return _verificationRoutes(m, seg.skip(2).toList(), b, me, o);
     _notFound('Not Found');
   }

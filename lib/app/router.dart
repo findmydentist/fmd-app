@@ -6,6 +6,8 @@ import '../core/state.dart';
 import '../features/account/ui/account_screen.dart';
 import '../features/account/ui/edit_details_screen.dart';
 import '../features/auth/ui/auth_screens.dart';
+import '../features/booking/ui/appointments_screen.dart';
+import '../features/booking/ui/book_screen.dart';
 import '../features/clinic/ui/clinic_screens.dart';
 import '../features/dentist_profile/ui/become_dentist_screen.dart';
 import '../features/dentist_profile/ui/my_profile_screen.dart';
@@ -18,6 +20,7 @@ import '../features/home/home_screen.dart';
 import '../features/invite/ui/invite_screen.dart';
 import '../features/verification/ui/verification_screen.dart';
 import '../shells/dock.dart';
+import 'config.dart';
 import 'splash.dart';
 
 const _authPaths = {'/welcome', '/login', '/register', '/register/dentist', '/forgot'};
@@ -105,6 +108,7 @@ final routerProvider = Provider<GoRouter>((ref) {
         ),
       ),
       // Pushed over the shells (no dock).
+      r('/book/:id', (s) => BookScreen(s.pathParameters['id']!)),
       r('/account/edit', (_) => const EditDetailsScreen()),
       r('/dentist/join', (_) => const BecomeDentistScreen()),
       r('/profile/registration', (_) => const RegistrationScreen()),
@@ -126,9 +130,11 @@ final routerProvider = Provider<GoRouter>((ref) {
               tabs: [
                 const DockTab('home', 'Home', 0),
                 const DockTab('search', 'Find', 1),
-                if (dentist) const DockTab('user', 'My profile', 2),
-                if (dentist) const DockTab('shield', 'Verification', 3),
-                const DockTab('lock', 'Account', 4),
+                if (dentist) const DockTab('smile', 'Profile', 2),
+                if (dentist) const DockTab('shield', 'Verify', 3),
+                // Patients get Visits in the bar; dentists (five tabs already) reach it from Home.
+                if (Config.demo && !dentist) const DockTab('cal', 'Visits', 5),
+                const DockTab('user', 'Me', 4),
               ],
             );
           },
@@ -139,6 +145,7 @@ final routerProvider = Provider<GoRouter>((ref) {
           StatefulShellBranch(routes: [r('/profile', (_) => const MyProfileScreen())]),
           StatefulShellBranch(routes: [r('/verify', (_) => const VerificationScreen())]),
           StatefulShellBranch(routes: [r('/account', (s) => AccountScreen(tab: s.uri.queryParameters['tab']))]),
+          StatefulShellBranch(routes: [r('/appointments', (_) => const AppointmentsScreen())]),
         ],
       ),
       StatefulShellRoute.indexedStack(

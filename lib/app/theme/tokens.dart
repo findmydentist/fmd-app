@@ -1,17 +1,21 @@
 import 'package:cupertino_ui/cupertino_ui.dart' show CupertinoPageTransitionsBuilder;
 import 'package:material_ui/material_ui.dart';
 
-/// Draft 01 "Obsidian Royal" (docs/05-design.md). Dark only in v1 (owner decision, 29 Nov 2026).
+/// "Obsidian Royal", with the values of the website's phone view (fmd-website/web/src/app/globals.css). Dark only in v1 (owner decision, 29 Nov 2026).
 abstract final class T {
-  static const bg = Color(0xFF0B0E14);
-  static const surface = Color(0xFF141925);
-  static const surface2 = Color(0xFF1C2333);
-  static const fg = Color(0xFFF1F4FA);
-  static const muted = Color(0xFF9AA4B8);
-  static const border = Color(0x17FFFFFF); // rgba(255,255,255,.09)
-  static const accent = Color(0xFF3D7BFF);
+  static const bg = Color(0xFF04050A);
+  static const surface = Color(0xFF0B0E18);
+  static const surface2 = Color(0xFF10141F);
+  static const fg = Color(0xFFF3F5FA);
+  static const muted = Color(0xFF9EA7B9);
+  static const border = Color(0x16C8D7FF); // rgba(200,215,255,.085)
+  static const accent = Color(0xFF5B8CFF);
+
+  /// The website's primary button: near-white with dark text.
+  static const primary = Color(0xFFF3F5FA);
+  static const onPrimary = Color(0xFF070912);
   static const onAccent = Color(0xFFFFFFFF);
-  static const soft = Color(0x293D7BFF); // rgba(61,123,255,.16)
+  static const soft = Color(0x1A5B8CFF); // rgba(61,123,255,.16)
 
   static const ok = Color(0xFF2FBF71);
   static const error = Color(0xFFF0616D);

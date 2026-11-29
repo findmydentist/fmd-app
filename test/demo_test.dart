@@ -15,6 +15,7 @@ import 'package:fmd_app/core/rules/rules.dart' as rules;
 import 'package:fmd_app/core/state.dart';
 import 'package:fmd_app/features/account/data/account_repository.dart';
 import 'package:fmd_app/features/auth/data/auth_repository.dart';
+import 'package:fmd_app/features/booking/data/booking_repository.dart';
 import 'package:fmd_app/features/clinic/data/clinic_repository.dart';
 import 'package:fmd_app/features/dentist_profile/data/dentist_profile_repository.dart';
 import 'package:fmd_app/features/find/data/find_repository.dart';
@@ -260,6 +261,28 @@ void main() {
       (await staff.read(apiProvider).get<J>('/invitations/demo-invite-smile-studio'))['clinic_name'],
       'Smile Studio Dental',
     );
+  });
+
+  test('booking (Phase 2): open times, book, the slot is taken, cancel', () async {
+    final app = await newApp();
+    await signIn(app, '9000000001');
+    const id = 'FMD-D-55929995';
+    final sub = app.listen(slotsProvider(id), (_, _) {});
+    final days = await app.read(slotsProvider(id).future);
+    expect(days, isNotEmpty);
+    expect(days.every((d) => DateTime.parse(d.date).weekday != DateTime.sunday), isTrue);
+    final repo = app.read(bookingRepoProvider);
+    final a = await repo.book(publicId: id, date: days.last.date, time: days.last.slots.first, reason: 'consultation');
+    expect((a.status, a.upcoming), ('requested', true));
+    await expectLater(
+      repo.book(publicId: id, date: a.date, time: a.time, reason: 'cleaning'),
+      says("That time isn't open any more. Please pick another."),
+    );
+    await repo.cancel(a.id);
+    final list = app.listen(appointmentsProvider, (_, _) {});
+    expect((await app.read(appointmentsProvider.future)).single.status, 'cancelled');
+    list.close();
+    sub.close();
   });
 
   test('state persists between launches and sign-out ends the session', () async {

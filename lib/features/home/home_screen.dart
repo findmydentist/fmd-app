@@ -2,12 +2,12 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../../app/config.dart';
 import '../../app/theme/tokens.dart';
 import '../../core/models/me.dart';
 import '../../core/state.dart';
 import '../../core/widgets/scaffolds.dart';
 import '../../core/widgets/ui.dart';
-import '../../shells/app_switcher.dart';
 import '../verification/data/verification_repository.dart';
 import '../verification/ui/verification_banner.dart';
 
@@ -33,7 +33,6 @@ class HomeScreen extends ConsumerWidget {
         if (dp != null) ref.invalidate(verificationProvider);
       },
       children: [
-        const Align(alignment: Alignment.centerRight, child: AppSwitcherButton()),
         const VerificationBanner(),
         const Eyebrow('FMD Main'),
         const Gap(6),
@@ -76,6 +75,15 @@ class HomeScreen extends ConsumerWidget {
           )
         else
           _dentistCard(context, dp),
+        if (Config.demo) ...[
+          const Gap(12),
+          _Card(
+            icon: 'cal',
+            title: 'Appointments',
+            body: 'Book a visit with a verified dentist and follow its status.',
+            actions: [Btn.small('My appointments', onPressed: () => context.go('/appointments'))],
+          ),
+        ],
         if (ws > 0) ...[
           const Gap(12),
           _Card(

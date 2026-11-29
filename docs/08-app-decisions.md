@@ -71,3 +71,12 @@ Where the demo is simpler than the backend, so check these against the real one:
 - Location lookup returns one recorded address.
 - A submitted verification is moved to "in review" after 20 s and approved after 60 s, in place of FMD Admin.
 - FMD Admin and the Persona webhook are not served.
+
+## Website look and Phase 2 (owner, 29 Nov 2026)
+
+- **UI reference is now the website's phone view** (`fmd-website/web`): its Obsidian Royal values, light primary
+  buttons, logo + menu top bar and labelled bottom tab bar. This replaces the floating icon-only dock of
+  05-design.md. Screen layouts inside are still Phase 1's.
+- **Phase 2 (booking) started in demo mode** against proposed endpoints (`apis-phase2.md`). Hidden in `api` builds.
+- Not copied from the website: ratings and reviews, follow and posts, fees (07-roadmap.md "Don't copy"; the
+  backend has none of them), Explore and FMD AI tabs (Phase 6).

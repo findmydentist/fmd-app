@@ -77,7 +77,7 @@ class _BtnState extends State<Btn> {
     final k = widget.kind;
     final enabled = widget.onPressed != null && !_busy;
     final (bg, fg, side) = switch (k) {
-      BtnKind.primary => (T.accent, T.onAccent, BorderSide.none),
+      BtnKind.primary => (T.primary, T.onPrimary, BorderSide.none),
       BtnKind.secondary => (T.surface, T.fg, const BorderSide(color: T.border)),
       BtnKind.danger => (T.tint(T.error), T.error, BorderSide.none),
       BtnKind.ghost => (Colors.transparent, T.accent, BorderSide.none),
@@ -692,7 +692,11 @@ class Segmented extends StatelessWidget {
   @override
   Widget build(BuildContext context) => Container(
     padding: const EdgeInsets.all(4),
-    decoration: BoxDecoration(color: T.surface2, borderRadius: BorderRadius.circular(999)),
+    decoration: BoxDecoration(
+      color: T.surface,
+      borderRadius: BorderRadius.circular(999),
+      border: Border.all(color: T.border),
+    ),
     child: Row(
       children: [
         for (var i = 0; i < tabs.length; i++)
@@ -707,17 +711,14 @@ class Segmented extends StatelessWidget {
                   constraints: const BoxConstraints(minHeight: 40),
                   alignment: Alignment.center,
                   decoration: BoxDecoration(
-                    color: i == index ? T.accent : Colors.transparent,
+                    color: i == index ? T.surface2 : Colors.transparent,
+                    border: Border.all(color: i == index ? T.border : Colors.transparent),
                     borderRadius: BorderRadius.circular(999),
                   ),
                   child: Text(
                     tabs[i],
                     textAlign: TextAlign.center,
-                    style: TextStyle(
-                      fontWeight: FontWeight.w700,
-                      fontSize: 13,
-                      color: i == index ? T.onAccent : T.muted,
-                    ),
+                    style: TextStyle(fontWeight: FontWeight.w700, fontSize: 13, color: i == index ? T.fg : T.muted),
                   ),
                 ),
               ),

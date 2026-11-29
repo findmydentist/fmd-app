@@ -45,7 +45,9 @@ class Me {
   final DentistProfile? dentistProfile;
   final List<Workspace> workspaces;
 
-  String get firstName => fullName.trim().split(RegExp(r'\s+')).first;
+  /// "Dr. Meera Nair" greets as "Meera", not "Dr.".
+  String get firstName =>
+      fullName.trim().replaceFirst(RegExp(r'^dr\.?\s+', caseSensitive: false), '').split(RegExp(r'\s+')).first;
   bool get isDentist => dentistProfile != null;
   bool get hasAddress => addressLine1 != null && addressLine1!.isNotEmpty;
 
