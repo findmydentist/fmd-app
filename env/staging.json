@@ -1,1 +1,1 @@
-{ "FMD_FLAVOR": "staging", "FMD_API_BASE": "https://staging-api.findmydentist.io/api/v1" }
+{"FMD_FLAVOR": "staging", "FMD_API_BASE": "https://staging-api.findmydentist.io/api/v1", "FMD_DATA": "api"}

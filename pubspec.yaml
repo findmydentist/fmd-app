@@ -41,6 +41,8 @@ flutter:
   uses-material-design: true
   assets:
     - assets/img/
+    - data/
+    - data/photos/
   fonts:
     - family: PlusJakartaSans
       fonts:

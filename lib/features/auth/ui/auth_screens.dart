@@ -2,6 +2,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../../../app/config.dart';
 import '../../../app/theme/tokens.dart';
 import '../../../core/api/api_error.dart';
 import '../../../core/rules/rules.dart' as rules;
@@ -10,6 +11,7 @@ import '../../../core/widgets/scaffolds.dart';
 import '../../../core/widgets/ui.dart';
 import '../data/auth_repository.dart';
 import 'code_screen.dart';
+import 'demo_box.dart';
 
 String fillOut(String label) => 'Please fill out this field: $label.';
 
@@ -128,6 +130,7 @@ class WelcomeScreen extends StatelessWidget {
               LinkText('Find a dentist', onTap: () => context.push('/browse')),
             ],
           ),
+          if (Config.demo) const DemoLinks(),
         ],
       ),
     ),
@@ -272,6 +275,14 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
           ),
         ],
       ),
+      if (Config.demo)
+        DemoAccounts(
+          onPick: (mobile, password) => setState(() {
+            _id.text = mobile;
+            _pw.text = password;
+            _error = null;
+          }),
+        ),
     ],
   );
 }

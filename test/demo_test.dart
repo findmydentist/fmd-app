@@ -1,0 +1,290 @@
+// The demo backend through the app's own client, repositories and models: every Phase 1 flow, offline.
+import 'dart:io';
+import 'dart:typed_data';
+
+import 'package:cookie_jar/cookie_jar.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:fmd_app/core/api/api_client.dart';
+import 'package:fmd_app/core/api/api_error.dart';
+import 'package:fmd_app/core/api/demo/demo_backend.dart';
+import 'package:fmd_app/core/api/demo/demo_data.dart';
+import 'package:fmd_app/core/models/json.dart';
+import 'package:fmd_app/core/reference.dart';
+import 'package:fmd_app/core/rules/rules.dart' as rules;
+import 'package:fmd_app/core/state.dart';
+import 'package:fmd_app/features/account/data/account_repository.dart';
+import 'package:fmd_app/features/auth/data/auth_repository.dart';
+import 'package:fmd_app/features/clinic/data/clinic_repository.dart';
+import 'package:fmd_app/features/dentist_profile/data/dentist_profile_repository.dart';
+import 'package:fmd_app/features/find/data/find_repository.dart';
+import 'package:fmd_app/features/verification/data/verification_repository.dart';
+
+late DemoData data;
+
+Future<ProviderContainer> newApp({DemoBackend? backend}) async {
+  final b =
+      backend ??
+      DemoBackend(data, await DemoDb.open(data), latency: Duration.zero, asset: (p) async => File(p).readAsBytes());
+  final api = ApiClient(baseUrl: 'https://demo.test/api/v1', jar: CookieJar(), userAgent: 'FMD/test', adapter: b);
+  final c = ProviderContainer(overrides: [apiProvider.overrideWithValue(api)]);
+  addTearDown(c.dispose);
+  return c;
+}
+
+Future<void> signIn(ProviderContainer app, String mobile) async {
+  await app.read(authRepoProvider).loginWithPassword(mobile, 'Demo@1234');
+  await app.read(sessionProvider.notifier).reload();
+}
+
+Matcher says(String message) => throwsA(isA<ApiError>().having((e) => e.message, 'message', message));
+
+void main() {
+  setUpAll(() async => data = await DemoData.load((p) => File(p).readAsString()));
+
+  test('every demo account signs in and parses; wrong password and code are the real messages', () async {
+    for (var i = 1; i <= 9; i++) {
+      final app = await newApp();
+      await signIn(app, '900000000$i');
+      final me = app.read(sessionProvider).value!;
+      expect(me.phone, '+91900000000$i');
+      if (me.isDentist) {
+        expect(rules.isValidPublicId(me.dentistProfile!.publicId), isTrue);
+        await app.read(verificationProvider.future);
+      }
+      for (final w in me.workspaces) {
+        expect((await app.read(membershipProvider(w.clinicId).future)).role, w.role);
+        expect(await app.read(membersProvider(w.clinicId).future), hasLength(3));
+      }
+      expect((await app.read(sessionsProvider.future)).single.current, isTrue);
+    }
+    final app = await newApp();
+    final auth = app.read(authRepoProvider);
+    await expectLater(auth.loginWithPassword('9000000001', 'no'), says('Incorrect mobile number, email or password'));
+    await expectLater(
+      auth.sendOtp('+919111111111', 'login'),
+      says('No FMD account uses this mobile number. Register instead.'),
+    );
+    await auth.sendOtp('+919000000001', 'login');
+    await expectLater(
+      auth.sendOtp('+919000000001', 'login'),
+      says('Please wait 30 seconds before requesting another OTP.'),
+    );
+    await expectLater(
+      auth.loginWithOtp('+919000000001', '000000'),
+      says('That OTP is wrong or has expired. Request a new one.'),
+    );
+    await auth.loginWithOtp('+919000000001', '123456');
+    await auth.loginWithOtp('patient@demo.fmd.test', '123456');
+  });
+
+  test('reference lists and the forgot-password flow', () async {
+    final app = await newApp();
+    expect(await app.read(councilsProvider.future), hasLength(32));
+    expect(await app.read(statesProvider.future), hasLength(36));
+    expect((await app.read(treatmentsProvider.future)).length, 64);
+    expect((await app.read(languageSearchProvider('fr').future)).first['code'], 'fr');
+    final auth = app.read(authRepoProvider);
+    await auth.sendOtp('+919000000001', 'reset_password');
+    final proof = await auth.verifyResetCode('+919000000001', '123456');
+    await auth.resetPassword('+919000000001', proof, 'Smile#2027x');
+    await auth.loginWithPassword('9000000001', 'Smile#2027x');
+  });
+
+  test('sign up as a dentist, verify, submit; the profile sections round-trip', () async {
+    final app = await newApp();
+    final auth = app.read(authRepoProvider);
+    await expectLater(
+      auth.sendOtp('+919000000001', 'signup'),
+      says('An account with this mobile number already exists. Sign in instead.'),
+    );
+    await auth.sendOtp('+919812345678', 'signup');
+    await auth.register(
+      fullName: 'Asha Test',
+      phone: '+919812345678',
+      password: 'Smile#2026x',
+      otp: '123456',
+      marketing: false,
+      dentist: true,
+    );
+    await app.read(sessionProvider.notifier).reload();
+    expect(app.read(sessionProvider).value!.isDentist, isTrue);
+
+    final v = app.read(verificationProvider.notifier);
+    await app.read(verificationProvider.future);
+    final profile = app.read(dentistProfileRepoProvider);
+    await expectLater(profile.saveRegistration('KA', 'A-1', 2099), says("Registration year can't be in the future"));
+    await expectLater(
+      profile.saveRegistration('KA', 'ksdc a 12345', 2016),
+      throwsA(isA<ApiError>().having((e) => e.status, 'status', 409)),
+    );
+    await profile.saveRegistration('KA', 'A-99887', 2016);
+    await app.read(verificationProvider.future);
+    await expectLater(
+      v.addQualification({'degree': 'BDS', 'specialty': null, 'university': 'Govt Dental College', 'year': 2017}),
+      says("Your BDS (2017) can't be after the year you registered with the council (2016). Check both years."),
+    );
+    await v.addQualification({'degree': 'BDS', 'specialty': null, 'university': 'Govt Dental College ,', 'year': 2011});
+    await expectLater(
+      v.submit(),
+      says('Still needed: Registration certificate, A certificate for every degree you listed'),
+    );
+    final file = File('${Directory.systemTemp.createTempSync('fmd').path}/c.jpg')..writeAsBytesSync(Uint8List(64));
+    await v.upload(kind: 'registration_certificate', path: file.path, filename: 'c.jpg');
+    final q = app.read(verificationProvider).value!.vcase!.qualifications.single;
+    expect(q.university, 'Govt Dental College');
+    await v.upload(kind: 'degree_certificate', path: file.path, filename: 'bds.jpg', qualificationId: q.id);
+    expect(app.read(verificationProvider).value!.canSubmit, isTrue);
+    await v.submit();
+    expect(app.read(verificationProvider).value!.status, 'submitted');
+    await expectLater(
+      v.removeQualification(q.id),
+      says('Your documents are with our team. You can change them if we ask.'),
+    );
+
+    await profile.saveDetails(
+      about: 'I have treated families in Bengaluru for over ten years, gently and carefully.',
+      languages: ['en', 'kn'],
+    );
+    await profile.saveItems('treatment', [
+      {'code': 'scaling'},
+      {'title': 'Maxillary obturator fixing'},
+    ]);
+    await expectLater(
+      profile.saveItems('experience', [
+        {'title': 'Consultant', 'start_year': 2018},
+      ]),
+      says('Experience, entry 1: add the clinic, hospital or college'),
+    );
+    final dp = app.read(sessionProvider).value!.dentistProfile!;
+    expect(dp.treatments.map((t) => t.label), ['Scaling and polishing (teeth cleaning)', 'Maxillary obturator fixing']);
+    expect(dp.missing, containsAll(['Profile photo', 'Verified registration', 'Treatments offered']));
+  });
+
+  test('account: details, photo, address lookups, email, password, two-step, devices', () async {
+    final app = await newApp();
+    await signIn(app, '9000000005');
+    final acc = app.read(accountRepoProvider);
+    var me = app.read(sessionProvider).value!;
+    app.read(sessionProvider.notifier).set(await acc.updateDetails({...me.personalDetails, 'gender': 'female'}));
+    expect(app.read(sessionProvider).value!.gender, 'female');
+    final bytes = File('data/photos/karthik.jpg').readAsBytesSync();
+    app.read(sessionProvider.notifier).set(await acc.uploadPhoto(bytes, 'p.jpg'));
+    final url = app.read(sessionProvider).value!.photoUrl!;
+    expect((await app.read(ownPhotoProvider(url).future))!.length, bytes.length);
+    expect((await acc.pincode('560038'))['city'], 'Bangalore');
+    await expectLater(acc.pincode('999999'), says("We don't know that PIN code. Check it, or fill in the address."));
+    await acc.addEmail('rhea@example.com');
+    await acc.verifyEmail('123456');
+    await app.read(sessionProvider.notifier).reload();
+    me = app.read(sessionProvider).value!;
+    expect((me.email, me.emailVerified), ('rhea@example.com', true));
+    await expectLater(acc.changePassword('wrong', 'Smile#2027x'), says('Enter your current password to continue.'));
+    await acc.startMfa();
+    await acc.enableMfa('123456');
+    await app.read(authRepoProvider).loginWithPassword('9000000005', 'Demo@1234').then((challenge) async {
+      expect(challenge, isNotNull);
+      await app.read(authRepoProvider).verifyMfa(challenge!, '123456');
+    });
+    expect(await app.read(sessionsProvider.future), hasLength(1));
+  });
+
+  test('find: recorded searches, typo, no results, suggestions, profile and photo', () async {
+    final app = await newApp();
+    Future<dynamic> search(String q, {String? specialty}) => app.read(
+      searchProvider((q: q, specialty: specialty, treatment: null, language: null, sort: 'relevance', page: 1)).future,
+    );
+    final all = await search('');
+    expect(all.total, 89);
+    final gums = await search('bleeding gums');
+    expect(gums.items.first.reasons, contains('Verified MDS in Periodontology'));
+    expect((await search('orthodentist')).correctedQuery, isNotNull);
+    expect((await search('hair transplant')).total, 0);
+    expect((await search('iyer')).items, isNotEmpty); // not recorded: matched in the demo
+    final d = await app.read(
+      providerDetailProvider((id: gums.items.first.publicId, sid: gums.searchId, pos: 1)).future,
+    );
+    expect(d.name, gums.items.first.name);
+    final sub = app.listen(suggestProvider('bleeding'), (_, _) {});
+    expect(await app.read(suggestProvider('bleeding').future), isNotEmpty);
+    sub.close();
+    await signIn(app, '9000000002');
+    final mine = app.read(sessionProvider).value!.dentistProfile!.publicId;
+    expect(
+      (await app.read(providerDetailProvider((id: mine, sid: null, pos: null)).future)).photoUrl,
+      startsWith('asset:'),
+    );
+  });
+
+  test('clinic: email gate, register, invite, accept as staff, permissions, last owner', () async {
+    final backend = DemoBackend(data, await DemoDb.open(data), latency: Duration.zero);
+    final app = await newApp(backend: backend);
+    await signIn(app, '9000000005');
+    final clinics = app.read(clinicRepoProvider);
+    await expectLater(
+      clinics.create({'name': 'X', 'city': 'Y', 'phone': '+919845012345'}),
+      says('Verify your email before registering a clinic on Clinic OS.'),
+    );
+
+    await signIn(app, '9000000003');
+    final k = await clinics.create({
+      'name': 'Bright Dental',
+      'city': 'Mysuru',
+      'phone': '+919845012345',
+      'email': null,
+      'gstin': null,
+    });
+    final invite = await clinics.invite(k.id, 'frontdesk@demo.fmd.test', 'receptionist');
+    final token = invite.url!.split('/invite/').last;
+    await expectLater(
+      clinics.updateMember(k.id, 'demo-owner', {'status': 'deactivated'}),
+      says('A clinic must keep at least one active owner'),
+    );
+
+    final staff = await newApp(backend: backend);
+    final preview = await staff.read(apiProvider).get<J>('/invitations/$token');
+    expect(preview['email_hint'], rules.maskEmail('frontdesk@demo.fmd.test'));
+    await signIn(staff, '9000000009');
+    final accepted = await staff.read(apiProvider).post<J>('/invitations/$token/accept');
+    expect(accepted['role'], 'receptionist');
+    await expectLater(
+      staff.read(invitesProvider(k.id).future),
+      throwsA(isA<ApiError>().having((e) => e.status, 'status', 403)),
+    );
+    await expectLater(
+      staff.read(apiProvider).get<J>('/invitations/$token'),
+      throwsA(isA<ApiError>().having((e) => e.status, 'status', 404)),
+    );
+    // The demo's own seeded invite is still open.
+    expect(
+      (await staff.read(apiProvider).get<J>('/invitations/demo-invite-smile-studio'))['clinic_name'],
+      'Smile Studio Dental',
+    );
+  });
+
+  test('state persists between launches and sign-out ends the session', () async {
+    String? saved;
+    Future<DemoBackend> launch() async => DemoBackend(
+      data,
+      await DemoDb.open(data, read: () async => saved, write: (s) async => saved = s),
+      latency: Duration.zero,
+    );
+    final jar = CookieJar();
+    ProviderContainer app(DemoBackend b) => ProviderContainer(
+      overrides: [
+        apiProvider.overrideWithValue(
+          ApiClient(baseUrl: 'https://demo.test/api/v1', jar: jar, userAgent: 'FMD/test', adapter: b),
+        ),
+      ],
+    );
+    final first = app(await launch());
+    await signIn(first, '9000000001');
+    first.dispose();
+    final second = app(await launch());
+    expect((await second.read(sessionProvider.future))!.fullName, 'Priya Sharma');
+    await second.read(sessionProvider.notifier).signOut();
+    await second.read(sessionProvider.notifier).reload();
+    expect(second.read(sessionProvider).value, isNull);
+    second.dispose();
+  });
+}

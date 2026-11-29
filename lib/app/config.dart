@@ -2,6 +2,10 @@
 class Config {
   static const flavor = String.fromEnvironment('FMD_FLAVOR', defaultValue: 'local');
 
+  /// `demo`: every endpoint is answered on the phone from data/ (the default for now).
+  /// `api`: the real backend at [apiBase].
+  static const demo = String.fromEnvironment('FMD_DATA', defaultValue: 'demo') == 'demo';
+
   /// Android emulator → host: http://10.0.2.2:8000/api/v1. A phone on Wi-Fi: the machine's LAN IP.
   static const apiBase = String.fromEnvironment('FMD_API_BASE', defaultValue: 'http://10.0.2.2:8000/api/v1');
 

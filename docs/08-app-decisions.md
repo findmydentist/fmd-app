@@ -55,3 +55,19 @@ These are the only strings not copied from the docs, the prototype or the backen
   (`blurThreshold` in `lib/features/verification/ui/upload_slot.dart`). Tune it on real certificate photos.
 - Profile photos are cropped to a centre square on the phone before upload (the web shows "a square crop").
 - iOS has never been built here (Linux); CI builds it unsigned on macOS.
+
+## Demo mode (owner, 29 Nov 2026)
+
+For now the app runs on demo data; the real APIs are synced later. `FMD_DATA=demo` (default) answers the
+endpoints in `apis.md` on the phone (`lib/core/api/demo/`, data in `data/`) through the same client the real
+API uses. `FMD_DATA=api` talks to the backend.
+
+Where the demo is simpler than the backend, so check these against the real one:
+
+- Search and suggestions are recorded backend answers; anything not recorded is a plain word match (no concern
+  vocabulary or typo fixing).
+- OTP is always 123456; no SMS or email is sent. Only the 30 s resend limit is applied.
+- Uploaded certificates are not kept (only their names), so "get document file" answers 404.
+- Location lookup returns one recorded address.
+- A submitted verification is moved to "in review" after 20 s and approved after 60 s, in place of FMD Admin.
+- FMD Admin and the Persona webhook are not served.

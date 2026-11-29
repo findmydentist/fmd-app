@@ -2,6 +2,7 @@ import 'dart:async';
 
 import 'package:material_ui/material_ui.dart';
 
+import '../../../app/config.dart';
 import '../../../app/theme/tokens.dart';
 import '../../../core/api/api_error.dart';
 import '../../../core/widgets/scaffolds.dart';
@@ -128,6 +129,7 @@ class _CodeScreenState extends State<CodeScreen> {
         ],
       ),
       const Gap(12),
+      if (Config.demo) const Notice('Demo: the OTP is 123456.'),
       AutofillGroup(child: OtpField(controller: _code)),
       ErrorBox(_error),
       Btn(widget.button, key: _submitKey, busyLabel: widget.busyLabel, onPressed: _submit),

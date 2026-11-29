@@ -5,6 +5,19 @@ sign in, find verified dentists, manage their account; dentists get verified and
 staff use Clinic OS. Spec and context: [`docs/README.md`](docs/README.md). What production still needs from the
 backend team: [`BLOCKERS.md`](BLOCKERS.md).
 
+## Demo mode (the default for now)
+
+The app currently runs on **demo data**: every endpoint in `docs/apis.md` is answered on the phone by
+`lib/core/api/demo/` from `data/`, so no backend, SMS or network is needed. Accounts, password and OTP are in
+[`data/README.md`](data/README.md) (and listed on the Log in screen).
+
+```sh
+flutter run --dart-define-from-file=env/demo.json      # or no flag at all
+```
+
+**Switching to the real backend** is a build setting: the `local`, `staging` and `production` env files set
+`FMD_DATA=api`. The screens and repositories are the same in both.
+
 ## Setup
 
 | Tool | Version |
@@ -45,6 +58,7 @@ Each flavour is a file in `env/`, passed with `--dart-define-from-file`:
 
 | Flavour | File | API |
 |---|---|---|
+| demo (default) | `env/demo.json` | none: demo data |
 | local, Android emulator | `env/local.json` | `http://10.0.2.2:8000/api/v1` |
 | local, real phone | `env/<name>.local.json` (git-ignored) | `http://<your LAN IP>:8000/api/v1` |
 | staging | `env/staging.json` | placeholder: BLOCKERS.md #8 |

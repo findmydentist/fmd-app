@@ -1,3 +1,5 @@
+import 'dart:convert';
+
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -549,8 +551,13 @@ class _Results extends ConsumerWidget {
   }
 }
 
-/// Network photo from a relative API URL, or the first initial.
-ImageProvider? publicPhoto(String? url) => url == null ? null : CachedNetworkImageProvider(Config.absolute(url));
+/// A dentist's public photo: a relative API URL, or the demo's `asset:` / `data:` URL.
+ImageProvider? publicPhoto(String? url) {
+  if (url == null) return null;
+  if (url.startsWith('asset:')) return AssetImage(url.substring(6));
+  if (url.startsWith('data:')) return MemoryImage(base64Decode(url.substring(url.indexOf(',') + 1)));
+  return CachedNetworkImageProvider(Config.absolute(url));
+}
 
 class DentistCard extends StatelessWidget {
   const DentistCard(this.d, {super.key, required this.onTap});
