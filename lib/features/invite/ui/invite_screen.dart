@@ -49,6 +49,10 @@ class _InviteScreenState extends ConsumerState<InviteScreen> {
     final me = ref.watch(sessionProvider).value;
     return AuthPage(
       back: true,
+      onBack: () {
+        ref.read(pendingInviteProvider.notifier).set(null);
+        context.canPop() ? context.pop() : context.go('/welcome');
+      },
       children: [
         Text.rich(
           TextSpan(

@@ -1,83 +1,86 @@
-// Shown only in demo builds (FMD_DATA=demo): ways into every part of the app without a backend.
+// Shown only in demo builds (FMD_DATA=demo): one tap into any demo account.
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../../app/theme/tokens.dart';
+import '../../../core/api/api_error.dart';
 import '../../../core/api/demo/demo_backend.dart';
 import '../../../core/state.dart';
 import '../../../core/widgets/ui.dart';
+import '../data/auth_repository.dart';
 
 const _accounts = [
-  ('9000000001', 'Patient'),
-  ('9000000002', 'Verified dentist'),
-  ('9000000003', 'Clinic owner'),
-  ('9000000004', 'New dentist'),
-  ('9000000005', 'Patient, no email'),
-  ('9000000006', 'Under review'),
-  ('9000000007', 'Needs more info'),
-  ('9000000008', 'Rejected'),
-  ('9000000009', 'Receptionist'),
+  ('9000000001', 'Patient', 'Priya Sharma'),
+  ('9000000002', 'Verified dentist', 'Dr. Karthik Iyer'),
+  ('9000000003', 'Clinic owner', 'Dr. Ananya Rao'),
+  ('9000000004', 'New dentist', 'Dr. Meera Nair, not verified yet'),
+  ('9000000009', 'Receptionist', 'Kavitha Shetty'),
+  ('9000000005', 'Patient without email', 'Rhea Kapoor'),
+  ('9000000006', 'Dentist under review', 'Dr. Kavya Reddy'),
+  ('9000000007', 'Dentist asked for more', 'Dr. Farah Khan'),
+  ('9000000008', 'Dentist rejected', 'Dr. Rohan Mehta'),
 ];
 
-class DemoAccounts extends StatelessWidget {
-  const DemoAccounts({super.key, required this.onPick});
-  final void Function(String mobile, String password) onPick;
+/// "Demo login" button: a sheet of accounts, each signing in directly.
+class DemoLoginButton extends ConsumerWidget {
+  const DemoLoginButton({super.key});
+
   @override
-  Widget build(BuildContext context) => Padding(
-    padding: const EdgeInsets.only(top: 18),
-    child: CardBox(
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Text('Demo accounts', style: T.h3),
-          const Gap(4),
-          Text('Tap one to fill the form. Password Demo@1234, OTP 123456. Nothing leaves your phone.', style: T.small),
-          const Gap(10),
-          Wrap(
-            spacing: 8,
-            runSpacing: 8,
+  Widget build(BuildContext context, WidgetRef ref) =>
+      Btn.secondary('Demo login', icon: 'user', onPressed: () => _open(context, ref));
+
+  Future<void> _open(BuildContext context, WidgetRef ref) => showModalBottomSheet<void>(
+    context: context,
+    isScrollControlled: true,
+    showDragHandle: true,
+    builder: (sheet) {
+      Future<void> signIn(String mobile) async {
+        try {
+          final challenge = await ref.read(authRepoProvider).loginWithPassword(mobile, 'Demo@1234');
+          if (challenge != null) await ref.read(authRepoProvider).verifyMfa(challenge, '123456');
+          ref.read(pendingInviteProvider.notifier).set(null);
+          if (sheet.mounted) Navigator.pop(sheet);
+          await ref.read(sessionProvider.notifier).reload(); // the router takes it from here
+        } catch (e) {
+          // A password changed inside the demo, for example.
+          if (sheet.mounted) Navigator.pop(sheet);
+          if (context.mounted) toast(context, ApiError.from(e).message);
+        }
+      }
+
+      Future<void> reset() async {
+        final adapter = ref.read(apiProvider).dio.httpClientAdapter;
+        if (adapter is! DemoBackend) return;
+        await adapter.reset();
+        await ref.read(apiProvider).clearSession();
+        if (sheet.mounted) Navigator.pop(sheet);
+        if (context.mounted) toast(context, 'Demo data reset.');
+      }
+
+      return SafeArea(
+        child: ConstrainedBox(
+          constraints: BoxConstraints(maxHeight: MediaQuery.sizeOf(sheet).height * .8),
+          child: ListView(
+            shrinkWrap: true,
+            padding: const EdgeInsets.fromLTRB(T.pad, 0, T.pad, 16),
             children: [
-              for (final (mobile, label) in _accounts)
-                ActionChip(
-                  label: Text(label, style: const TextStyle(fontSize: 12.5)),
-                  backgroundColor: T.surface2,
-                  side: BorderSide.none,
-                  onPressed: () => onPick(mobile, 'Demo@1234'),
+              Text('Demo login', style: T.cardTitle),
+              const Gap(4),
+              Text('Tap an account to sign in. Everything is made up and stays on this phone.', style: T.small),
+              const Gap(10),
+              for (final (mobile, role, name) in _accounts)
+                ListTile(
+                  contentPadding: EdgeInsets.zero,
+                  title: Text(role, style: T.h3),
+                  subtitle: Text(name, style: T.small),
+                  trailing: const FmdIcon('chev', size: 18, color: T.muted),
+                  onTap: () => signIn(mobile),
                 ),
+              LinkText('Reset demo data', onTap: reset),
             ],
           ),
-        ],
-      ),
-    ),
-  );
-}
-
-/// Welcome screen: the seeded clinic invite, and a fresh start.
-class DemoLinks extends ConsumerWidget {
-  const DemoLinks({super.key});
-  @override
-  Widget build(BuildContext context, WidgetRef ref) => Wrap(
-    spacing: 18,
-    children: [
-      LinkText('Demo: open a clinic invite', onTap: () => context.push('/invite/demo-invite-smile-studio')),
-      LinkText(
-        'Reset demo data',
-        onTap: () async {
-          final adapter = ref.read(apiProvider).dio.httpClientAdapter;
-          if (adapter is! DemoBackend) return;
-          final ok = await confirm(
-            context,
-            title: 'Reset demo data',
-            body: 'Undo every change made in the demo?',
-            ok: 'Reset',
-          );
-          if (!ok) return;
-          await adapter.reset();
-          await ref.read(apiProvider).clearSession();
-          if (context.mounted) toast(context, 'Demo data reset.');
-        },
-      ),
-    ],
+        ),
+      );
+    },
   );
 }

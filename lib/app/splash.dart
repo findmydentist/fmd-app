@@ -18,7 +18,7 @@ class SplashScreen extends ConsumerWidget {
             child: Column(
               mainAxisSize: MainAxisSize.min,
               children: [
-                Image.asset('assets/img/logo-fmd.webp', height: 64, semanticLabel: 'FindMyDentist'),
+                Image.asset('assets/img/logo-mascot.webp', height: 140, semanticLabel: 'FindMyDentist'),
                 const Gap(28),
                 if (s.hasError)
                   ErrorView(s.error!, onRetry: () => ref.invalidate(sessionProvider))

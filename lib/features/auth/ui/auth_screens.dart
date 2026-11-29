@@ -21,7 +21,7 @@ class _Logo extends StatelessWidget {
   final double size;
   @override
   Widget build(BuildContext context) =>
-      Image.asset('assets/img/logo-fmd.webp', height: size, semanticLabel: 'FindMyDentist');
+      Image.asset('assets/img/logo-mascot.webp', height: size * 1.6, semanticLabel: 'FindMyDentist');
 }
 
 class _AuthTabs extends StatelessWidget {
@@ -40,7 +40,8 @@ class _AuthTabs extends StatelessWidget {
 
 /// Signed-out form page: logo on top, centred column.
 class AuthPage extends StatelessWidget {
-  const AuthPage({super.key, required this.children, this.back = false});
+  const AuthPage({super.key, required this.children, this.back = false, this.onBack});
+  final VoidCallback? onBack;
   final List<Widget> children;
   final bool back;
   @override
@@ -55,7 +56,7 @@ class AuthPage extends StatelessWidget {
                 RoundIconButton(
                   'back',
                   label: 'Back',
-                  onTap: () => context.canPop() ? context.pop() : context.go('/welcome'),
+                  onTap: onBack ?? () => context.canPop() ? context.pop() : context.go('/welcome'),
                 )
               else
                 const SizedBox(height: 44),
@@ -130,7 +131,7 @@ class WelcomeScreen extends StatelessWidget {
               LinkText('Find a dentist', onTap: () => context.push('/browse')),
             ],
           ),
-          if (Config.demo) const DemoLinks(),
+          if (Config.demo) ...[const Gap(14), const DemoLoginButton()],
         ],
       ),
     ),
@@ -275,14 +276,7 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
           ),
         ],
       ),
-      if (Config.demo)
-        DemoAccounts(
-          onPick: (mobile, password) => setState(() {
-            _id.text = mobile;
-            _pw.text = password;
-            _error = null;
-          }),
-        ),
+      if (Config.demo) ...const [Gap(14), DemoLoginButton()],
     ],
   );
 }

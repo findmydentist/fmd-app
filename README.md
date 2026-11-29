@@ -9,7 +9,7 @@ backend team: [`BLOCKERS.md`](BLOCKERS.md).
 
 The app currently runs on **demo data**: every endpoint in `docs/apis.md` is answered on the phone by
 `lib/core/api/demo/` from `data/`, so no backend, SMS or network is needed. Accounts, password and OTP are in
-[`data/README.md`](data/README.md) (and listed on the Log in screen).
+[`data/README.md`](data/README.md) (and available from the **Demo login** button).
 
 ```sh
 flutter run --dart-define-from-file=env/demo.json      # or no flag at all

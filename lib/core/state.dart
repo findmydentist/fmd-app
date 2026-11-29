@@ -53,6 +53,7 @@ class Session extends AsyncNotifier<Me?> {
     }
     await api.clearSession();
     ref.invalidate(activeClinicProvider);
+    ref.invalidate(pendingInviteProvider);
     expired = false;
     state = const AsyncData(null);
   }
