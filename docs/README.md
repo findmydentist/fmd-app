@@ -14,6 +14,7 @@ Read in this order:
 | [05-design.md](05-design.md) | The look (Draft 01 Obsidian Royal): tokens, type, components, navigation |
 | [06-flutter-structure.md](06-flutter-structure.md) | Project layout, packages, state, testing |
 | [07-roadmap.md](07-roadmap.md) | What comes after Phase 1, what the backend lacks, and what not to build |
+| [08-app-decisions.md](08-app-decisions.md) | Decisions made while building, and where the docs and the backend differ |
 | `reference/` | `rules.js` (every rule ported from the backend, tested), `api-samples.json` and `api-recorded-session.json` (real API responses) |
 
 ## The one-line version

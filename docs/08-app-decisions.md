@@ -1,0 +1,57 @@
+# App decisions and doc/backend gaps
+
+Written while building Phase 1 (29 Nov 2026). When the docs and the backend code disagreed, the code won.
+
+## Decisions (owner, 29 Nov 2026)
+
+| Question (01-context "still open") | Decision |
+|---|---|
+| Auth: cookie jar or token response | **Cookie jar.** `PersistCookieJar` stored in `flutter_secure_storage`; one shared refresh (`lib/core/api/api_client.dart`). A token response stays a backend option (BLOCKERS.md #2). |
+| Light theme in v1 | **Dark only.** All colours live in `lib/app/theme/tokens.dart`, so a light twin is one file. |
+| Receptionists in Clinic OS | **Yes, read-only,** exactly as the server allows: Home, Staff (read-only) and Settings (read-only). |
+| Welcome screen line "Book appointments and keep your records in one place" | **Dropped** (no booking yet). The patient Home line is shortened to "Find trusted dentists near you." for the same reason. |
+| App id | `io.findmydentist.fmd_app` (Android application id and iOS bundle id). |
+
+## Structure changes from 06-flutter-structure.md
+
+- **Models are hand-written** in `lib/core/models/`, one class per schema in `server/app/schemas/*`, reading only
+  the fields the app uses. They're small, have no code generation step, and the live tests parse real responses.
+  Generate them from `/openapi.json` if they grow.
+- **State:** `features/*/data/` holds both the repository and its Riverpod providers (no separate `state/`
+  folder: they're a few lines each).
+- **`features/home/`** was added for B1.
+- **Clinic OS routes** are `/clinic/home`, `/clinic/staff` and `/clinic/settings`, with the chosen workspace in
+  app state (`activeClinicProvider`). go_router doesn't allow a path parameter as a tab branch's first location.
+- Flutter 3.50 moved Material and Cupertino into `package:material_ui` and `package:cupertino_ui`.
+- No `app_links` package: Flutter's built-in deep linking hands `/invite/<token>` to go_router.
+
+## Where the docs and the backend differ
+
+| Docs say | Backend does | App does |
+|---|---|---|
+| 03 B2: 429 "Too many searches from your connection. Wait a minute and try again." | `providers.py _limit`: "Too many searches. Wait a minute and try again." | Shows the server's message. |
+| 04 / rules.js: identity requirement label "Identity (our team will confirm it by hand)" | That label only with `KYC_PROVIDER=manual` (production). The local default is `log`, which says "Identity and selfie check" and passes at once. | `tool/run_local_backend.sh` sets `manual`. The identity step also handles automatic providers. |
+| 02: refresh failure is "401 + cleared cookies" | The message is "Your session has ended. Log in again." | Log in shows that message after a session the server ended. |
+| 02: `login` is "phone or email" | `auth_service._find` normalises the phone itself; the web sends the field as typed. | Sends it as typed, like the web. |
+| 04: "Password needs …" | The server's own message is "Password must include …". | The client check runs first, so users see "Password needs …". |
+| 03 C5: the web says invitees use "this mobile number" | Invites go by email. | Says email. |
+| 01: a staging environment | No staging URL in the backend repo. | `env/staging.json` is a placeholder (BLOCKERS.md #8). |
+
+## Wording the docs don't give (app-only)
+
+These are the only strings not copied from the docs, the prototype or the backend team's apps:
+
+- Code screen with fewer than 6 digits: "Enter the 6-digit OTP."
+- Offline: "You're offline" / "Check your connection and try again."; other load failures: "Couldn't load this" + the API message.
+- Not a member of a clinic (404 on a clinic route): "You don't have access to this clinic" / "You may have been removed from it, or the link is for another account." → Back to FMD Main.
+- Location errors use the web's sentences, with "this site in your browser" changed to "FMD in your phone's settings".
+- Devices: the app's own sessions read "FMD app on Android 15 (Xiaomi 23076RN4BI)".
+- A verification case that hasn't been started (a patient who just added a registration): "Start your application" / "Four short steps, about 10 minutes." / Start verification.
+- Non-manual identity (never in production): "Test mode: the identity check passes at once.", "Start identity check", "I've finished: check again".
+
+## Quality notes
+
+- The blurry-photo warning uses the variance of the Laplacian on a 480 px grey copy, with a fixed threshold
+  (`blurThreshold` in `lib/features/verification/ui/upload_slot.dart`). Tune it on real certificate photos.
+- Profile photos are cropped to a centre square on the phone before upload (the web shows "a square crop").
+- iOS has never been built here (Linux); CI builds it unsigned on macOS.
