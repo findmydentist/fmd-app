@@ -3,16 +3,33 @@
 The prototype's "Full idea" mode (about 140 screens, 5 roles) is the long-term map. Build each part only when
 its backend exists. Ask the backend team for the order; this is a suggestion.
 
-| Phase | What | Backend today |
-|---|---|---|
-| 1 | Sign-in, account, Find a dentist, dentist verification and profile, Clinic OS basics | **Ready** (03-phase1-screens.md) |
-| 2 | Booking and appointments (patient), clinic locations and timings | Missing |
-| 3 | Clinic OS: today, calendar, patients, tasks | Missing |
-| 4 | Patient records and sharing (vault, access history) | Missing |
-| 5 | Notifications and push | Missing |
-| 6 | Explore (posts, clips, Moments), chat, FMD AI assistant | Missing |
-| 7 | Jobs and consultations, billing, reports, memberships and payments | Missing |
-| 8 | Dental students (FMD Scholar), dental companies | Missing |
+| Phase | What | Backend today | App status (29 Nov 2026) |
+|---|---|---|---|
+| 1 | Sign-in, account, Find a dentist, dentist verification and profile, Clinic OS basics | **Ready** (03-phase1-screens.md) | ✅ Built; works against the real local backend or demo data |
+| 2 | Booking and appointments (patient), clinic locations and timings | Missing | 🟡 Demo only (apis-phase2.md) |
+| 3 | Clinic OS: today, calendar, patients, tasks | Missing | 🟡 Demo only (apis-phase3.md) |
+| 4 | Patient records and sharing (vault, access history) | Missing | ⬜ Not started |
+| 5 | Notifications and push | Missing | ⬜ Not started |
+| 6 | Explore (posts, clips, Moments), chat, FMD AI assistant | Missing | ⬜ Not started |
+| 7 | Jobs and consultations, billing, reports, memberships and payments | Missing | ⬜ Not started |
+| 8 | Dental students (FMD Scholar), dental companies | Missing | ⬜ Not started |
+
+✅ done · 🟡 screens work on demo data, waiting for the backend API · ⬜ not started
+
+**Keep this table up to date** whenever a phase changes.
+
+### Status in detail
+
+**Phase 1** — built. Left: backend changes before production (`../BLOCKERS.md`), iOS never built on a device,
+release signing key.
+
+**Phase 2** — book, reschedule, cancel; clinic location and weekly timings (owner edits; they drive the open
+times). Left: real API, more than one location per clinic, reminders (Phase 5).
+
+**Phase 3** — today's counts, calendar (confirm, check in, complete, no-show, cancel, book at the desk), patients
+(search, filters, add, record, notes), tasks. FMD bookings with clinic dentists appear in the clinic calendar.
+Left: real API; consent, access history and retention for patient data (DPDP Act); branches, treatment plans,
+dental chart and files (on the website, not in the app).
 
 ## Don't copy these from the full draft
 
