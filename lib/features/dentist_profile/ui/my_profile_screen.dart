@@ -7,6 +7,7 @@ import '../../../app/theme/tokens.dart';
 import '../../../core/models/me.dart';
 import '../../../core/rules/rules.dart' as rules;
 import '../../../core/state.dart';
+import '../../../core/widgets/profile_header.dart';
 import '../../../core/widgets/scaffolds.dart';
 import '../../../core/widgets/ui.dart';
 import '../../account/ui/account_screen.dart' show OwnAvatar;
@@ -54,29 +55,27 @@ class MyProfileScreen extends ConsumerWidget {
       children: [
         if (dp.suspendedReason != null)
           ErrorBox("FMD has suspended your profile, so patients can't see it. Reason: ${dp.suspendedReason}"),
+        ProfileHeader(
+          name: rules.drName(me.fullName),
+          avatar: OwnAvatar(me: me, size: 108),
+          badges: [statusBadge(dp.verificationStatus), Pill(degreeLine.isEmpty ? 'Dentist' : degreeLine)],
+          lines: [?exp],
+          actions: [
+            Expanded(
+              child: Btn(
+                me.photoUrl != null ? 'Change photo' : 'Add photo',
+                icon: 'camera',
+                onPressed: () => context.go('/account'),
+              ),
+            ),
+          ],
+        ),
+        const Gap(14),
         CardBox(
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Row(
-                children: [
-                  OwnAvatar(me: me, size: 72),
-                  const SizedBox(width: 14),
-                  Expanded(
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Semantics(header: true, child: Text(rules.drName(me.fullName), style: T.cardTitle)),
-                        const Gap(3),
-                        Text(degreeLine.isEmpty ? 'Dentist' : degreeLine, style: T.bodyMuted),
-                        if (exp != null) Text(exp, style: T.small),
-                      ],
-                    ),
-                  ),
-                ],
-              ),
               if (dp.photoHiddenReason != null) _hidden(dp.photoHiddenReason),
-              LinkText(me.photoUrl != null ? 'Change photo' : 'Add photo', onTap: () => context.go('/account')),
               Wrap(
                 spacing: 10,
                 runSpacing: 6,

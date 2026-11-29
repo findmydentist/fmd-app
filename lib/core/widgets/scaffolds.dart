@@ -2,16 +2,14 @@ import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../app/theme/tokens.dart';
-import '../../shells/top_bar.dart';
 import 'ui.dart';
 
 /// Room left at the bottom of a tab page so content clears the floating dock.
-const dockClearance = 96.0;
+const dockClearance = 110.0;
 
 /// A tab page (inside a dock shell): edge-to-edge scroll, title block on top.
 class TabPage extends StatelessWidget {
-  const TabPage({super.key, required this.children, this.onRefresh, this.top, this.padding, this.bar = true});
-  final bool bar;
+  const TabPage({super.key, required this.children, this.onRefresh, this.top, this.padding});
   final List<Widget> children;
   final Future<void> Function()? onRefresh;
   final Widget? top;
@@ -25,16 +23,9 @@ class TabPage extends StatelessWidget {
     return Scaffold(
       body: SafeArea(
         bottom: false,
-        child: Column(
-          children: [
-            if (bar) const TopBar(),
-            Expanded(
-              child: onRefresh == null
-                  ? list
-                  : RefreshIndicator(onRefresh: onRefresh!, color: T.accent, backgroundColor: T.surface, child: list),
-            ),
-          ],
-        ),
+        child: onRefresh == null
+            ? list
+            : RefreshIndicator(onRefresh: onRefresh!, color: T.accent, backgroundColor: T.surface, child: list),
       ),
     );
   }

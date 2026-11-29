@@ -14,8 +14,11 @@ import '../data/booking_repository.dart';
 
 /// Book an appointment (the website's /book/[dentistId]): choose day, time and reason, review, booked.
 class BookScreen extends ConsumerStatefulWidget {
-  const BookScreen(this.publicId, {super.key});
+  const BookScreen(this.publicId, {super.key, this.rescheduleId});
   final String publicId;
+
+  /// Set when moving an existing appointment to another time.
+  final String? rescheduleId;
   @override
   ConsumerState<BookScreen> createState() => _BookScreenState();
 }
@@ -35,6 +38,11 @@ class _BookScreenState extends ConsumerState<BookScreen> {
   Future<void> _confirm() async {
     setState(() => _error = null);
     try {
+      if (widget.rescheduleId != null) {
+        await ref.read(bookingRepoProvider).reschedule(widget.rescheduleId!, date: _date!, time: _time!);
+        if (mounted) setState(() => _step = 2);
+        return;
+      }
       await ref
           .read(bookingRepoProvider)
           .book(
@@ -59,7 +67,7 @@ class _BookScreenState extends ConsumerState<BookScreen> {
     final picked = _date != null && _time != null;
 
     return PushedPage(
-      title: _step == 2 ? '' : 'Book an appointment',
+      title: _step == 2 ? '' : (widget.rescheduleId == null ? 'Book an appointment' : 'Reschedule'),
       onBack: _step == 1 ? () => setState(() => _step = 0) : null,
       bottom: switch (_step) {
         0 => Row(
@@ -104,9 +112,14 @@ class _BookScreenState extends ConsumerState<BookScreen> {
             child: Column(
               children: [
                 InfoRow('Dentist', name),
+                if (ref.watch(providerClinicProvider(widget.publicId)).value case final c?)
+                  InfoRow(
+                    'Where',
+                    [c.name, c.address, c.area].whereType<String>().where((s) => s.isNotEmpty).join(', '),
+                  ),
                 InfoRow('When', '${fmtDay(_date!)}, ${fmtTime(_time!)} (India time)'),
-                InfoRow('Visit for', visitTypes[_reason]!.$1),
-                InfoRow('Note', _note.text.trim().isEmpty ? '—' : _note.text.trim()),
+                if (widget.rescheduleId == null) InfoRow('Visit for', visitTypes[_reason]!.$1),
+                if (widget.rescheduleId == null) InfoRow('Note', _note.text.trim().isEmpty ? '—' : _note.text.trim()),
               ],
             ),
           ),
@@ -192,35 +205,37 @@ class _BookScreenState extends ConsumerState<BookScreen> {
         part('Morning', (h) => h < 12),
         part('Afternoon', (h) => h >= 12 && h < 16),
         part('Evening', (h) => h >= 16),
-        const Gap(22),
-        Text('What is the visit for?', style: T.cardTitle),
-        const Gap(10),
-        for (final MapEntry(:key, :value) in visitTypes.entries)
-          Padding(
-            padding: const EdgeInsets.only(bottom: 8),
-            child: _Choice(
-              selected: _reason == key,
-              onTap: () => setState(() => _reason = key),
-              child: SizedBox(
-                width: double.infinity,
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text(value.$1, style: T.h3),
-                    Text(value.$2, style: T.small),
-                  ],
+        if (widget.rescheduleId == null) ...[
+          const Gap(22),
+          Text('What is the visit for?', style: T.cardTitle),
+          const Gap(10),
+          for (final MapEntry(:key, :value) in visitTypes.entries)
+            Padding(
+              padding: const EdgeInsets.only(bottom: 8),
+              child: _Choice(
+                selected: _reason == key,
+                onTap: () => setState(() => _reason = key),
+                child: SizedBox(
+                  width: double.infinity,
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(value.$1, style: T.h3),
+                      Text(value.$2, style: T.small),
+                    ],
+                  ),
                 ),
               ),
             ),
+          const Gap(8),
+          Field(
+            label: 'Anything the dentist should know?',
+            optional: true,
+            controller: _note,
+            maxLength: 300,
+            maxLines: 3,
           ),
-        const Gap(8),
-        Field(
-          label: 'Anything the dentist should know?',
-          optional: true,
-          controller: _note,
-          maxLength: 300,
-          maxLines: 3,
-        ),
+        ],
       ];
     },
   );

@@ -8,8 +8,11 @@ import '../../../core/api/api_error.dart';
 import '../../../core/models/me.dart' show ProfileItem;
 import '../../../core/models/providers.dart';
 import '../../../core/rules/rules.dart' as rules;
+import '../../../core/widgets/profile_header.dart';
 import '../../../core/widgets/scaffolds.dart';
 import '../../../core/widgets/ui.dart';
+import '../../booking/data/booking_repository.dart' show providerClinicProvider;
+import '../../booking/ui/schedule_view.dart';
 import '../data/find_repository.dart';
 import 'find_screen.dart' show ChipList, RegVerified, publicPhoto;
 
@@ -94,63 +97,121 @@ Widget _rows(String title, List<ProfileItem> items) => _section(title, 'As liste
     ),
 ]);
 
-/// Also used for the dentist's own preview.
+/// Head and Book button as on the website, then About | Clinic.
 List<Widget> publicProfileBody(ProviderDetail d) {
-  final exp = rules.experienceLine(d.experienceYears, d.specialistYears);
   final degrees = {for (final x in d.degrees) x.degree}.join(', ');
+  final exp = rules.experienceLine(d.experienceYears, d.specialistYears);
   return [
-    CardBox(
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Row(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Avatar(name: d.name, image: publicPhoto(d.photoUrl), size: 84),
-              const SizedBox(width: 14),
-              Expanded(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Semantics(header: true, child: Text(rules.drName(d.name), style: T.cardTitle)),
-                    const Gap(4),
-                    Text(
-                      '${d.specialties.isEmpty ? 'Dentist' : d.specialties.join(', ')}${degrees.isEmpty ? '' : ' · $degrees'}',
-                      style: T.bodyMuted,
-                    ),
-                    if (exp != null)
-                      Padding(
-                        padding: const EdgeInsets.only(top: 3),
-                        child: Text(exp, style: T.small),
-                      ),
-                  ],
-                ),
-              ),
-            ],
-          ),
-          const Gap(12),
-          RegVerified(d.councilName),
-          const Gap(6),
-          SelectableText(
-            'Reg. no. ${d.registrationNo ?? ''}${d.registrationYear != null ? ' · registered ${d.registrationYear}' : ''} · '
-            'FMD Dentist ID ${d.publicId}',
-            style: T.small,
-          ),
-          const Gap(12),
-          if (Config.demo)
-            Builder(
+    ProfileHeader(
+      name: rules.drName(d.name),
+      image: publicPhoto(d.photoUrl),
+      badges: [
+        const Pill('Verified', color: T.ok, icon: 'check'),
+        Pill(d.specialties.isEmpty ? 'Dentist' : d.specialties.join(', ')),
+        if (degrees.isNotEmpty) Pill(degrees, color: T.muted),
+      ],
+      lines: [?exp],
+      actions: [
+        if (Config.demo)
+          Expanded(
+            child: Builder(
               builder: (context) =>
                   Btn('Book an appointment', icon: 'cal', onPressed: () => context.push('/book/${d.publicId}')),
-            )
-          else
-            const Notice(
+            ),
+          )
+        else
+          const Expanded(
+            child: Notice(
               "Online booking is coming soon. Until then, contact the dentist's clinic directly.",
               icon: 'cal',
             ),
-        ],
-      ),
+          ),
+      ],
     ),
     const Gap(12),
+    RegVerified(d.councilName),
+    const Gap(6),
+    SelectableText(
+      'Reg. no. ${d.registrationNo ?? ''}${d.registrationYear != null ? ' · registered ${d.registrationYear}' : ''} · '
+      'FMD Dentist ID ${d.publicId}',
+      style: T.small,
+    ),
+    if (d.languages.isNotEmpty) ...[const Gap(8), Text(d.languages.join(', '), style: T.bodyMuted)],
+    if (d.treatments.isNotEmpty) ...[const Gap(14), _Highlights(d.treatments)],
+    const Gap(16),
+    _ProfileTabs(d),
+  ];
+}
+
+/// Round initials for the first treatments, like the website's highlights.
+class _Highlights extends StatelessWidget {
+  const _Highlights(this.items);
+  final List<String> items;
+  @override
+  Widget build(BuildContext context) => SingleChildScrollView(
+    scrollDirection: Axis.horizontal,
+    child: Row(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        for (final t in items.take(6))
+          SizedBox(
+            width: 84,
+            child: Column(
+              children: [
+                ExcludeSemantics(
+                  child: Container(
+                    width: 66,
+                    height: 66,
+                    decoration: BoxDecoration(
+                      shape: BoxShape.circle,
+                      color: T.surface2,
+                      border: Border.all(color: T.accent, width: 1.5),
+                    ),
+                    alignment: Alignment.center,
+                    child: Text(t[0].toUpperCase(), style: T.cardTitle),
+                  ),
+                ),
+                const Gap(6),
+                Text(t, style: T.small, maxLines: 1, overflow: TextOverflow.ellipsis),
+              ],
+            ),
+          ),
+      ],
+    ),
+  );
+}
+
+class _ProfileTabs extends ConsumerStatefulWidget {
+  const _ProfileTabs(this.d);
+  final ProviderDetail d;
+  @override
+  ConsumerState<_ProfileTabs> createState() => _ProfileTabsState();
+}
+
+class _ProfileTabsState extends ConsumerState<_ProfileTabs> {
+  int _tab = 0;
+
+  @override
+  Widget build(BuildContext context) {
+    final d = widget.d;
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        if (Config.demo) ...[
+          Segmented(tabs: const ['About', 'Clinic'], index: _tab, onChanged: (i) => setState(() => _tab = i)),
+          const Gap(14),
+        ],
+        if (_tab == 1) _ClinicTab(d.publicId) else ..._about(d),
+        Text(
+          'FMD checks registrations and degrees. Everything marked “as listed by the dentist” is their own '
+          "description. FMD doesn't give medical advice.",
+          style: T.small,
+        ),
+      ],
+    );
+  }
+
+  List<Widget> _about(ProviderDetail d) => [
     if (d.about != null) _section('About', 'Written by the dentist', [Text(d.about!, style: T.body)]),
     if (d.degrees.isNotEmpty)
       _section('Education', 'Checked by FMD against the certificates', [
@@ -178,10 +239,20 @@ List<Widget> publicProfileBody(ProviderDetail d) {
     if (d.languages.isNotEmpty) _section('Languages', null, [Text(d.languages.join(', '), style: T.body)]),
     if (d.awards.isNotEmpty) _rows('Awards and recognitions', d.awards),
     if (d.memberships.isNotEmpty) _rows('Memberships', d.memberships),
-    Text(
-      'FMD checks registrations and degrees. Everything marked “as listed by the dentist” is their own description. '
-      "FMD doesn't give medical advice.",
-      style: T.small,
-    ),
   ];
+}
+
+class _ClinicTab extends ConsumerWidget {
+  const _ClinicTab(this.publicId);
+  final String publicId;
+  @override
+  Widget build(BuildContext context, WidgetRef ref) => ref
+      .watch(providerClinicProvider(publicId))
+      .when(
+        loading: () => const Skeleton(height: 160, radius: T.radius),
+        error: (e, _) => ErrorView(e, onRetry: () => ref.invalidate(providerClinicProvider(publicId))),
+        data: (c) => c == null
+            ? const StateView(icon: 'pin', title: 'No clinic listed yet')
+            : _section(c.name ?? 'Clinic', null, [ScheduleView(c)]),
+      );
 }

@@ -25,6 +25,10 @@ abstract final class T {
   /// Status colours are used as text on a ~15% tint of themselves.
   static Color tint(Color c) => c.withValues(alpha: .15);
 
+  /// The dock keeps the draft's own blue (phone_prototype/themes.js, draft 1).
+  static const dockAccent = Color(0xFF3D7BFF);
+  static const dockSoft = Color(0x293D7BFF);
+
   static const radius = 22.0;
   static const radiusSm = 12.0;
   static const radiusInput = 14.0;

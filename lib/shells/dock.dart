@@ -12,7 +12,7 @@ class DockTab {
   final int branch;
 }
 
-/// Bottom tab bar as in the website's phone view: icon over label.
+/// The floating dock of the phone_prototype draft.
 class DockScaffold extends StatelessWidget {
   const DockScaffold({super.key, required this.shell, required this.tabs});
   final StatefulNavigationShell shell;
@@ -25,50 +25,55 @@ class DockScaffold extends StatelessWidget {
       extendBody: true,
       // No cross-fade: the shell holds a GlobalKey and can't be in the tree twice.
       body: shell,
-      bottomNavigationBar: Container(
-        decoration: const BoxDecoration(
-          color: T.surface,
-          borderRadius: BorderRadius.vertical(top: Radius.circular(22)),
-          border: Border(top: BorderSide(color: T.border)),
-          boxShadow: [BoxShadow(color: Color(0x99000000), blurRadius: 24, offset: Offset(0, -6))],
-        ),
-        padding: EdgeInsets.only(top: 6, bottom: 6 + bottom),
-        child: Row(
-          children: [
-            for (final t in tabs)
-              Expanded(
-                child: Semantics(
-                  label: t.label,
-                  selected: shell.currentIndex == t.branch,
-                  button: true,
-                  excludeSemantics: true,
-                  child: InkWell(
-                    borderRadius: BorderRadius.circular(16),
-                    onTap: () => shell.goBranch(t.branch, initialLocation: t.branch == shell.currentIndex),
-                    child: Padding(
-                      padding: const EdgeInsets.symmetric(vertical: 6),
-                      child: Column(
-                        mainAxisSize: MainAxisSize.min,
-                        children: [
-                          FmdIcon(t.icon, size: 22, color: shell.currentIndex == t.branch ? T.fg : T.muted),
-                          const SizedBox(height: 4),
-                          Text(
-                            t.label,
-                            maxLines: 1,
-                            overflow: TextOverflow.ellipsis,
-                            style: TextStyle(
-                              fontSize: 11,
-                              fontWeight: shell.currentIndex == t.branch ? FontWeight.w700 : FontWeight.w500,
-                              color: shell.currentIndex == t.branch ? T.fg : T.muted,
+      // phone_prototype/phone.css .nav-dock: 14 from the sides, 20 up, radius 26, icons only, a soft pill
+      // behind the active tab, laid out on five columns whatever the number of tabs.
+      bottomNavigationBar: Padding(
+        padding: EdgeInsets.fromLTRB(14, 0, 14, bottom > 20 ? bottom : 20),
+        child: Container(
+          padding: const EdgeInsets.symmetric(vertical: 8, horizontal: 6),
+          decoration: BoxDecoration(
+            color: T.surface,
+            borderRadius: BorderRadius.circular(26),
+            border: Border.all(color: T.border),
+            boxShadow: const [
+              BoxShadow(color: Color(0x80000000), blurRadius: 30, spreadRadius: -12, offset: Offset(0, 16)),
+            ],
+          ),
+          child: Row(
+            children: [
+              for (final t in tabs)
+                Expanded(
+                  child: Semantics(
+                    label: t.label,
+                    selected: shell.currentIndex == t.branch,
+                    button: true,
+                    excludeSemantics: true,
+                    child: InkWell(
+                      borderRadius: BorderRadius.circular(999),
+                      onTap: () => shell.goBranch(t.branch, initialLocation: t.branch == shell.currentIndex),
+                      child: SizedBox(
+                        height: 44,
+                        child: Center(
+                          child: Container(
+                            padding: const EdgeInsets.symmetric(vertical: 10, horizontal: 14),
+                            decoration: BoxDecoration(
+                              color: shell.currentIndex == t.branch ? T.dockSoft : Colors.transparent,
+                              borderRadius: BorderRadius.circular(999),
+                            ),
+                            child: FmdIcon(
+                              t.icon,
+                              size: 21,
+                              color: shell.currentIndex == t.branch ? T.dockAccent : T.muted,
                             ),
                           ),
-                        ],
+                        ),
                       ),
                     ),
                   ),
                 ),
-              ),
-          ],
+              for (var i = tabs.length; i < 5; i++) const Spacer(),
+            ],
+          ),
         ),
       ),
     );

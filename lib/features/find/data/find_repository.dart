@@ -9,6 +9,15 @@ import '../../../core/state.dart';
 /// A search as the API takes it. A record, so equal searches share one cached answer.
 typedef SearchParams = ({String q, String? specialty, String? treatment, String? language, String sort, int page});
 
+/// Phase 2 (demo only): where, and "Available today". Sent to the server, never applied here.
+final visitFilterProvider = NotifierProvider<VisitFilter, ({String? area, bool today})>(VisitFilter.new);
+
+class VisitFilter extends Notifier<({String? area, bool today})> {
+  @override
+  ({String? area, bool today}) build() => (area: null, today: false);
+  void set({String? area, required bool today}) => state = (area: area, today: today);
+}
+
 const emptySearch = (q: '', specialty: null, treatment: null, language: null, sort: 'relevance', page: 1);
 
 /// GET /providers. The order is the server's: never sorted, filtered or re-ranked here.

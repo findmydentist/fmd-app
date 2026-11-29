@@ -278,6 +278,26 @@ void main() {
       repo.book(publicId: id, date: a.date, time: a.time, reason: 'cleaning'),
       says("That time isn't open any more. Please pick another."),
     );
+    await repo.reschedule(a.id, date: days.last.date, time: days.last.slots[1]);
+    // Clinic timings drive the open times: the owner closes every day but Monday.
+    final owner = await newApp();
+    await signIn(owner, '9000000003');
+    await owner.read(bookingRepoProvider).saveSchedule('smile-studio', {
+      'address': '12th Main',
+      'area': 'Indiranagar',
+      'city': 'Bengaluru',
+      'pincode': '560038',
+      'hours': {
+        '1': ['10:00', '11:00'],
+      },
+    });
+    final mine = owner.read(sessionProvider).value!.dentistProfile!.publicId;
+    final open = owner.listen(slotsProvider(mine), (_, _) {});
+    final monday = await owner.read(slotsProvider(mine).future);
+    expect(monday.every((d) => DateTime.parse(d.date).weekday == DateTime.monday), isTrue);
+    expect(monday.expand((d) => d.slots).toSet().difference({'10:00', '10:30'}), isEmpty);
+    open.close();
+    expect((await app.read(providerClinicProvider(id).future))!.address, isNotEmpty);
     await repo.cancel(a.id);
     final list = app.listen(appointmentsProvider, (_, _) {});
     expect((await app.read(appointmentsProvider.future)).single.status, 'cancelled');

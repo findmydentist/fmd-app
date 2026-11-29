@@ -4,6 +4,7 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:intl/intl.dart';
 
+import '../../../core/api/api_error.dart';
 import '../../../core/models/json.dart';
 import '../../../core/state.dart';
 
@@ -20,6 +21,42 @@ class DaySlots {
   final String date; // yyyy-mm-dd, India
   final List<String> slots; // HH:mm, India
 }
+
+const weekdayNames = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'];
+
+/// Where a dentist or clinic sees patients, and when.
+class ClinicSchedule {
+  ClinicSchedule.fromJson(J j)
+    : name = j['name'] as String?,
+      address = j['address'] as String? ?? '',
+      area = j['area'] as String? ?? '',
+      city = j['city'] as String? ?? '',
+      pincode = j['pincode'] as String? ?? '',
+      hours = {for (var d = 1; d <= 7; d++) d: ((j['hours'] as Map?)?['$d'] as List?)?.cast<String>()};
+  final String? name;
+  final String address, area, city, pincode;
+
+  /// ISO weekday → [open, close]; null when closed.
+  final Map<int, List<String>?> hours;
+}
+
+/// A dentist's clinic; null when none is listed.
+final providerClinicProvider = FutureProvider.autoDispose.family<ClinicSchedule?, String>((ref, publicId) async {
+  try {
+    return ClinicSchedule.fromJson(await ref.read(apiProvider).get<J>('/providers/$publicId/clinic'));
+  } on ApiError catch (e) {
+    if (e.notFound) return null;
+    rethrow;
+  }
+});
+
+final clinicScheduleProvider = FutureProvider.autoDispose.family<ClinicSchedule, String>(
+  (ref, id) async => ClinicSchedule.fromJson(await ref.read(apiProvider).get<J>('/clinics/$id/schedule')),
+);
+
+final areasProvider = FutureProvider<List<String>>(
+  (ref) async => (await ref.read(apiProvider).get<List<dynamic>>('/reference/areas')).cast<String>(),
+);
 
 class Appointment {
   Appointment.fromJson(J j)
@@ -80,6 +117,16 @@ class BookingRepository {
     });
     _ref.invalidate(appointmentsProvider);
     return Appointment.fromJson(r);
+  }
+
+  Future<void> reschedule(String id, {required String date, required String time}) async {
+    await _ref.read(apiProvider).post<J>('/me/appointments/$id/reschedule', {'date': date, 'time': time});
+    _ref.invalidate(appointmentsProvider);
+  }
+
+  Future<void> saveSchedule(String clinicId, J body) async {
+    await _ref.read(apiProvider).put<J>('/clinics/$clinicId/schedule', body);
+    _ref.invalidate(clinicScheduleProvider(clinicId));
   }
 
   Future<void> cancel(String id) async {

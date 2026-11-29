@@ -95,6 +95,11 @@ class _AppointmentsScreenState extends ConsumerState<AppointmentsScreen> {
                           spacing: 8,
                           children: [
                             Btn.small('View dentist', onPressed: () => context.push('/dentists/${a.publicId}')),
+                            if (a.upcoming)
+                              Btn.small(
+                                'Reschedule',
+                                onPressed: () => context.push('/book/${a.publicId}?appt=${a.id}'),
+                              ),
                             if (a.upcoming) Btn.small('Cancel', kind: BtnKind.danger, onPressed: () => _cancel(a)),
                           ],
                         ),

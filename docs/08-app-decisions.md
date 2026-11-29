@@ -80,3 +80,13 @@ Where the demo is simpler than the backend, so check these against the real one:
 - **Phase 2 (booking) started in demo mode** against proposed endpoints (`apis-phase2.md`). Hidden in `api` builds.
 - Not copied from the website: ratings and reviews, follow and posts, fees (07-roadmap.md "Don't copy"; the
   backend has none of them), Explore and FMD AI tabs (Phase 6).
+
+## Bottom bar, profiles, Find and Phase 2 completed (owner, 29 Nov 2026)
+
+- **No top bar.** The bottom bar is the `phone_prototype` floating dock (icons only, five columns). This replaces
+  the website tab bar noted above.
+- **Find a dentist and the profile pages** follow the website's phone view: search card, area, Available today,
+  treatment circles, large cards, and a cover + avatar header. Still not copied: reviews, fees, follow, posts.
+- **Phase 2** (demo, `apis-phase2.md`): book, reschedule, cancel; clinic location and weekly timings (owner
+  edits in Clinic OS → Settings), shown on the dentist's profile and driving the open times.
+- Clinic names and areas of the demo dentists come from the backend's test directory (`data/locations.json`).

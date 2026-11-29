@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../../../app/config.dart';
 import '../../../app/theme/tokens.dart';
 import '../../../core/api/api_error.dart';
 import '../../../core/format.dart';
@@ -12,8 +13,10 @@ import '../../../core/rules/rules.dart' as rules;
 import '../../../core/state.dart';
 import '../../../core/widgets/scaffolds.dart';
 import '../../../core/widgets/ui.dart';
+import '../../../shells/app_switcher.dart';
 import '../../account/ui/security_widgets.dart';
 import '../../auth/ui/auth_screens.dart' show fillOut;
+import '../../booking/ui/schedule_editor.dart';
 import '../data/clinic_repository.dart';
 
 class _Product extends StatelessWidget {
@@ -322,7 +325,12 @@ class ClinicHomeScreen extends ConsumerWidget {
           ..invalidate(invitesProvider(k.id));
       },
       children: [
-        const _Product(),
+        const Row(
+          children: [
+            Expanded(child: _Product()),
+            AppSwitcherButton(),
+          ],
+        ),
         const Gap(18),
         Row(
           children: [
@@ -688,6 +696,10 @@ class ClinicSettingsScreen extends ConsumerWidget {
             ],
           ),
         ),
+        if (Config.demo) ...[
+          const Gap(12),
+          ScheduleCard(key: ValueKey('hours-${k.id}'), clinicId: k.id, owner: m.owner),
+        ],
         const Gap(12),
         CardBox(
           child: Column(

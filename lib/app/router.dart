@@ -108,7 +108,7 @@ final routerProvider = Provider<GoRouter>((ref) {
         ),
       ),
       // Pushed over the shells (no dock).
-      r('/book/:id', (s) => BookScreen(s.pathParameters['id']!)),
+      r('/book/:id', (s) => BookScreen(s.pathParameters['id']!, rescheduleId: s.uri.queryParameters['appt'])),
       r('/account/edit', (_) => const EditDetailsScreen()),
       r('/dentist/join', (_) => const BecomeDentistScreen()),
       r('/profile/registration', (_) => const RegistrationScreen()),
@@ -130,7 +130,7 @@ final routerProvider = Provider<GoRouter>((ref) {
               tabs: [
                 const DockTab('home', 'Home', 0),
                 const DockTab('search', 'Find', 1),
-                if (dentist) const DockTab('smile', 'Profile', 2),
+                if (dentist) const DockTab('tooth', 'Profile', 2),
                 if (dentist) const DockTab('shield', 'Verify', 3),
                 // Patients get Visits in the bar; dentists (five tabs already) reach it from Home.
                 if (Config.demo && !dentist) const DockTab('cal', 'Visits', 5),

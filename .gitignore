@@ -50,3 +50,4 @@ app.*.map.json
 # Local overrides (LAN IP of the dev machine, gate credentials)
 env/*.local.json
 .playwright-mcp/
+.vscode/

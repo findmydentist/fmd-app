@@ -23,3 +23,6 @@ out("address.json", D.address);
 // Language catalogue for /reference/languages?q= (rows: code, name, native, aliases).
 out("languages.json", D.languagesAll);
 console.log("profiles", Object.keys(D.profiles).length, "searches", Object.keys(D.searches).length, "suggest", Object.keys(D.suggest).length);
+
+// data/locations.json (public_id → clinic) comes from the backend's test directory,
+// main-websie/server/__tests__/fixtures/search_directory.json, matched on registration number.

@@ -15,12 +15,21 @@ class ProviderCard {
       languages = strs(j['languages']),
       practiceAreas = strs(j['practice_areas']),
       reasons = strs(j['reasons']),
-      newOnFmd = j['new_on_fmd'] as bool? ?? false;
+      newOnFmd = j['new_on_fmd'] as bool? ?? false,
+      // Phase 2 extras, absent from today's backend.
+      clinicName = (j['clinic'] as J?)?['name'] as String?,
+      clinicArea = (j['clinic'] as J?)?['area'] as String?,
+      clinicCity = (j['clinic'] as J?)?['city'] as String?,
+      nextDate = (j['next_slot'] as J?)?['date'] as String?,
+      nextTime = (j['next_slot'] as J?)?['time'] as String?,
+      treatments = strs(j['treatments']);
   final String publicId, name;
   final String? photoUrl, councilName;
   final List<String> degrees, specialties, languages, practiceAreas, reasons;
   final int? experienceYears, specialistYears;
   final bool newOnFmd;
+  final String? clinicName, clinicArea, clinicCity, nextDate, nextTime;
+  final List<String> treatments;
 }
 
 class Relaxation {

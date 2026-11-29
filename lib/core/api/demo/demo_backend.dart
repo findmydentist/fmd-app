@@ -583,6 +583,120 @@ class DemoBackend implements HttpClientAdapter {
     ];
   }
 
+  // ───────────────────────────── clinic location and timings (Phase 2) ─────────────────────────────
+
+  /// ISO weekday ("1" Monday … "7" Sunday) → [open, close], or null when closed.
+  static Map<String, dynamic> _defaultHours() => {
+    for (var d = 1; d <= 6; d++) '$d': <String>['10:00', '19:00'],
+    '7': null,
+  };
+
+  J _schedule(J clinic) =>
+      clinic['schedule'] as J? ??
+      {
+        'address': clinic['id'] == 'smile-studio' ? 'No. 12, 12th Main, HAL 2nd Stage' : '',
+        'area': clinic['id'] == 'smile-studio' ? 'Indiranagar' : '',
+        'city': clinic['city'],
+        'pincode': clinic['id'] == 'smile-studio' ? '560038' : '',
+        'hours': _defaultHours(),
+      };
+
+  J _scheduleWrite(J b) {
+    String text(String k, int max) {
+      final v = '${b[k] ?? ''}'.trim();
+      if (v.isEmpty) _invalid('Add the clinic $k');
+      if (v.length > max) _invalid('$k is too long');
+      return v;
+    }
+
+    final pin = text('pincode', 6);
+    if (!RegExp(r'^[1-9][0-9]{5}$').hasMatch(pin)) _invalid('Enter a valid 6-digit PIN code.');
+    final raw = (b['hours'] as Map?) ?? {};
+    final hours = <String, dynamic>{};
+    for (var d = 1; d <= 7; d++) {
+      final h = raw['$d'] as List?;
+      if (h == null) {
+        hours['$d'] = null;
+        continue;
+      }
+      if ('${h[0]}'.compareTo('${h[1]}') >= 0) _invalid('Closing time must be after opening time');
+      hours['$d'] = <String>['${h[0]}', '${h[1]}'];
+    }
+    return {
+      'address': text('address', 200),
+      'area': text('area', 100),
+      'city': text('city', 100),
+      'pincode': pin,
+      'hours': hours,
+    };
+  }
+
+  /// A demo clinic the dentist belongs to, else the directory's clinic.
+  J? _providerClinic(String publicId) {
+    final account = _accounts.where((a) => (a['dentist_profile'] as J?)?['public_id'] == publicId).firstOrNull;
+    if (account != null) {
+      for (final c in _clinics) {
+        if (objs(c['members'])
+            .any((m) => m['user_id'] == account['id'] && m['status'] == 'active' && m['role'] != 'receptionist')) {
+          return {'name': c['name'], ..._schedule(c)};
+        }
+      }
+      return null;
+    }
+    final l = data.locations[publicId];
+    return l == null ? null : {...l, 'hours': _defaultHours()};
+  }
+
+  /// GET /providers with Phase 2's extras: `area` and `available=today` filters (done here, on the
+  /// "server": the app never filters), and clinic, next_slot and treatments on each card.
+  J _searchWithVisits(Map<String, String> q) {
+    final area = q['area'] ?? '';
+    final today = q['available'] == 'today';
+    final base = {...q}
+      ..remove('area')
+      ..remove('available');
+    J decorate(J card) {
+      final id = card['public_id'] as String;
+      final clinic = _providerClinic(id);
+      final days = _openDays(id);
+      return {
+        ...card,
+        'clinic': clinic == null ? null : {'name': clinic['name'], 'area': clinic['area'], 'city': clinic['city']},
+        'next_slot': days.isEmpty ? null : {'date': days.first['date'], 'time': (days.first['slots'] as List).first},
+        'treatments': strs(data.profiles[id]?['treatments']).take(3).toList(),
+      };
+    }
+
+    if (area.isEmpty && !today) {
+      final r = _search(base);
+      return {
+        ...r,
+        'items': [for (final c in objs(r['items'])) decorate(c)],
+      };
+    }
+    final first = _search({...base, 'page': '1'});
+    final all = [...objs(first['items'])];
+    for (var p = 2; p <= (first['pages'] as int); p++) {
+      all.addAll(objs(_search({...base, 'page': '$p'})['items']));
+    }
+    final date = DateTime.now().toUtc().add(const Duration(hours: 5, minutes: 30)).toIso8601String().substring(0, 10);
+    final kept = [
+      for (final c in all.map(decorate))
+        if ((area.isEmpty || (c['clinic'] as Map?)?['area'] == area) &&
+            (!today || (c['next_slot'] as Map?)?['date'] == date))
+          c,
+    ];
+    final page = int.tryParse(q['page'] ?? '1') ?? 1;
+    return {
+      ...first,
+      'items': kept.skip((page - 1) * 20).take(20).toList(),
+      'total': kept.length,
+      'page': page,
+      'pages': max(1, (kept.length / 20).ceil()),
+      'relax': <J>[],
+    };
+  }
+
   // ───────────────────────────── appointments (Phase 2) ─────────────────────────────
 
   List<dynamic> get _appointmentList => (_s['appointments'] ??= <dynamic>[]) as List<dynamic>;
@@ -591,25 +705,10 @@ class DemoBackend implements HttpClientAdapter {
   /// Mon–Sat for a week, India time, at least 2 hours ahead, minus what is already booked
   /// (the website's POLICY in fmd-website/web/src/sample).
   List<J> _openDays(String publicId) {
-    const times = [
-      '10:00',
-      '10:30',
-      '11:00',
-      '11:30',
-      '12:30',
-      '13:00',
-      '13:30',
-      '14:00',
-      '14:30',
-      '15:00',
-      '15:30',
-      '16:00',
-      '16:30',
-      '17:00',
-      '17:30',
-      '18:00',
-      '18:30',
-    ];
+    // Half-hour slots inside the clinic's opening hours.
+    final hours = (_providerClinic(publicId)?['hours'] as Map?) ?? _defaultHours();
+    int mins(Object? t) => int.parse('$t'.substring(0, 2)) * 60 + int.parse('$t'.substring(3));
+    String hhmm(int m) => '${(m ~/ 60).toString().padLeft(2, '0')}:${(m % 60).toString().padLeft(2, '0')}';
     final earliest = DateTime.now().add(const Duration(hours: 2));
     final today = DateTime.now().toUtc().add(const Duration(hours: 5, minutes: 30));
     final taken = {
@@ -619,7 +718,9 @@ class DemoBackend implements HttpClientAdapter {
     final days = <J>[];
     for (var i = 0; i < 7; i++) {
       final d = today.add(Duration(days: i));
-      if (d.weekday == DateTime.sunday) continue;
+      final open = hours['${d.weekday}'] as List?;
+      if (open == null) continue;
+      final times = [for (var m = mins(open[0]); m + 30 <= mins(open[1]); m += 30) hhmm(m)];
       final date = d.toIso8601String().substring(0, 10);
       final slots = [
         for (final t in times)
@@ -665,6 +766,16 @@ class DemoBackend implements HttpClientAdapter {
       };
       _appointmentList.add(a);
       return _Res(201, read(a));
+    }
+    if (m == 'POST' && seg.length == 2 && seg[1] == 'reschedule') {
+      final a = mine.where((a) => a['id'] == seg[0]).firstOrNull;
+      if (a == null) _notFound('Appointment not found');
+      if (a['status'] == 'cancelled') _conflict('This appointment was cancelled. Book a new one.');
+      final open = _openDays(a['public_id'] as String)
+          .any((d) => d['date'] == b['date'] && (d['slots'] as List).contains(b['time']));
+      if (!open) _conflict("That time isn't open any more. Please pick another.");
+      a.addAll({'date': b['date'], 'time': b['time'], 'status': 'requested', 'created_at': _now()});
+      return _Res(200, read(a));
     }
     if (m == 'POST' && seg.length == 2 && seg[1] == 'cancel') {
       final a = mine.where((a) => a['id'] == seg[0]).firstOrNull;
@@ -892,13 +1003,21 @@ class DemoBackend implements HttpClientAdapter {
     }
 
     // Find a dentist (public)
-    if (route == 'GET /providers') return _Res(200, _search(q));
+    if (route == 'GET /providers') return _Res(200, _searchWithVisits(q));
+    if (route == 'GET /reference/areas') {
+      return _Res(200, {for (final l in data.locations.values) l['area'] as String}.toList()..sort());
+    }
     if (route == 'GET /providers/suggest') {
       final t = (q['q'] ?? '').trim();
       if (t.length < 2 || t.length > 60) _invalid('String should have at least 2 characters');
       return _Res(200, _suggest(t));
     }
-    // Phase 2 (no backend yet, docs/apis-phase2.md): open times for a listed dentist.
+    // Phase 2 (no backend yet, docs/apis-phase2.md): where a dentist practises, and open times.
+    if (m == 'GET' && seg.length == 3 && seg[0] == 'providers' && seg[2] == 'clinic') {
+      final c = _providerClinic(seg[1]);
+      if (c == null) _notFound('No clinic listed');
+      return _Res(200, c);
+    }
     if (m == 'GET' && seg.length == 3 && seg[0] == 'providers' && seg[2] == 'slots') {
       if (!_cards().containsKey(seg[1])) _notFound('Dentist not found');
       return _Res(200, {'days': _openDays(seg[1])});
@@ -981,6 +1100,11 @@ class DemoBackend implements HttpClientAdapter {
         return _Res(201, _clinicRead(c));
       }
       final c = _clinic(seg[1]);
+      if (seg.length == 3 && seg[2] == 'schedule') {
+        _member(c, me, owner: m != 'GET');
+        if (m == 'PUT') c['schedule'] = _scheduleWrite(b);
+        return _Res(200, _schedule(c));
+      }
       if (seg.length == 2) {
         if (m == 'GET') return _Res(200, {'clinic': _clinicRead(c), 'role': _member(c, me)['role']});
         if (m == 'PATCH') {

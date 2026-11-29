@@ -13,6 +13,7 @@ import '../../../core/format.dart';
 import '../../../core/models/clinic.dart';
 import '../../../core/models/me.dart';
 import '../../../core/state.dart';
+import '../../../core/widgets/profile_header.dart';
 import '../../../core/widgets/scaffolds.dart';
 import '../../../core/widgets/ui.dart';
 import '../../verification/ui/verification_banner.dart';
@@ -43,10 +44,20 @@ class _AccountScreenState extends ConsumerState<AccountScreen> {
       },
       children: [
         const VerificationBanner(),
-        const Heading(
-          'Your account',
-          sub: 'Your details in one place, and how you sign in and keep your account secure in the other.',
+        ProfileHeader(
+          name: me.fullName,
+          avatar: OwnAvatar(me: me, size: 108),
+          badges: [Pill(me.isDentist ? 'Dentist' : 'Patient')],
+          lines: [?me.city],
+          actions: [
+            Expanded(
+              child: Btn('Edit profile', icon: 'edit', onPressed: () => context.push('/account/edit')),
+            ),
+            const SizedBox(width: 10),
+            RoundIconButton('gear', label: 'Security & settings', onTap: () => setState(() => _tab = 1)),
+          ],
         ),
+        const Gap(16),
         Segmented(
           tabs: const ['Account', 'Security & settings'],
           index: _tab,
