@@ -90,3 +90,11 @@ Where the demo is simpler than the backend, so check these against the real one:
 - **Phase 2** (demo, `apis-phase2.md`): book, reschedule, cancel; clinic location and weekly timings (owner
   edits in Clinic OS → Settings), shown on the dentist's profile and driving the open times.
 - Clinic names and areas of the demo dentists come from the backend's test directory (`data/locations.json`).
+
+## Phase 3: Clinic OS day (29 Nov 2026)
+
+- Demo only (`apis-phase3.md`): today's counts, calendar with check-in, patients with notes, tasks, laid out like
+  the website's clinic pages. FMD Manager (AI), money and billing, reports and branches are later phases.
+- Clinic OS dock (demo): Today, Calendar, Patients, Tasks, Settings. Staff is reached from Today.
+- A demo clinic now confirms its own dentists' FMD requests; other dentists' requests still auto-confirm.
+- Receptionists run the desk but don't see clinical notes or visit details. Confirm this with the owner.

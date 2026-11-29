@@ -12,6 +12,7 @@ typedef DemoLoader = Future<String> Function(String path);
 /// The read-only demo data in data/ (see data/README.md).
 class DemoData {
   DemoData._(
+    this.clinicSeed,
     this.locations,
     this.seed,
     this.ref,
@@ -23,6 +24,9 @@ class DemoData {
     this._languages,
     this._common,
   );
+
+  /// data/clinic.json: Phase 3 patients, a day's plan and tasks for the demo clinic.
+  final J clinicSeed;
 
   /// public_id → {name, area, address, city, pincode} (backend test directory).
   final Map<String, J> locations;
@@ -40,6 +44,7 @@ class DemoData {
     final lang = await json('languages.json');
     Map<String, J> byKey(Object? m) => (m as Map).map((k, v) => MapEntry(k as String, v as J));
     return DemoData._(
+      await json('clinic.json'),
       byKey(await json('locations.json')),
       await read('data/accounts.json'),
       await json('reference.json'),

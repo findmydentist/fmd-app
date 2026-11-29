@@ -17,6 +17,7 @@ import 'package:fmd_app/features/account/data/account_repository.dart';
 import 'package:fmd_app/features/auth/data/auth_repository.dart';
 import 'package:fmd_app/features/booking/data/booking_repository.dart';
 import 'package:fmd_app/features/clinic/data/clinic_repository.dart';
+import 'package:fmd_app/features/clinic_ops/data/ops_repository.dart';
 import 'package:fmd_app/features/dentist_profile/data/dentist_profile_repository.dart';
 import 'package:fmd_app/features/find/data/find_repository.dart';
 import 'package:fmd_app/features/verification/data/verification_repository.dart';
@@ -303,6 +304,60 @@ void main() {
     expect((await app.read(appointmentsProvider.future)).single.status, 'cancelled');
     list.close();
     sub.close();
+  });
+
+  test('clinic day (Phase 3): FMD request, confirm, check in; patients, notes, tasks and roles', () async {
+    final backend = DemoBackend(data, await DemoDb.open(data), latency: Duration.zero);
+    final patient = await newApp(backend: backend);
+    await signIn(patient, '9000000001');
+    final owner = await newApp(backend: backend);
+    await signIn(owner, '9000000003');
+    final dentistId = owner.read(sessionProvider).value!.dentistProfile!.publicId;
+    final slot = patient.listen(slotsProvider(dentistId), (_, _) {});
+    final day = (await patient.read(slotsProvider(dentistId).future)).last;
+    final booked = await patient
+        .read(bookingRepoProvider)
+        .book(publicId: dentistId, date: day.date, time: day.slots.last, reason: 'cleaning');
+    slot.close();
+
+    const c = 'smile-studio';
+    final key = (clinic: c, date: day.date);
+    final sub = owner.listen(clinicDayProvider(key), (_, _) {});
+    Future<Visit> visit() async =>
+        (await owner.read(clinicDayProvider(key).future)).visits.firstWhere((v) => v.id == booked.id);
+    var v = await visit();
+    expect((v.status, v.viaFmd, v.patientName), ('unconfirmed', true, 'Priya Sharma'));
+    final ops = owner.read(opsRepoProvider);
+    await expectLater(ops.setStatus(c, v, 'completed'), says("That change isn't possible any more."));
+    await ops.setStatus(c, v, 'confirmed');
+    v = await visit();
+    await ops.setStatus(c, v, 'checked_in');
+    final mine = patient.listen(appointmentsProvider, (_, _) {});
+    expect((await patient.read(appointmentsProvider.future)).single.status, 'checked_in');
+    mine.close();
+    sub.close();
+
+    await ops.addPatient(c, {'name': 'Kabir Rao', 'phone': '9845077777', 'dob': '1990-04-02', 'sex': 'M'});
+    const query = (clinic: c, q: 'kabir', flag: '');
+    final found = owner.listen(patientsProvider(query), (_, _) {});
+    expect((await owner.read(patientsProvider(query).future)).single['name'], 'Kabir Rao');
+    found.close();
+    await ops.addNote(c, 'p01', 'Reviewed. Healing well.');
+    final desk = await newApp(backend: backend);
+    await signIn(desk, '9000000009');
+    final record = await desk.read(apiProvider).get<J>('/clinics/$c/patients/p01');
+    expect(record['notes'], isNull);
+    expect(objs(record['timeline']).every((t) => t['detail'] == ''), isTrue);
+    await expectLater(
+      desk.read(opsRepoProvider).addNote(c, 'p01', 'x'),
+      throwsA(isA<ApiError>().having((e) => e.status, 'status', 403)),
+    );
+    await desk.read(opsRepoProvider).setTask(c, 't1', true);
+    expect((await desk.read(apiProvider).get<J>('/clinics/$c/today'))['open_tasks'], 5);
+    await expectLater(
+      patient.read(apiProvider).get<J>('/clinics/$c/today'),
+      throwsA(isA<ApiError>().having((e) => e.status, 'status', 404)),
+    );
   });
 
   test('state persists between launches and sign-out ends the session', () async {

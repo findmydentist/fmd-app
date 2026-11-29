@@ -73,10 +73,14 @@ class Appointment {
 
   /// The instant, from India's fixed +05:30.
   DateTime get startsAt => DateTime.parse('${date}T$time:00+05:30');
-  bool get upcoming => (status == 'requested' || status == 'confirmed') && startsAt.isAfter(DateTime.now());
+  bool get upcoming =>
+      status == 'checked_in' || ((status == 'requested' || status == 'confirmed') && startsAt.isAfter(DateTime.now()));
   String get statusLabel => switch (status) {
     'requested' => 'Requested',
     'confirmed' => 'Confirmed',
+    'checked_in' => 'Checked in',
+    'completed' => 'Completed',
+    'no_show' => 'Missed',
     _ => 'Cancelled',
   };
 }

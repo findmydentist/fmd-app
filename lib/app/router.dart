@@ -9,6 +9,7 @@ import '../features/auth/ui/auth_screens.dart';
 import '../features/booking/ui/appointments_screen.dart';
 import '../features/booking/ui/book_screen.dart';
 import '../features/clinic/ui/clinic_screens.dart';
+import '../features/clinic_ops/ui/ops_screens.dart';
 import '../features/dentist_profile/ui/become_dentist_screen.dart';
 import '../features/dentist_profile/ui/my_profile_screen.dart';
 import '../features/dentist_profile/ui/registration_screen.dart';
@@ -24,7 +25,14 @@ import 'config.dart';
 import 'splash.dart';
 
 const _authPaths = {'/welcome', '/login', '/register', '/register/dentist', '/forgot'};
-const _clinicTabs = {'/clinic/home', '/clinic/staff', '/clinic/settings'};
+const _clinicTabs = {
+  '/clinic/home',
+  '/clinic/staff',
+  '/clinic/settings',
+  '/clinic/calendar',
+  '/clinic/patients',
+  '/clinic/tasks',
+};
 const _publicPaths = {..._authPaths, '/browse', '/how'};
 
 bool _isPublic(String loc) => _publicPaths.contains(loc) || loc.startsWith('/invite/') || loc.startsWith('/dentists/');
@@ -118,6 +126,7 @@ final routerProvider = Provider<GoRouter>((ref) {
       r('/profile/treatments', (_) => const TreatmentsEditor()),
       r('/profile/rows/:kind', (s) => RowsEditor(s.pathParameters['kind']!)),
       r('/clinic', (_) => const ClinicGate()),
+      r('/clinic-patient/:id', (s) => PatientScreen(s.pathParameters['id']!)),
       r('/clinic/email', (_) => const ClinicEmailGate()),
       r('/clinic/register', (_) => const RegisterClinicScreen()),
       r('/clinic/choose', (_) => const ChooseWorkspaceScreen()),
@@ -152,13 +161,24 @@ final routerProvider = Provider<GoRouter>((ref) {
         builder: (context, state, shell) => ClinicShell(
           child: DockScaffold(
             shell: shell,
-            tabs: const [DockTab('home', 'Home', 0), DockTab('users', 'Staff', 1), DockTab('gear', 'Settings', 2)],
+            tabs: const [
+              DockTab('home', 'Today', 0),
+              if (Config.demo) DockTab('cal', 'Calendar', 3),
+              if (Config.demo) DockTab('users', 'Patients', 4),
+              if (Config.demo) DockTab('check', 'Tasks', 5),
+              // Phase 3 fills the dock; Staff stays reachable from Home.
+              if (!Config.demo) DockTab('users', 'Staff', 1),
+              DockTab('gear', 'Settings', 2),
+            ],
           ),
         ),
         branches: [
           StatefulShellBranch(routes: [r('/clinic/home', (_) => const ClinicHomeScreen())]),
           StatefulShellBranch(routes: [r('/clinic/staff', (_) => const StaffScreen())]),
           StatefulShellBranch(routes: [r('/clinic/settings', (_) => const ClinicSettingsScreen())]),
+          StatefulShellBranch(routes: [r('/clinic/calendar', (_) => const CalendarScreen())]),
+          StatefulShellBranch(routes: [r('/clinic/patients', (_) => const PatientsScreen())]),
+          StatefulShellBranch(routes: [r('/clinic/tasks', (_) => const TasksScreen())]),
         ],
       ),
     ],

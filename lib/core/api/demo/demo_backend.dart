@@ -14,6 +14,8 @@ import '../../models/json.dart';
 import '../../rules/rules.dart' as rules;
 import 'demo_data.dart';
 
+part 'demo_clinic_ops.dart';
+
 /// The demo's answer: status, JSON body (or raw bytes), cookies to set.
 class _Res {
   _Res(this.status, [this.body, this.cookies = const []]);
@@ -735,6 +737,7 @@ class DemoBackend implements HttpClientAdapter {
     J read(J a) {
       // Demo stand-in for the clinic: a request is confirmed after 20 s.
       if (a['status'] == 'requested' &&
+          _clinicOfDentist(a['public_id'] as String) == null &&
           DateTime.now().difference(DateTime.parse(a['created_at'] as String)).inSeconds >= 20) {
         a['status'] = 'confirmed';
       }
@@ -1100,6 +1103,9 @@ class DemoBackend implements HttpClientAdapter {
         return _Res(201, _clinicRead(c));
       }
       final c = _clinic(seg[1]);
+      if (seg.length >= 3 && const ['today', 'appointments', 'patients', 'tasks'].contains(seg[2])) {
+        return _opsRoutes(m, c, seg.skip(2).toList(), b, q, me);
+      }
       if (seg.length == 3 && seg[2] == 'schedule') {
         _member(c, me, owner: m != 'GET');
         if (m == 'PUT') c['schedule'] = _scheduleWrite(b);

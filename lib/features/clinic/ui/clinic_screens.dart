@@ -17,6 +17,8 @@ import '../../../shells/app_switcher.dart';
 import '../../account/ui/security_widgets.dart';
 import '../../auth/ui/auth_screens.dart' show fillOut;
 import '../../booking/ui/schedule_editor.dart';
+import '../../clinic_ops/data/ops_repository.dart';
+import '../../clinic_ops/ui/ops_screens.dart';
 import '../data/clinic_repository.dart';
 
 class _Product extends StatelessWidget {
@@ -320,6 +322,7 @@ class ClinicHomeScreen extends ConsumerWidget {
     return TabPage(
       onRefresh: () async {
         ref
+          ..invalidate(todayProvider(k.id))
           ..invalidate(membershipProvider(k.id))
           ..invalidate(membersProvider(k.id))
           ..invalidate(invitesProvider(k.id));
@@ -358,6 +361,7 @@ class ClinicHomeScreen extends ConsumerWidget {
           ],
         ),
         const Gap(18),
+        if (Config.demo) TodaySection(k.id),
         if (m.owner) ...[
           CardBox(
             child: Column(

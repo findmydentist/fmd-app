@@ -1,0 +1,490 @@
+{
+ "clinic_id": "smile-studio",
+ "patients": [
+  {
+   "id": "p01",
+   "pid": "FMD-00401",
+   "name": "Arjun Mehta",
+   "sex": "M",
+   "dob": "1992-03-14",
+   "phone": "+919000010001",
+   "language": "English, Hindi",
+   "address": "Indiranagar, Bengaluru",
+   "referred_by": "Walk-in",
+   "alerts": [
+    "Allergy: penicillin",
+    "Condition: type 2 diabetes (on metformin)"
+   ],
+   "flags": [
+    "in_treatment"
+   ],
+   "treatment": "Root canal · 2 of 3",
+   "consents": [
+    {
+     "label": "Data use",
+     "ok": true
+    },
+    {
+     "label": "Reminders",
+     "ok": true
+    },
+    {
+     "label": "Marketing",
+     "ok": true
+    }
+   ],
+   "timeline": [
+    {
+     "date": "2026-11-03",
+     "title": "Root canal, visit 1",
+     "detail": "Tooth 36 opened and cleaned"
+    },
+    {
+     "date": "2026-10-28",
+     "title": "Consultation",
+     "detail": "Pain in lower left molar"
+    }
+   ],
+   "notes": [
+    {
+     "date": "2026-11-03",
+     "by": "Dr. Karthik Iyer",
+     "text": "Access cavity on 36, working length confirmed. Dressing placed. Review in a week."
+    }
+   ]
+  },
+  {
+   "id": "p02",
+   "pid": "FMD-00402",
+   "name": "Priya Sharma",
+   "sex": "F",
+   "dob": "1997-07-22",
+   "phone": "+919000010002",
+   "language": "English, Hindi",
+   "address": "Indiranagar, Bengaluru",
+   "referred_by": "Walk-in",
+   "alerts": [],
+   "flags": [],
+   "treatment": null,
+   "consents": [
+    {
+     "label": "Data use",
+     "ok": true
+    },
+    {
+     "label": "Reminders",
+     "ok": true
+    },
+    {
+     "label": "Marketing",
+     "ok": true
+    }
+   ],
+   "timeline": [
+    {
+     "date": "2026-11-27",
+     "title": "Scaling & polishing",
+     "detail": "Routine cleaning"
+    }
+   ],
+   "notes": []
+  },
+  {
+   "id": "p03",
+   "pid": "FMD-00403",
+   "name": "Ravi Nair",
+   "sex": "M",
+   "dob": "1974-01-09",
+   "phone": "+919000010003",
+   "language": "English, Hindi",
+   "address": "Indiranagar, Bengaluru",
+   "referred_by": "Walk-in",
+   "alerts": [],
+   "flags": [
+    "in_treatment"
+   ],
+   "treatment": "Crown · fitting",
+   "consents": [
+    {
+     "label": "Data use",
+     "ok": true
+    },
+    {
+     "label": "Reminders",
+     "ok": true
+    },
+    {
+     "label": "Marketing",
+     "ok": true
+    }
+   ],
+   "timeline": [
+    {
+     "date": "2026-11-06",
+     "title": "Crown try-in",
+     "detail": "Shade confirmed"
+    }
+   ],
+   "notes": []
+  },
+  {
+   "id": "p04",
+   "pid": "FMD-00404",
+   "name": "Meera Joshi",
+   "sex": "F",
+   "dob": "1985-11-30",
+   "phone": "+919000010004",
+   "language": "English, Hindi",
+   "address": "Indiranagar, Bengaluru",
+   "referred_by": "Walk-in",
+   "alerts": [],
+   "flags": [
+    "recall",
+    "consent_missing"
+   ],
+   "treatment": null,
+   "consents": [
+    {
+     "label": "Data use",
+     "ok": true
+    },
+    {
+     "label": "Reminders",
+     "ok": true
+    },
+    {
+     "label": "Marketing",
+     "ok": false
+    }
+   ],
+   "timeline": [
+    {
+     "date": "2026-05-08",
+     "title": "Check-up",
+     "detail": "No new problems"
+    }
+   ],
+   "notes": []
+  },
+  {
+   "id": "p05",
+   "pid": "FMD-00405",
+   "name": "Sana Qureshi",
+   "sex": "F",
+   "dob": "2010-06-18",
+   "phone": "+919000010005",
+   "language": "English, Hindi",
+   "address": "Indiranagar, Bengaluru",
+   "referred_by": "Walk-in",
+   "alerts": [],
+   "flags": [
+    "in_treatment"
+   ],
+   "treatment": "Braces · month 7 of 18",
+   "consents": [
+    {
+     "label": "Data use",
+     "ok": true
+    },
+    {
+     "label": "Reminders",
+     "ok": true
+    },
+    {
+     "label": "Marketing",
+     "ok": true
+    }
+   ],
+   "timeline": [
+    {
+     "date": "2026-10-13",
+     "title": "Braces adjustment",
+     "detail": "Wire changed"
+    }
+   ],
+   "notes": []
+  },
+  {
+   "id": "p06",
+   "pid": "FMD-00406",
+   "name": "Lakshmi Narayan",
+   "sex": "F",
+   "dob": "1968-02-02",
+   "phone": "+919000010006",
+   "language": "English, Hindi",
+   "address": "Indiranagar, Bengaluru",
+   "referred_by": "Walk-in",
+   "alerts": [
+    "Condition: high blood pressure"
+   ],
+   "flags": [
+    "in_treatment"
+   ],
+   "treatment": "Crown · preparation",
+   "consents": [
+    {
+     "label": "Data use",
+     "ok": true
+    },
+    {
+     "label": "Reminders",
+     "ok": true
+    },
+    {
+     "label": "Marketing",
+     "ok": true
+    }
+   ],
+   "timeline": [
+    {
+     "date": "2026-10-27",
+     "title": "Crown planning",
+     "detail": "Tooth 26"
+    }
+   ],
+   "notes": []
+  },
+  {
+   "id": "p07",
+   "pid": "FMD-00407",
+   "name": "Vikram Patel",
+   "sex": "M",
+   "dob": "1999-09-05",
+   "phone": "+919000010007",
+   "language": "English, Hindi",
+   "address": "Indiranagar, Bengaluru",
+   "referred_by": "Walk-in",
+   "alerts": [],
+   "flags": [
+    "consent_missing"
+   ],
+   "treatment": null,
+   "consents": [
+    {
+     "label": "Data use",
+     "ok": true
+    },
+    {
+     "label": "Reminders",
+     "ok": true
+    },
+    {
+     "label": "Marketing",
+     "ok": false
+    }
+   ],
+   "timeline": [
+    {
+     "date": "2026-10-30",
+     "title": "Consultation",
+     "detail": "Wisdom tooth 38"
+    }
+   ],
+   "notes": []
+  },
+  {
+   "id": "p08",
+   "pid": "FMD-00408",
+   "name": "Neha Kulkarni",
+   "sex": "F",
+   "dob": "1995-12-12",
+   "phone": "+919000010008",
+   "language": "English, Hindi",
+   "address": "Indiranagar, Bengaluru",
+   "referred_by": "Walk-in",
+   "alerts": [],
+   "flags": [],
+   "treatment": null,
+   "consents": [
+    {
+     "label": "Data use",
+     "ok": true
+    },
+    {
+     "label": "Reminders",
+     "ok": true
+    },
+    {
+     "label": "Marketing",
+     "ok": true
+    }
+   ],
+   "timeline": [],
+   "notes": []
+  },
+  {
+   "id": "p09",
+   "pid": "FMD-00409",
+   "name": "Divya Pillai",
+   "sex": "F",
+   "dob": "1990-08-27",
+   "phone": "+919000010009",
+   "language": "English, Hindi",
+   "address": "Indiranagar, Bengaluru",
+   "referred_by": "Walk-in",
+   "alerts": [],
+   "flags": [
+    "recall"
+   ],
+   "treatment": null,
+   "consents": [
+    {
+     "label": "Data use",
+     "ok": true
+    },
+    {
+     "label": "Reminders",
+     "ok": true
+    },
+    {
+     "label": "Marketing",
+     "ok": true
+    }
+   ],
+   "timeline": [
+    {
+     "date": "2026-04-14",
+     "title": "Scaling & polishing",
+     "detail": ""
+    }
+   ],
+   "notes": []
+  },
+  {
+   "id": "p10",
+   "pid": "FMD-00410",
+   "name": "Rohan Gupta",
+   "sex": "M",
+   "dob": "1981-05-03",
+   "phone": "+919000010010",
+   "language": "English, Hindi",
+   "address": "Indiranagar, Bengaluru",
+   "referred_by": "Walk-in",
+   "alerts": [],
+   "flags": [],
+   "treatment": null,
+   "consents": [
+    {
+     "label": "Data use",
+     "ok": true
+    },
+    {
+     "label": "Reminders",
+     "ok": true
+    },
+    {
+     "label": "Marketing",
+     "ok": true
+    }
+   ],
+   "timeline": [
+    {
+     "date": "2026-11-27",
+     "title": "Scaling & polishing",
+     "detail": ""
+    }
+   ],
+   "notes": []
+  }
+ ],
+ "plan": [
+  {
+   "time": "10:00",
+   "patient_id": "p10",
+   "type": "Scaling & polishing",
+   "dentist_id": "demo-dentist"
+  },
+  {
+   "time": "10:30",
+   "patient_id": "p09",
+   "type": "Check-up",
+   "dentist_id": "demo-owner"
+  },
+  {
+   "time": "11:00",
+   "patient_id": "p01",
+   "type": "Root canal, visit 2",
+   "dentist_id": "demo-dentist"
+  },
+  {
+   "time": "11:30",
+   "patient_id": "p06",
+   "type": "Crown preparation",
+   "dentist_id": "demo-owner"
+  },
+  {
+   "time": "12:00",
+   "patient_id": "p02",
+   "type": "Check-up",
+   "dentist_id": "demo-dentist"
+  },
+  {
+   "time": "12:30",
+   "patient_id": "p07",
+   "type": "Extraction, 38",
+   "dentist_id": "demo-owner"
+  },
+  {
+   "time": "15:00",
+   "patient_id": "p05",
+   "type": "Braces review",
+   "dentist_id": "demo-dentist"
+  },
+  {
+   "time": "16:00",
+   "patient_id": "p08",
+   "type": "Consultation",
+   "dentist_id": "demo-owner"
+  },
+  {
+   "time": "17:00",
+   "patient_id": "p03",
+   "type": "Crown fitting",
+   "dentist_id": "demo-dentist"
+  }
+ ],
+ "tasks": [
+  {
+   "id": "t1",
+   "title": "Chase the lab: Lakshmi Narayan's crown",
+   "assignee": "Kavitha Shetty",
+   "due": "today",
+   "done": false
+  },
+  {
+   "id": "t2",
+   "title": "Calibrate the X-ray sensor",
+   "assignee": "Dr. Karthik Iyer",
+   "due": "week",
+   "done": false
+  },
+  {
+   "id": "t3",
+   "title": "Get Vikram Patel's extraction consent signed",
+   "assignee": "Kavitha Shetty",
+   "due": "today",
+   "done": false
+  },
+  {
+   "id": "t4",
+   "title": "Order gloves (medium) from the usual supplier",
+   "assignee": "Kavitha Shetty",
+   "due": "overdue",
+   "done": false
+  },
+  {
+   "id": "t5",
+   "title": "Sign 2 clinical notes from yesterday",
+   "assignee": "Dr. Ananya Rao",
+   "due": "today",
+   "done": false
+  },
+  {
+   "id": "t6",
+   "title": "Call Ravi Nair about crown fitting",
+   "assignee": "Kavitha Shetty",
+   "due": "overdue",
+   "done": false
+  }
+ ]
+}
