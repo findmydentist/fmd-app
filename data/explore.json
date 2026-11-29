@@ -1,0 +1,329 @@
+{
+ "creators": [
+  {
+   "id": "c-ortho",
+   "handle": "dr.anjali",
+   "name": "Dr. Anjali Menon",
+   "line": "Orthodontist · Koramangala",
+   "book": "FMD-D-14747285"
+  },
+  {
+   "id": "c-paed",
+   "handle": "dr.meera",
+   "name": "Dr. Meera Iyer",
+   "line": "Paediatric dentist · Indiranagar",
+   "book": "FMD-D-12728949"
+  },
+  {
+   "id": "c-perio",
+   "handle": "dr.nazia",
+   "name": "Dr. Nazia Khan",
+   "line": "Periodontist · RT Nagar",
+   "book": "FMD-D-31615767"
+  },
+  {
+   "id": "c-smile",
+   "handle": "smilestudio",
+   "name": "Smile Studio Dental",
+   "line": "Clinic · Indiranagar",
+   "book": "FMD-D-52088433"
+  },
+  {
+   "id": "c-student",
+   "handle": "rhea.bds",
+   "name": "Rhea Kapoor",
+   "line": "Dental student · Manipal",
+   "book": null
+  }
+ ],
+ "posts": [
+  {
+   "id": "post1",
+   "creator_id": "c-ortho",
+   "images": [
+    "smile-1",
+    "teeth-closeup",
+    "smile-3"
+   ],
+   "caption": "Crowded lower teeth, no extractions, no brackets. Nine months of clear aligners and a patient who wore them every single day. Shared with permission.",
+   "tags": [
+    "aligners",
+    "orthodontics"
+   ],
+   "likes": 1284,
+   "hours_ago": 2,
+   "label": "Clear aligners · 9 months",
+   "comments": [
+    {
+     "name": "Meera",
+     "text": "How many hours a day did they wear them?"
+    },
+    {
+     "name": "Arjun",
+     "text": "Lovely result."
+    }
+   ]
+  },
+  {
+   "id": "post2",
+   "creator_id": "c-paed",
+   "images": [
+    "kid-checkup"
+   ],
+   "caption": "A first visit around the first tooth or first birthday helps children get comfortable early. It is mostly a gentle look and a chance for parents to ask questions.",
+   "tags": [
+    "kidsteeth",
+    "firstvisit"
+   ],
+   "likes": 642,
+   "hours_ago": 3,
+   "label": null,
+   "comments": [
+    {
+     "name": "Priya",
+     "text": "Booking one for my daughter."
+    }
+   ]
+  },
+  {
+   "id": "post3",
+   "creator_id": "c-perio",
+   "images": [
+    "toothbrush"
+   ],
+   "caption": "Saving this for everyone who asks me whether flossing is really necessary. Bleeding gums often get better with gentler, more thorough cleaning, but mention them at your next check-up.",
+   "tags": [
+    "gumhealth",
+    "flossing"
+   ],
+   "likes": 918,
+   "hours_ago": 5,
+   "label": null,
+   "comments": []
+  },
+  {
+   "id": "post4",
+   "creator_id": "c-smile",
+   "images": [
+    "lab-desk",
+    "implant-surgery"
+   ],
+   "caption": "Every instrument is cleaned, sealed and sterilised here. Swipe for the room.",
+   "tags": [
+    "cliniclife",
+    "sterilisation"
+   ],
+   "likes": 233,
+   "hours_ago": 9,
+   "label": null,
+   "comments": []
+  },
+  {
+   "id": "post5",
+   "creator_id": "c-perio",
+   "images": [
+    "xray-implant"
+   ],
+   "caption": "An implant needs the same care as a natural tooth: cleaning around it every day and a yearly check of the gum and bone. The X-ray is how we see the bone.",
+   "tags": [
+    "implants"
+   ],
+   "likes": 411,
+   "hours_ago": 20,
+   "label": null,
+   "comments": []
+  },
+  {
+   "id": "post6",
+   "creator_id": "c-student",
+   "images": [
+    "students-group"
+   ],
+   "caption": "Last day of clinical postings before exams. Proud of this lot. Juniors: it gets better, I promise.",
+   "tags": [
+    "dentalstudent",
+    "bds"
+   ],
+   "likes": 156,
+   "hours_ago": 26,
+   "label": null,
+   "comments": []
+  }
+ ],
+ "topics": [
+  {
+   "title": "Braces & aligners",
+   "line": "Straightening teeth, at any age",
+   "tag": "aligners"
+  },
+  {
+   "title": "Root canal",
+   "line": "Saving a tooth that is badly decayed or infected",
+   "tag": "rootcanal"
+  },
+  {
+   "title": "Implants",
+   "line": "Replacing a missing tooth",
+   "tag": "implants"
+  },
+  {
+   "title": "Gum problems",
+   "line": "Bleeding, swollen or receding gums",
+   "tag": "gumhealth"
+  },
+  {
+   "title": "Kids' teeth",
+   "line": "First visits, milk teeth and habits",
+   "tag": "kidsteeth"
+  },
+  {
+   "title": "Clinic life",
+   "line": "What happens behind the scenes",
+   "tag": "cliniclife"
+  }
+ ],
+ "moments": [
+  {
+   "creator_id": "c-ortho",
+   "image": "smile-1",
+   "caption": "Retainer check day. Nine months well spent.",
+   "hours_ago": 2
+  },
+  {
+   "creator_id": "c-ortho",
+   "image": "teeth-closeup",
+   "caption": "The detail we look for at every check.",
+   "hours_ago": 1
+  },
+  {
+   "creator_id": "c-smile",
+   "image": "lab-desk",
+   "caption": "Same-day slots open this Saturday.",
+   "hours_ago": 4
+  },
+  {
+   "creator_id": "c-perio",
+   "image": "implant-surgery",
+   "caption": "Implant day: planned in 3D before we begin.",
+   "hours_ago": 5
+  },
+  {
+   "creator_id": "c-paed",
+   "image": "kid-checkup",
+   "caption": "First visit done. Brave as anything.",
+   "hours_ago": 7
+  },
+  {
+   "creator_id": "c-student",
+   "image": "students-group",
+   "caption": "Last day of postings!",
+   "hours_ago": 9
+  }
+ ],
+ "clips": [
+  {
+   "id": "brush-2min",
+   "title": "Brushing, done right",
+   "caption": "Two full minutes, twice a day.",
+   "creator": "FMD",
+   "likes": 15
+  },
+  {
+   "id": "bleeding-gums",
+   "title": "Bleeding gums?",
+   "caption": "Often the first sign of gum inflammation. Mention it at your next check-up.",
+   "creator": "FMD",
+   "likes": 22
+  },
+  {
+   "id": "floss-daily",
+   "title": "Floss once a day",
+   "caption": "Brushing misses the gaps between teeth.",
+   "creator": "FMD",
+   "likes": 29
+  },
+  {
+   "id": "aligner-wear",
+   "title": "Living with aligners",
+   "caption": "Wear them 20 to 22 hours a day.",
+   "creator": "FMD",
+   "likes": 36
+  },
+  {
+   "id": "kids-first-visit",
+   "title": "Your child's first visit",
+   "caption": "Around the first tooth or first birthday.",
+   "creator": "FMD",
+   "likes": 43
+  },
+  {
+   "id": "root-canal-myths",
+   "title": "Root canal myths",
+   "caption": "Today's root canals feel much like a filling.",
+   "creator": "FMD",
+   "likes": 50
+  },
+  {
+   "id": "implant-care",
+   "title": "Caring for an implant",
+   "caption": "Brush and floss it like a natural tooth.",
+   "creator": "FMD",
+   "likes": 57
+  },
+  {
+   "id": "braces-food",
+   "title": "Eating with braces",
+   "caption": "Skip hard and sticky foods for now.",
+   "creator": "FMD",
+   "likes": 64
+  }
+ ],
+ "chats": [
+  {
+   "id": "chat-smile",
+   "with_name": "Smile Studio Dental",
+   "creator_id": "c-smile",
+   "messages": [
+    {
+     "mine": true,
+     "text": "Hi, do you have a Saturday slot for a cleaning?",
+     "hours_ago": 27
+    },
+    {
+     "mine": false,
+     "text": "Yes! 11:30 or 4:00 this Saturday. Shall we hold one for you?",
+     "hours_ago": 3
+    }
+   ],
+   "unread": 1
+  },
+  {
+   "id": "chat-ortho",
+   "with_name": "Dr. Anjali Menon",
+   "creator_id": "c-ortho",
+   "messages": [
+    {
+     "mine": false,
+     "text": "Thanks for following! Ask me anything about aligners.",
+     "hours_ago": 26
+    }
+   ],
+   "unread": 1
+  }
+ ],
+ "chat_owner": "demo-patient",
+ "credits": {
+  "family-smile": "Sindugab · CC0 or public domain · Wikimedia Commons",
+  "kid-checkup": "Michal Jarmoluk · CC0 or public domain · Wikimedia Commons",
+  "smile-1": "Joshua McKnight · CC0 or public domain · Wikimedia Commons",
+  "smile-2": "Christina Morillo · CC0 or public domain · Wikimedia Commons",
+  "smile-3": "Christina Morillo · CC0 or public domain · Wikimedia Commons",
+  "smile-4": "Marcelo Matarazzo · CC0 or public domain · Wikimedia Commons",
+  "students-group": "Roseli1990 · CC0 or public domain · Wikimedia Commons",
+  "teeth-closeup": "Hung Diesel · CC0 or public domain · Wikimedia Commons",
+  "toothbrush": "Steve Buissinne · CC0 or public domain · Wikimedia Commons",
+  "xray-implant": "Werneuchen · CC0 or public domain · Wikimedia Commons",
+  "implant-surgery": "RWC Implant Study Club · CC0 or public domain · Wikimedia Commons",
+  "lab-desk": "Rakoon · CC0 or public domain · Wikimedia Commons"
+ }
+}

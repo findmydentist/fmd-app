@@ -1,0 +1,49 @@
+import 'package:flutter_svg/flutter_svg.dart';
+import 'package:material_ui/material_ui.dart';
+
+import '../../app/theme/tokens.dart';
+import 'icon_paths.dart';
+
+/// A few more in the same style, for actions the prototype draws as text.
+const _extra = <String, String>{
+  'heart': '<path d="M12 20s-7-4.4-9-9.2C1.7 7.5 4 4.5 7.2 4.5c2 0 3.6 1 4.8 2.7 1.2-1.7 2.8-2.7 4.8-2.7 3.200 0 5.500 3 4.200 6.300C19 15.6 12 20 12 20z"/>',
+  'play': '<path d="M7 4.5v15l12-7.5z"/>',
+  'more': '<path d="M5 12h.01M12 12h.01M19 12h.01"/>',
+  'forward': '<path d="m13 5 7 7-7 7v-4c-5 0-7.500 1.5-9 4 0-6 3-10 9-10z"/>',
+  'tooth': '<path d="M12 5c-2-2-7-2-7 3 0 3 1.5 4 2 7s1 5 2 5 1-5 3-5 2 5 3 5 1.5-2 2-5 2-4 2-7c0-5-5-5-7-3z"/>',
+  'x': '<path d="M6 6l12 12M18 6 6 18"/>',
+  'trash': '<path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/>',
+  'edit': '<path d="M4 20h4L19 9l-4-4L4 16z"/><path d="m13.5 6.5 4 4"/>',
+  'camera': '<path d="M4 8h3l2-3h6l2 3h3a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1z"/><circle cx="12" cy="13.5" r="3.5"/>',
+  'gear': '<circle cx="12" cy="12" r="3"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M18.4 5.6l-2.1 2.1M7.7 16.3l-2.1 2.1"/>',
+  'swap': '<path d="M7 4 3 8l4 4M3 8h14M17 20l4-4-4-4M21 16H7"/>',
+  'up': '<path d="m6 15 6-6 6 6"/>',
+  'down': '<path d="m6 9 6 6 6-6"/>',
+  'filter': '<path d="M4 5h16l-6 8v6l-4-2v-4z"/>',
+  'info': '<circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/>',
+  'refresh': '<path d="M20 11a8 8 0 1 0-2.3 5.7M20 4v7h-7"/>',
+  'wifioff': '<path d="M2 8.8a15 15 0 0 1 4.2-2.6M9.4 5.2A15 15 0 0 1 22 8.8M5 12.5a10 10 0 0 1 4-2.2M14 10.5a10 10 0 0 1 5 2M8.5 16a5 5 0 0 1 7 0M12 20h.01M3 3l18 18"/>',
+};
+
+class FmdIcon extends StatelessWidget {
+  const FmdIcon(this.name, {super.key, this.size = 22, this.color, this.label});
+  final String name;
+  final double size;
+  final Color? color;
+
+  /// For screen readers when the icon stands alone. Decorative icons pass none.
+  final String? label;
+
+  @override
+  Widget build(BuildContext context) {
+    final c = color ?? IconTheme.of(context).color ?? T.fg;
+    final paths = iconPaths[name] ?? _extra[name] ?? '';
+    final hex = '#${(c.toARGB32() & 0xFFFFFF).toRadixString(16).padLeft(6, '0')}';
+    final svg =
+        '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" '
+        'stroke="$hex" stroke-opacity="${c.a.toStringAsFixed(3)}" stroke-width="1.75" '
+        'stroke-linecap="round" stroke-linejoin="round">$paths</svg>';
+    final icon = SvgPicture.string(svg, width: size, height: size);
+    return label == null ? ExcludeSemantics(child: icon) : Semantics(label: label, child: icon);
+  }
+}
