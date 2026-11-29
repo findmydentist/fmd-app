@@ -34,10 +34,24 @@ class Btn extends StatefulWidget {
   final String? icon;
   final bool? expand;
 
-  const Btn.secondary(this.label, {super.key, this.onPressed, this.busyLabel, this.small = false, this.icon, this.expand})
-      : kind = BtnKind.secondary;
-  const Btn.small(this.label, {super.key, this.onPressed, this.busyLabel, this.kind = BtnKind.secondary, this.icon, this.expand})
-      : small = true;
+  const Btn.secondary(
+    this.label, {
+    super.key,
+    this.onPressed,
+    this.busyLabel,
+    this.small = false,
+    this.icon,
+    this.expand,
+  }) : kind = BtnKind.secondary;
+  const Btn.small(
+    this.label, {
+    super.key,
+    this.onPressed,
+    this.busyLabel,
+    this.kind = BtnKind.secondary,
+    this.icon,
+    this.expand,
+  }) : small = true;
 
   @override
   State<Btn> createState() => _BtnState();
@@ -81,12 +95,16 @@ class _BtnState extends State<Btn> {
             child: SizedBox.square(dimension: 14, child: CircularProgressIndicator(strokeWidth: 2, color: fg)),
           )
         else if (widget.icon != null)
-          Padding(padding: const EdgeInsets.only(right: 7), child: FmdIcon(widget.icon!, size: 18, color: fg)),
+          Padding(
+            padding: const EdgeInsets.only(right: 7),
+            child: FmdIcon(widget.icon!, size: 18, color: fg),
+          ),
         Flexible(
-          child: Text(text,
-              textAlign: TextAlign.center,
-              style: TextStyle(
-                  color: fg, fontWeight: FontWeight.w700, fontSize: widget.small ? 13 : 15, height: 1.2)),
+          child: Text(
+            text,
+            textAlign: TextAlign.center,
+            style: TextStyle(color: fg, fontWeight: FontWeight.w700, fontSize: widget.small ? 13 : 15, height: 1.2),
+          ),
         ),
       ],
     );
@@ -97,8 +115,7 @@ class _BtnState extends State<Btn> {
         opacity: widget.onPressed == null ? .45 : 1,
         child: Material(
           color: bg,
-          shape: RoundedRectangleBorder(
-              borderRadius: BorderRadius.circular(widget.small ? 999 : T.radius), side: side),
+          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(widget.small ? 999 : T.radius), side: side),
           child: InkWell(
             onTap: enabled ? _tap : null,
             borderRadius: BorderRadius.circular(widget.small ? 999 : T.radius),
@@ -125,22 +142,23 @@ class LinkText extends StatelessWidget {
   final Alignment? align;
   @override
   Widget build(BuildContext context) => Semantics(
-        button: true,
-        child: InkWell(
-          onTap: onTap,
-          borderRadius: BorderRadius.circular(8),
-          child: ConstrainedBox(
-            constraints: const BoxConstraints(minHeight: 44),
-            child: Align(
-              alignment: align ?? Alignment.centerLeft,
-              widthFactor: align == null ? 1 : null,
-              child: Text(text,
-                  style: style ??
-                      const TextStyle(color: T.accent, fontWeight: FontWeight.w600, fontSize: 13.5)),
-            ),
+    button: true,
+    child: InkWell(
+      onTap: onTap,
+      borderRadius: BorderRadius.circular(8),
+      child: ConstrainedBox(
+        constraints: const BoxConstraints(minHeight: 44),
+        child: Align(
+          alignment: align ?? Alignment.centerLeft,
+          widthFactor: align == null ? 1 : null,
+          child: Text(
+            text,
+            style: style ?? const TextStyle(color: T.accent, fontWeight: FontWeight.w600, fontSize: 13.5),
           ),
         ),
-      );
+      ),
+    ),
+  );
 }
 
 class RoundIconButton extends StatelessWidget {
@@ -150,21 +168,24 @@ class RoundIconButton extends StatelessWidget {
   final double size;
   @override
   Widget build(BuildContext context) => Semantics(
-        button: true,
-        label: label,
-        child: Tooltip(
-          message: label,
-          child: Material(
-            color: T.surface,
-            shape: const CircleBorder(side: BorderSide(color: T.border)),
-            child: InkWell(
-              customBorder: const CircleBorder(),
-              onTap: onTap,
-              child: SizedBox.square(dimension: size < 44 ? 44 : size, child: Center(child: FmdIcon(icon, size: 20))),
-            ),
+    button: true,
+    label: label,
+    child: Tooltip(
+      message: label,
+      child: Material(
+        color: T.surface,
+        shape: const CircleBorder(side: BorderSide(color: T.border)),
+        child: InkWell(
+          customBorder: const CircleBorder(),
+          onTap: onTap,
+          child: SizedBox.square(
+            dimension: size < 44 ? 44 : size,
+            child: Center(child: FmdIcon(icon, size: 20)),
           ),
         ),
-      );
+      ),
+    ),
+  );
 }
 
 // ───────────────────────────── fields ─────────────────────────────
@@ -176,11 +197,21 @@ class FieldLabel extends StatelessWidget {
   final String optionalText;
   @override
   Widget build(BuildContext context) => Padding(
-        padding: const EdgeInsets.only(bottom: 7),
-        child: Text.rich(TextSpan(text: label, style: T.label, children: [
-          if (optional) TextSpan(text: ' $optionalText', style: T.label.copyWith(color: T.muted, fontWeight: FontWeight.w500)),
-        ])),
-      );
+    padding: const EdgeInsets.only(bottom: 7),
+    child: Text.rich(
+      TextSpan(
+        text: label,
+        style: T.label,
+        children: [
+          if (optional)
+            TextSpan(
+              text: ' $optionalText',
+              style: T.label.copyWith(color: T.muted, fontWeight: FontWeight.w500),
+            ),
+        ],
+      ),
+    ),
+  );
 }
 
 class Field extends StatelessWidget {
@@ -255,40 +286,58 @@ class Field extends StatelessWidget {
     }
     return Padding(
       padding: const EdgeInsets.only(bottom: 14),
-      child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-        if (label.isNotEmpty) FieldLabel(label, optional: optional),
-        input,
-        if (help != null) Padding(padding: const EdgeInsets.only(top: 6), child: Text(help!, style: T.small)),
-      ]),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          if (label.isNotEmpty) FieldLabel(label, optional: optional),
+          input,
+          if (help != null)
+            Padding(
+              padding: const EdgeInsets.only(top: 6),
+              child: Text(help!, style: T.small),
+            ),
+        ],
+      ),
     );
   }
 }
 
 /// "+91" prefix box + 10 digits.
 class PhoneField extends StatelessWidget {
-  const PhoneField({super.key, required this.controller, this.label = 'Mobile Number', this.optional = false, this.onChanged});
+  const PhoneField({
+    super.key,
+    required this.controller,
+    this.label = 'Mobile Number',
+    this.optional = false,
+    this.onChanged,
+  });
   final TextEditingController controller;
   final String label;
   final bool optional;
   final ValueChanged<String>? onChanged;
   @override
   Widget build(BuildContext context) => Field(
-        label: label,
-        optional: optional,
-        controller: controller,
-        hint: '98765 43210',
-        keyboard: TextInputType.phone,
-        autofill: const [AutofillHints.telephoneNumberNational],
-        formatters: [FilteringTextInputFormatter.allow(RegExp(r'[0-9 ]')), LengthLimitingTextInputFormatter(14)],
-        onChanged: onChanged,
-        prefix: Container(
-          width: 56,
-          margin: const EdgeInsets.only(right: 8),
-          decoration: const BoxDecoration(border: Border(right: BorderSide(color: T.border))),
-          alignment: Alignment.center,
-          child: Text(rules.countryCode, style: T.body.copyWith(color: T.muted, fontWeight: FontWeight.w600)),
-        ),
-      );
+    label: label,
+    optional: optional,
+    controller: controller,
+    hint: '98765 43210',
+    keyboard: TextInputType.phone,
+    autofill: const [AutofillHints.telephoneNumberNational],
+    formatters: [FilteringTextInputFormatter.allow(RegExp(r'[0-9 ]')), LengthLimitingTextInputFormatter(14)],
+    onChanged: onChanged,
+    prefix: Container(
+      width: 56,
+      margin: const EdgeInsets.only(right: 8),
+      decoration: const BoxDecoration(
+        border: Border(right: BorderSide(color: T.border)),
+      ),
+      alignment: Alignment.center,
+      child: Text(
+        rules.countryCode,
+        style: T.body.copyWith(color: T.muted, fontWeight: FontWeight.w600),
+      ),
+    ),
+  );
 }
 
 class PasswordField extends StatefulWidget {
@@ -311,23 +360,26 @@ class PasswordField extends StatefulWidget {
 class _PasswordFieldState extends State<PasswordField> {
   bool _show = false;
   @override
-  Widget build(BuildContext context) => Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-        Field(
-          label: widget.label,
-          controller: widget.controller,
-          obscure: !_show,
-          maxLength: 128,
-          autofill: [widget.newPassword ? AutofillHints.newPassword : AutofillHints.password],
-          onChanged: widget.checklist ? (_) => setState(() {}) : null,
-          suffix: IconButton(
-            tooltip: _show ? 'Hide password' : 'Show password',
-            onPressed: () => setState(() => _show = !_show),
-            icon: FmdIcon(_show ? 'eyeoff' : 'eye', size: 20, color: T.muted),
-          ),
+  Widget build(BuildContext context) => Column(
+    crossAxisAlignment: CrossAxisAlignment.start,
+    children: [
+      Field(
+        label: widget.label,
+        controller: widget.controller,
+        obscure: !_show,
+        maxLength: 128,
+        autofill: [widget.newPassword ? AutofillHints.newPassword : AutofillHints.password],
+        onChanged: widget.checklist ? (_) => setState(() {}) : null,
+        suffix: IconButton(
+          tooltip: _show ? 'Hide password' : 'Show password',
+          onPressed: () => setState(() => _show = !_show),
+          icon: FmdIcon(_show ? 'eyeoff' : 'eye', size: 20, color: T.muted),
         ),
-        if (widget.trailing != null) Transform.translate(offset: const Offset(0, -10), child: widget.trailing!),
-        if (widget.checklist) PasswordChecklist(widget.controller.text),
-      ]);
+      ),
+      if (widget.trailing != null) Transform.translate(offset: const Offset(0, -10), child: widget.trailing!),
+      if (widget.checklist) PasswordChecklist(widget.controller.text),
+    ],
+  );
 }
 
 /// Live checklist, 2 columns, green tick when met.
@@ -336,28 +388,40 @@ class PasswordChecklist extends StatelessWidget {
   final String password;
   @override
   Widget build(BuildContext context) => Padding(
-        padding: const EdgeInsets.only(top: 0, bottom: 14),
-        child: LayoutBuilder(builder: (context, c) {
-          final w = (c.maxWidth - 8) / 2;
-          return Wrap(spacing: 8, runSpacing: 6, children: [
+    padding: const EdgeInsets.only(top: 0, bottom: 14),
+    child: LayoutBuilder(
+      builder: (context, c) {
+        final w = (c.maxWidth - 8) / 2;
+        return Wrap(
+          spacing: 8,
+          runSpacing: 6,
+          children: [
             for (final (label, ok) in rules.passwordRules)
               SizedBox(
                 width: w,
                 child: Semantics(
+                  container: true,
                   label: '$label, ${ok(password) ? 'done' : 'not yet'}',
                   excludeSemantics: true,
-                  child: Row(children: [
-                    FmdIcon(ok(password) ? 'check' : 'x', size: 14, color: ok(password) ? T.ok : T.muted),
-                    const SizedBox(width: 6),
-                    Flexible(
-                        child: Text(label[0].toUpperCase() + label.substring(1),
-                            style: T.small.copyWith(color: ok(password) ? T.ok : T.muted))),
-                  ]),
+                  child: Row(
+                    children: [
+                      FmdIcon(ok(password) ? 'check' : 'x', size: 14, color: ok(password) ? T.ok : T.muted),
+                      const SizedBox(width: 6),
+                      Flexible(
+                        child: Text(
+                          label[0].toUpperCase() + label.substring(1),
+                          style: T.small.copyWith(color: ok(password) ? T.ok : T.muted),
+                        ),
+                      ),
+                    ],
+                  ),
                 ),
               ),
-          ]);
-        }),
-      );
+          ],
+        );
+      },
+    ),
+  );
 }
 
 /// Wide 6-digit OTP field with one-time-code autofill.
@@ -367,23 +431,26 @@ class OtpField extends StatelessWidget {
   final ValueChanged<String>? onCompleted;
   @override
   Widget build(BuildContext context) => Padding(
-        padding: const EdgeInsets.only(bottom: 14),
-        child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-          const FieldLabel('OTP'),
-          TextField(
-            controller: controller,
-            autofocus: true,
-            keyboardType: TextInputType.number,
-            autofillHints: const [AutofillHints.oneTimeCode],
-            textAlign: TextAlign.center,
-            maxLength: 6,
-            inputFormatters: [FilteringTextInputFormatter.digitsOnly],
-            onChanged: (v) => v.length == 6 ? onCompleted?.call(v) : null,
-            style: const TextStyle(fontSize: 24, letterSpacing: 12, fontWeight: FontWeight.w700, color: T.fg),
-            decoration: const InputDecoration(counterText: '', hintText: '••••••'),
-          ),
-        ]),
-      );
+    padding: const EdgeInsets.only(bottom: 14),
+    child: Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        const FieldLabel('OTP'),
+        TextField(
+          controller: controller,
+          autofocus: true,
+          keyboardType: TextInputType.number,
+          autofillHints: const [AutofillHints.oneTimeCode],
+          textAlign: TextAlign.center,
+          maxLength: 6,
+          inputFormatters: [FilteringTextInputFormatter.digitsOnly],
+          onChanged: (v) => v.length == 6 ? onCompleted?.call(v) : null,
+          style: const TextStyle(fontSize: 24, letterSpacing: 12, fontWeight: FontWeight.w700, color: T.fg),
+          decoration: const InputDecoration(counterText: '', hintText: '••••••'),
+        ),
+      ],
+    ),
+  );
 }
 
 class CheckRow extends StatelessWidget {
@@ -393,18 +460,30 @@ class CheckRow extends StatelessWidget {
   final Widget label;
   @override
   Widget build(BuildContext context) => MergeSemantics(
-        child: InkWell(
-          onTap: () => onChanged(!value),
-          borderRadius: BorderRadius.circular(10),
-          child: ConstrainedBox(
-            constraints: const BoxConstraints(minHeight: 44),
-            child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
-              Checkbox(value: value, onChanged: (v) => onChanged(v ?? false), materialTapTargetSize: MaterialTapTargetSize.padded),
-              Expanded(child: Padding(padding: const EdgeInsets.only(top: 13), child: DefaultTextStyle(style: T.bodyMuted, child: label))),
-            ]),
-          ),
+    child: InkWell(
+      onTap: () => onChanged(!value),
+      borderRadius: BorderRadius.circular(10),
+      child: ConstrainedBox(
+        constraints: const BoxConstraints(minHeight: 44),
+        child: Row(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Checkbox(
+              value: value,
+              onChanged: (v) => onChanged(v ?? false),
+              materialTapTargetSize: MaterialTapTargetSize.padded,
+            ),
+            Expanded(
+              child: Padding(
+                padding: const EdgeInsets.only(top: 13),
+                child: DefaultTextStyle(style: T.bodyMuted, child: label),
+              ),
+            ),
+          ],
         ),
-      );
+      ),
+    ),
+  );
 }
 
 /// A dropdown in field style. [items]: value → label.
@@ -425,30 +504,43 @@ class SelectField<V> extends StatelessWidget {
   final bool optional;
   @override
   Widget build(BuildContext context) => Padding(
-        padding: const EdgeInsets.only(bottom: 14),
-        child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-          FieldLabel(label, optional: optional),
-          DropdownButtonFormField<V>(
-            initialValue: items.containsKey(value) ? value : null,
-            isExpanded: true,
-            dropdownColor: T.surface2,
-            borderRadius: BorderRadius.circular(T.radiusSm),
-            hint: Text(hint, style: T.bodyMuted),
-            icon: const FmdIcon('down', size: 18, color: T.muted),
-            items: [
-              for (final e in items.entries)
-                DropdownMenuItem(value: e.key, child: Text(e.value, overflow: TextOverflow.ellipsis, style: T.body)),
-            ],
-            onChanged: onChanged,
-          ),
-        ]),
-      );
+    padding: const EdgeInsets.only(bottom: 14),
+    child: Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        FieldLabel(label, optional: optional),
+        DropdownButtonFormField<V>(
+          initialValue: items.containsKey(value) ? value : null,
+          isExpanded: true,
+          dropdownColor: T.surface2,
+          borderRadius: BorderRadius.circular(T.radiusSm),
+          hint: Text(hint, style: T.bodyMuted),
+          icon: const FmdIcon('down', size: 18, color: T.muted),
+          items: [
+            for (final e in items.entries)
+              DropdownMenuItem(
+                value: e.key,
+                child: Text(e.value, overflow: TextOverflow.ellipsis, style: T.body),
+              ),
+          ],
+          onChanged: onChanged,
+        ),
+      ],
+    ),
+  );
 }
 
 // ───────────────────────────── display ─────────────────────────────
 
 class CardBox extends StatelessWidget {
-  const CardBox({super.key, required this.child, this.padding = const EdgeInsets.all(T.pad), this.onTap, this.color, this.edge});
+  const CardBox({
+    super.key,
+    required this.child,
+    this.padding = const EdgeInsets.all(T.pad),
+    this.onTap,
+    this.color,
+    this.edge,
+  });
   final Widget child;
   final EdgeInsets padding;
   final VoidCallback? onTap;
@@ -461,16 +553,22 @@ class CardBox extends StatelessWidget {
     Widget c = Padding(padding: padding, child: child);
     if (edge != null) {
       c = IntrinsicHeight(
-        child: Row(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
-          Container(width: 4, color: edge),
-          Expanded(child: c),
-        ]),
+        child: Row(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            Container(width: 4, color: edge),
+            Expanded(child: c),
+          ],
+        ),
       );
     }
     return Material(
       color: color ?? T.surface,
       clipBehavior: Clip.antiAlias,
-      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(T.radius), side: const BorderSide(color: T.border)),
+      shape: RoundedRectangleBorder(
+        borderRadius: BorderRadius.circular(T.radius),
+        side: const BorderSide(color: T.border),
+      ),
       child: onTap == null ? c : InkWell(onTap: onTap, child: c),
     );
   }
@@ -483,31 +581,41 @@ class Pill extends StatelessWidget {
   final String? icon;
   @override
   Widget build(BuildContext context) => Container(
-        padding: const EdgeInsets.symmetric(horizontal: 9, vertical: 4),
-        decoration: BoxDecoration(color: T.tint(color), borderRadius: BorderRadius.circular(999)),
-        child: Row(mainAxisSize: MainAxisSize.min, children: [
-          if (icon != null) Padding(padding: const EdgeInsets.only(right: 4), child: FmdIcon(icon!, size: 12, color: color)),
-          Flexible(
-              child: Text(text, style: TextStyle(color: color, fontSize: 11.5, fontWeight: FontWeight.w700, height: 1.2))),
-        ]),
-      );
+    padding: const EdgeInsets.symmetric(horizontal: 9, vertical: 4),
+    decoration: BoxDecoration(color: T.tint(color), borderRadius: BorderRadius.circular(999)),
+    child: Row(
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        if (icon != null)
+          Padding(
+            padding: const EdgeInsets.only(right: 4),
+            child: FmdIcon(icon!, size: 12, color: color),
+          ),
+        Flexible(
+          child: Text(
+            text,
+            style: TextStyle(color: color, fontSize: 11.5, fontWeight: FontWeight.w700, height: 1.2),
+          ),
+        ),
+      ],
+    ),
+  );
 }
 
 /// Badge for a dentist's verification_status.
 Pill statusBadge(String status) => switch (status) {
-      'verified' => const Pill('Registration verified', color: T.ok, icon: 'check'),
-      'pending' => const Pill('In review', color: T.info),
-      'rejected' => const Pill('Not approved', color: T.error),
-      _ => const Pill('Not verified', color: T.warning),
-    };
+  'verified' => const Pill('Registration verified', color: T.ok, icon: 'check'),
+  'pending' => const Pill('In review', color: T.info),
+  'rejected' => const Pill('Not approved', color: T.error),
+  _ => const Pill('Not verified', color: T.warning),
+};
 
 class Eyebrow extends StatelessWidget {
   const Eyebrow(this.text, {super.key, this.color});
   final String text;
   final Color? color;
   @override
-  Widget build(BuildContext context) =>
-      Text(text.toUpperCase(), style: T.eyebrow.copyWith(color: color));
+  Widget build(BuildContext context) => Text(text.toUpperCase(), style: T.eyebrow.copyWith(color: color));
 }
 
 /// Inline error box above the main button: the API's own message.
@@ -524,11 +632,19 @@ class ErrorBox extends StatelessWidget {
         margin: const EdgeInsets.only(bottom: 14),
         padding: const EdgeInsets.all(12),
         decoration: BoxDecoration(color: T.tint(T.error), borderRadius: BorderRadius.circular(T.radiusSm)),
-        child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
-          const Padding(padding: EdgeInsets.only(top: 1), child: FmdIcon('alert', size: 16, color: T.error)),
-          const SizedBox(width: 8),
-          Expanded(child: Text(message!, style: const TextStyle(color: T.error, fontSize: 13, height: 1.4))),
-        ]),
+        child: Row(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            const Padding(
+              padding: EdgeInsets.only(top: 1),
+              child: FmdIcon('alert', size: 16, color: T.error),
+            ),
+            const SizedBox(width: 8),
+            Expanded(
+              child: Text(message!, style: const TextStyle(color: T.error, fontSize: 13, height: 1.4)),
+            ),
+          ],
+        ),
       ),
     );
   }
@@ -542,21 +658,30 @@ class Notice extends StatelessWidget {
   final Widget? child;
   @override
   Widget build(BuildContext context) => Container(
-        width: double.infinity,
-        margin: const EdgeInsets.only(bottom: 14),
-        padding: const EdgeInsets.all(12),
-        decoration: BoxDecoration(color: T.tint(color), borderRadius: BorderRadius.circular(T.radiusSm)),
-        child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
-          Padding(padding: const EdgeInsets.only(top: 1), child: FmdIcon(icon, size: 16, color: color)),
-          const SizedBox(width: 8),
-          Expanded(
-            child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+    width: double.infinity,
+    margin: const EdgeInsets.only(bottom: 14),
+    padding: const EdgeInsets.all(12),
+    decoration: BoxDecoration(color: T.tint(color), borderRadius: BorderRadius.circular(T.radiusSm)),
+    child: Row(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Padding(
+          padding: const EdgeInsets.only(top: 1),
+          child: FmdIcon(icon, size: 16, color: color),
+        ),
+        const SizedBox(width: 8),
+        Expanded(
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
               Text(text, style: T.body.copyWith(fontSize: 13)),
               ?child,
-            ]),
+            ],
           ),
-        ]),
-      );
+        ),
+      ],
+    ),
+  );
 }
 
 class Segmented extends StatelessWidget {
@@ -566,32 +691,41 @@ class Segmented extends StatelessWidget {
   final ValueChanged<int> onChanged;
   @override
   Widget build(BuildContext context) => Container(
-        padding: const EdgeInsets.all(4),
-        decoration: BoxDecoration(color: T.surface2, borderRadius: BorderRadius.circular(999)),
-        child: Row(children: [
-          for (var i = 0; i < tabs.length; i++)
-            Expanded(
-              child: Semantics(
-                selected: i == index,
-                button: true,
-                child: GestureDetector(
-                  onTap: () => onChanged(i),
-                  child: AnimatedContainer(
-                    duration: MediaQuery.disableAnimationsOf(context) ? Duration.zero : const Duration(milliseconds: 180),
-                    constraints: const BoxConstraints(minHeight: 40),
-                    alignment: Alignment.center,
-                    decoration: BoxDecoration(
-                        color: i == index ? T.accent : Colors.transparent, borderRadius: BorderRadius.circular(999)),
-                    child: Text(tabs[i],
-                        textAlign: TextAlign.center,
-                        style: TextStyle(
-                            fontWeight: FontWeight.w700, fontSize: 13, color: i == index ? T.onAccent : T.muted)),
+    padding: const EdgeInsets.all(4),
+    decoration: BoxDecoration(color: T.surface2, borderRadius: BorderRadius.circular(999)),
+    child: Row(
+      children: [
+        for (var i = 0; i < tabs.length; i++)
+          Expanded(
+            child: Semantics(
+              selected: i == index,
+              button: true,
+              child: GestureDetector(
+                onTap: () => onChanged(i),
+                child: AnimatedContainer(
+                  duration: MediaQuery.disableAnimationsOf(context) ? Duration.zero : const Duration(milliseconds: 180),
+                  constraints: const BoxConstraints(minHeight: 40),
+                  alignment: Alignment.center,
+                  decoration: BoxDecoration(
+                    color: i == index ? T.accent : Colors.transparent,
+                    borderRadius: BorderRadius.circular(999),
+                  ),
+                  child: Text(
+                    tabs[i],
+                    textAlign: TextAlign.center,
+                    style: TextStyle(
+                      fontWeight: FontWeight.w700,
+                      fontSize: 13,
+                      color: i == index ? T.onAccent : T.muted,
+                    ),
                   ),
                 ),
               ),
             ),
-        ]),
-      );
+          ),
+      ],
+    ),
+  );
 }
 
 class ProgressBar extends StatelessWidget {
@@ -601,10 +735,14 @@ class ProgressBar extends StatelessWidget {
   final double height;
   @override
   Widget build(BuildContext context) => ClipRRect(
-        borderRadius: BorderRadius.circular(99),
-        child: LinearProgressIndicator(
-            value: value.clamp(0, 1), minHeight: height, color: color, backgroundColor: T.surface2),
-      );
+    borderRadius: BorderRadius.circular(99),
+    child: LinearProgressIndicator(
+      value: value.clamp(0, 1),
+      minHeight: height,
+      color: color,
+      backgroundColor: T.surface2,
+    ),
+  );
 }
 
 class Avatar extends StatelessWidget {
@@ -628,8 +766,10 @@ class Avatar extends StatelessWidget {
         alignment: Alignment.center,
         child: image != null
             ? null
-            : Text(initial.isEmpty ? '?' : initial[0].toUpperCase(),
-                style: TextStyle(color: T.accent, fontWeight: FontWeight.w700, fontSize: size * .38)),
+            : Text(
+                initial.isEmpty ? '?' : initial[0].toUpperCase(),
+                style: TextStyle(color: T.accent, fontWeight: FontWeight.w700, fontSize: size * .38),
+              ),
       ),
     );
   }
@@ -643,16 +783,22 @@ class InfoRow extends StatelessWidget {
   final bool muted;
   @override
   Widget build(BuildContext context) => Padding(
-        padding: const EdgeInsets.symmetric(vertical: 7),
-        child: MergeSemantics(
-          child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
-            SizedBox(width: 130, child: Text(label, style: T.bodyMuted)),
-            Expanded(
-                child: Text(value == null || value!.isEmpty ? 'Not added' : value!,
-                    style: (value == null || value!.isEmpty || muted) ? T.bodyMuted : T.body)),
-          ]),
-        ),
-      );
+    padding: const EdgeInsets.symmetric(vertical: 7),
+    child: MergeSemantics(
+      child: Row(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          SizedBox(width: 130, child: Text(label, style: T.bodyMuted)),
+          Expanded(
+            child: Text(
+              value == null || value!.isEmpty ? 'Not added' : value!,
+              style: (value == null || value!.isEmpty || muted) ? T.bodyMuted : T.body,
+            ),
+          ),
+        ],
+      ),
+    ),
+  );
 }
 
 class SectionTitle extends StatelessWidget {
@@ -662,17 +808,27 @@ class SectionTitle extends StatelessWidget {
   final Widget? trailing;
   @override
   Widget build(BuildContext context) => Padding(
-        padding: const EdgeInsets.only(bottom: 10),
-        child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
-          Expanded(
-            child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+    padding: const EdgeInsets.only(bottom: 10),
+    child: Row(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Expanded(
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
               Semantics(header: true, child: Text(text, style: T.h3.copyWith(fontSize: 16))),
-              if (sub != null) Padding(padding: const EdgeInsets.only(top: 3), child: Text(sub!, style: T.small)),
-            ]),
+              if (sub != null)
+                Padding(
+                  padding: const EdgeInsets.only(top: 3),
+                  child: Text(sub!, style: T.small),
+                ),
+            ],
           ),
-          ?trailing,
-        ]),
-      );
+        ),
+        ?trailing,
+      ],
+    ),
+  );
 }
 
 class Gap extends StatelessWidget {
@@ -709,13 +865,13 @@ class _SkeletonState extends State<Skeleton> with SingleTickerProviderStateMixin
 
   @override
   Widget build(BuildContext context) => FadeTransition(
-        opacity: Tween(begin: .45, end: 1.0).animate(_c),
-        child: Container(
-          height: widget.height,
-          width: widget.width,
-          decoration: BoxDecoration(color: T.surface2, borderRadius: BorderRadius.circular(widget.radius)),
-        ),
-      );
+    opacity: Tween(begin: .45, end: 1.0).animate(_c),
+    child: Container(
+      height: widget.height,
+      width: widget.width,
+      decoration: BoxDecoration(color: T.surface2, borderRadius: BorderRadius.circular(widget.radius)),
+    ),
+  );
 }
 
 /// A list of card-shaped skeletons.
@@ -725,12 +881,17 @@ class SkeletonList extends StatelessWidget {
   final double height;
   @override
   Widget build(BuildContext context) => Semantics(
-        label: 'Loading',
-        child: Column(children: [
-          for (var i = 0; i < count; i++)
-            Padding(padding: const EdgeInsets.only(bottom: 12), child: Skeleton(height: height, radius: T.radius)),
-        ]),
-      );
+    label: 'Loading',
+    child: Column(
+      children: [
+        for (var i = 0; i < count; i++)
+          Padding(
+            padding: const EdgeInsets.only(bottom: 12),
+            child: Skeleton(height: height, radius: T.radius),
+          ),
+      ],
+    ),
+  );
 }
 
 class StateView extends StatelessWidget {
@@ -740,22 +901,27 @@ class StateView extends StatelessWidget {
   final Widget? action;
   @override
   Widget build(BuildContext context) => Padding(
-        padding: const EdgeInsets.symmetric(vertical: 36, horizontal: 12),
-        child: Column(children: [
-          Container(
-            width: 56,
-            height: 56,
-            decoration: const BoxDecoration(color: T.surface2, shape: BoxShape.circle),
-            alignment: Alignment.center,
-            child: FmdIcon(icon, size: 26, color: T.muted),
+    padding: const EdgeInsets.symmetric(vertical: 36, horizontal: 12),
+    child: Column(
+      children: [
+        Container(
+          width: 56,
+          height: 56,
+          decoration: const BoxDecoration(color: T.surface2, shape: BoxShape.circle),
+          alignment: Alignment.center,
+          child: FmdIcon(icon, size: 26, color: T.muted),
+        ),
+        const Gap(14),
+        Text(title, textAlign: TextAlign.center, style: T.h3),
+        if (body != null)
+          Padding(
+            padding: const EdgeInsets.only(top: 6),
+            child: Text(body!, textAlign: TextAlign.center, style: T.bodyMuted),
           ),
-          const Gap(14),
-          Text(title, textAlign: TextAlign.center, style: T.h3),
-          if (body != null)
-            Padding(padding: const EdgeInsets.only(top: 6), child: Text(body!, textAlign: TextAlign.center, style: T.bodyMuted)),
-          if (action != null) Padding(padding: const EdgeInsets.only(top: 16), child: action!),
-        ]),
-      );
+        if (action != null) Padding(padding: const EdgeInsets.only(top: 16), child: action!),
+      ],
+    ),
+  );
 }
 
 /// Error with retry; offline gets its own wording.
@@ -775,20 +941,34 @@ class ErrorView extends StatelessWidget {
   }
 }
 
-void toast(BuildContext context, String message) =>
-    ScaffoldMessenger.of(context)..hideCurrentSnackBar()..showSnackBar(SnackBar(content: Text(message)));
+void toast(BuildContext context, String message) => ScaffoldMessenger.of(context)
+  ..hideCurrentSnackBar()
+  ..showSnackBar(SnackBar(content: Text(message)));
 
-Future<bool> confirm(BuildContext context, {required String title, String? body, required String ok, bool danger = false}) async =>
+Future<bool> confirm(
+  BuildContext context, {
+  required String title,
+  String? body,
+  required String ok,
+  bool danger = false,
+}) async =>
     await showDialog<bool>(
       context: context,
       builder: (c) => AlertDialog(
         title: Text(title, style: T.h3.copyWith(fontSize: 17)),
         content: body == null ? null : Text(body, style: T.bodyMuted),
         actions: [
-          TextButton(onPressed: () => Navigator.pop(c, false), child: const Text('Cancel', style: TextStyle(color: T.muted))),
           TextButton(
-              onPressed: () => Navigator.pop(c, true),
-              child: Text(ok, style: TextStyle(color: danger ? T.error : T.accent, fontWeight: FontWeight.w700))),
+            onPressed: () => Navigator.pop(c, false),
+            child: const Text('Cancel', style: TextStyle(color: T.muted)),
+          ),
+          TextButton(
+            onPressed: () => Navigator.pop(c, true),
+            child: Text(
+              ok,
+              style: TextStyle(color: danger ? T.error : T.accent, fontWeight: FontWeight.w700),
+            ),
+          ),
         ],
       ),
     ) ??

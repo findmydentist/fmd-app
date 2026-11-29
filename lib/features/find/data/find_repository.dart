@@ -17,14 +17,19 @@ final searchProvider = FutureProvider.autoDispose.family<ProviderSearch, SearchP
   final link = ref.keepAlive();
   final timer = Timer(const Duration(minutes: 5), link.close);
   ref.onDispose(timer.cancel);
-  final r = await ref.read(apiProvider).get<J>('/providers', query: {
-    'q': s.q,
-    'specialty': s.specialty,
-    'treatment': s.treatment,
-    'language': s.language,
-    'sort': s.sort,
-    'page': s.page,
-  });
+  final r = await ref
+      .read(apiProvider)
+      .get<J>(
+        '/providers',
+        query: {
+          'q': s.q,
+          'specialty': s.specialty,
+          'treatment': s.treatment,
+          'language': s.language,
+          'sort': s.sort,
+          'page': s.page,
+        },
+      );
   return ProviderSearch.fromJson(r);
 });
 
@@ -40,15 +45,19 @@ final suggestProvider = FutureProvider.autoDispose.family<List<Suggestion>, Stri
 });
 
 /// GET /providers/{id}?sid&pos: sid/pos tell the server which result was opened (anonymous).
-final providerDetailProvider = FutureProvider.autoDispose
-    .family<ProviderDetail, ({String id, String? sid, int? pos})>((ref, a) async => ProviderDetail.fromJson(
-        await ref.read(apiProvider).get<J>('/providers/${a.id}', query: {'sid': a.sid, 'pos': a.pos})));
+final providerDetailProvider = FutureProvider.autoDispose.family<ProviderDetail, ({String id, String? sid, int? pos})>(
+  (ref, a) async => ProviderDetail.fromJson(
+    await ref.read(apiProvider).get<J>('/providers/${a.id}', query: {'sid': a.sid, 'pos': a.pos}),
+  ),
+);
 
 /// Language filter: the API's own first 50 (English and India's languages).
 final filterLanguagesProvider = FutureProvider<Map<String, String>>((ref) async {
   final r = await ref.read(apiProvider).get<List<dynamic>>('/reference/languages', query: {'limit': 50});
   return {
     for (final l in r.cast<J>())
-      l['code'] as String: l['native'] != null && l['native'] != l['name'] ? '${l['name']} (${l['native']})' : l['name'] as String,
+      l['code'] as String: l['native'] != null && l['native'] != l['name']
+          ? '${l['name']} (${l['native']})'
+          : l['name'] as String,
   };
 });

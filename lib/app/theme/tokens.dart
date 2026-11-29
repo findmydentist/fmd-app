@@ -29,18 +29,37 @@ abstract final class T {
   static const font = 'PlusJakartaSans';
 
   static TextStyle title = const TextStyle(
-      fontSize: 26, fontWeight: FontWeight.w700, letterSpacing: -0.5, color: fg, height: 1.2);
+    fontSize: 26,
+    fontWeight: FontWeight.w700,
+    letterSpacing: -0.5,
+    color: fg,
+    height: 1.2,
+  );
   static TextStyle cardTitle = const TextStyle(
-      fontSize: 19, fontWeight: FontWeight.w700, letterSpacing: -0.3, color: fg, height: 1.25);
+    fontSize: 19,
+    fontWeight: FontWeight.w700,
+    letterSpacing: -0.3,
+    color: fg,
+    height: 1.25,
+  );
   static TextStyle h3 = const TextStyle(
-      fontSize: 15, fontWeight: FontWeight.w700, letterSpacing: -0.15, color: fg, height: 1.3);
+    fontSize: 15,
+    fontWeight: FontWeight.w700,
+    letterSpacing: -0.15,
+    color: fg,
+    height: 1.3,
+  );
   static TextStyle body = const TextStyle(fontSize: 14, color: fg, height: 1.45);
   static TextStyle bodyMuted = const TextStyle(fontSize: 13.5, color: muted, height: 1.45);
   static TextStyle small = const TextStyle(fontSize: 12, color: muted, height: 1.4);
-  static TextStyle label =
-      const TextStyle(fontSize: 12.5, fontWeight: FontWeight.w600, color: fg, height: 1.3);
+  static TextStyle label = const TextStyle(fontSize: 12.5, fontWeight: FontWeight.w600, color: fg, height: 1.3);
   static TextStyle eyebrow = const TextStyle(
-      fontSize: 11, fontWeight: FontWeight.w700, letterSpacing: 1.1, color: muted, height: 1.3);
+    fontSize: 11,
+    fontWeight: FontWeight.w700,
+    letterSpacing: 1.1,
+    color: muted,
+    height: 1.3,
+  );
 }
 
 ThemeData buildTheme() {
@@ -59,7 +78,9 @@ ThemeData buildTheme() {
     ),
   );
   OutlineInputBorder border(Color c, [double w = 1]) => OutlineInputBorder(
-      borderRadius: BorderRadius.circular(T.radiusInput), borderSide: BorderSide(color: c, width: w));
+    borderRadius: BorderRadius.circular(T.radiusInput),
+    borderSide: BorderSide(color: c, width: w),
+  );
   return base.copyWith(
     textTheme: base.textTheme.apply(bodyColor: T.fg, displayColor: T.fg, fontFamily: T.font),
     inputDecorationTheme: InputDecorationTheme(
@@ -75,7 +96,10 @@ ThemeData buildTheme() {
       errorStyle: const TextStyle(color: T.error, fontSize: 12),
     ),
     textSelectionTheme: const TextSelectionThemeData(
-        cursorColor: T.accent, selectionColor: T.soft, selectionHandleColor: T.accent),
+      cursorColor: T.accent,
+      selectionColor: T.soft,
+      selectionHandleColor: T.accent,
+    ),
     dividerTheme: const DividerThemeData(color: T.border, thickness: 1, space: 1),
     snackBarTheme: const SnackBarThemeData(
       backgroundColor: T.surface2,
@@ -91,13 +115,17 @@ ThemeData buildTheme() {
       shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(T.radius)),
     ),
     checkboxTheme: CheckboxThemeData(
-      fillColor: WidgetStateProperty.resolveWith((s) => s.contains(WidgetState.selected) ? T.accent : Colors.transparent),
+      fillColor: WidgetStateProperty.resolveWith(
+        (s) => s.contains(WidgetState.selected) ? T.accent : Colors.transparent,
+      ),
       side: const BorderSide(color: T.muted, width: 1.5),
       shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(5)),
     ),
-    pageTransitionsTheme: const PageTransitionsTheme(builders: {
-      TargetPlatform.android: CupertinoPageTransitionsBuilder(), // push from the right, pop back
-      TargetPlatform.iOS: CupertinoPageTransitionsBuilder(),
-    }),
+    pageTransitionsTheme: const PageTransitionsTheme(
+      builders: {
+        TargetPlatform.android: CupertinoPageTransitionsBuilder(), // push from the right, pop back
+        TargetPlatform.iOS: CupertinoPageTransitionsBuilder(),
+      },
+    ),
   );
 }

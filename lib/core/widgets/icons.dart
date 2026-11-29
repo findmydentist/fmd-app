@@ -34,7 +34,8 @@ class FmdIcon extends StatelessWidget {
     final c = color ?? IconTheme.of(context).color ?? T.fg;
     final paths = iconPaths[name] ?? _extra[name] ?? '';
     final hex = '#${(c.toARGB32() & 0xFFFFFF).toRadixString(16).padLeft(6, '0')}';
-    final svg = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" '
+    final svg =
+        '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" '
         'stroke="$hex" stroke-opacity="${c.a.toStringAsFixed(3)}" stroke-width="1.75" '
         'stroke-linecap="round" stroke-linejoin="round">$paths</svg>';
     final icon = SvgPicture.string(svg, width: size, height: size);

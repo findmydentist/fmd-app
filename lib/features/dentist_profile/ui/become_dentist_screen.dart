@@ -8,10 +8,16 @@ import 'registration_form.dart';
 class BecomeDentistScreen extends StatelessWidget {
   const BecomeDentistScreen({super.key});
   @override
-  Widget build(BuildContext context) => PushedPage(title: '', children: [
-        const Heading('Add your council registration',
-            sub: 'Your State Dental Council and registration number. Our verification team confirms them with the '
-                'council before patients see a “Registration verified” badge.'),
-        RegistrationForm(dp: null, onSaved: () => context.go('/verify')),
-      ]);
+  Widget build(BuildContext context) => PushedPage(
+    title: '',
+    children: [
+      const Heading(
+        'Add your council registration',
+        sub:
+            'Your State Dental Council and registration number. Our verification team confirms them with the '
+            'council before patients see a “Registration verified” badge.',
+      ),
+      RegistrationForm(dp: null, onSaved: () => context.go('/verify')),
+    ],
+  );
 }

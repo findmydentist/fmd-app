@@ -13,16 +13,19 @@ class RegistrationScreen extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final dp = ref.watch(sessionProvider).value?.dentistProfile;
-    return PushedPage(title: 'Registration', children: [
-      RegistrationForm(
-        dp: dp,
-        onSaved: () {
-          toast(context, 'Registration saved.');
-          context.canPop() ? context.pop() : context.go('/profile');
-        },
-      ),
-      const Gap(10),
-      Btn.small('Cancel', onPressed: () => context.canPop() ? context.pop() : context.go('/profile')),
-    ]);
+    return PushedPage(
+      title: 'Registration',
+      children: [
+        RegistrationForm(
+          dp: dp,
+          onSaved: () {
+            toast(context, 'Registration saved.');
+            context.canPop() ? context.pop() : context.go('/profile');
+          },
+        ),
+        const Gap(10),
+        Btn.small('Cancel', onPressed: () => context.canPop() ? context.pop() : context.go('/profile')),
+      ],
+    );
   }
 }

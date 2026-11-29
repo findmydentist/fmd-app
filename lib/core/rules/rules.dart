@@ -36,13 +36,15 @@ final List<(String, bool Function(String))> passwordRules = [
 ];
 
 String? passwordProblem(String p) {
-  final missing = [for (final (label, ok) in passwordRules) if (!ok(p)) label];
+  final missing = [
+    for (final (label, ok) in passwordRules)
+      if (!ok(p)) label,
+  ];
   return missing.isEmpty ? null : 'Password needs ${missing.join(', ')}.';
 }
 
 // client/shared/src/identity.ts
-String? emailProblem(String v) =>
-    RegExp(r'^\S+@\S+\.\S+$').hasMatch(v.trim()) ? null : 'Enter a valid email address.';
+String? emailProblem(String v) => RegExp(r'^\S+@\S+\.\S+$').hasMatch(v.trim()) ? null : 'Enter a valid email address.';
 
 ({String identifier, String? problem}) resolveIdentifier(String raw) {
   final value = raw.trim();
@@ -90,27 +92,34 @@ String maskEmail(String email) {
 
 // server/app/services/dentist_ids.py: FMD-D- + 7 random digits + a Damm check digit
 const _damm = [
-  [0, 3, 1, 7, 5, 9, 8, 6, 4, 2], [7, 0, 9, 2, 1, 5, 4, 8, 6, 3], [4, 2, 0, 6, 8, 7, 1, 3, 5, 9],
-  [1, 7, 5, 0, 9, 8, 3, 4, 2, 6], [6, 1, 2, 3, 0, 4, 5, 9, 7, 8], [3, 6, 7, 4, 2, 0, 9, 5, 8, 1],
-  [5, 8, 6, 9, 7, 2, 0, 1, 3, 4], [8, 9, 4, 5, 3, 6, 2, 0, 1, 7], [9, 4, 3, 8, 6, 1, 7, 2, 0, 5],
+  [0, 3, 1, 7, 5, 9, 8, 6, 4, 2],
+  [7, 0, 9, 2, 1, 5, 4, 8, 6, 3],
+  [4, 2, 0, 6, 8, 7, 1, 3, 5, 9],
+  [1, 7, 5, 0, 9, 8, 3, 4, 2, 6],
+  [6, 1, 2, 3, 0, 4, 5, 9, 7, 8],
+  [3, 6, 7, 4, 2, 0, 9, 5, 8, 1],
+  [5, 8, 6, 9, 7, 2, 0, 1, 3, 4],
+  [8, 9, 4, 5, 3, 6, 2, 0, 1, 7],
+  [9, 4, 3, 8, 6, 1, 7, 2, 0, 5],
   [2, 5, 8, 1, 4, 3, 6, 7, 9, 0],
 ];
 int damm(String digits) => digits.split('').fold(0, (i, d) => _damm[i][int.parse(d)]);
-bool isValidPublicId(String id) =>
-    RegExp(r'^FMD-D-[1-9][0-9]{7}$').hasMatch(id) && damm(id.substring(6)) == 0;
+bool isValidPublicId(String id) => RegExp(r'^FMD-D-[1-9][0-9]{7}$').hasMatch(id) && damm(id.substring(6)) == 0;
 
 // server/app/core/dental_councils.py normalise_registration_no
 String normaliseRegNo(String v) => v.replaceAll(RegExp(r'[\s\-/._]'), '').toUpperCase();
 
 // server/app/core/degrees.py
-String cleanCollege(String name) =>
-    name.replaceAll(RegExp(r'\s+'), ' ').trim().replaceAll(RegExp(r'[\s.,;:\-]+$'), '');
+String cleanCollege(String name) => name.replaceAll(RegExp(r'\s+'), ' ').trim().replaceAll(RegExp(r'[\s.,;:\-]+$'), '');
 
 const mdsAfterBdsYears = 3;
 
 /// [degrees]: maps with `degree` and `year`.
-List<String> yearProblems(List<Map<String, dynamic>> degrees, int? registrationYear,
-    [String registrationType = 'permanent']) {
+List<String> yearProblems(
+  List<Map<String, dynamic>> degrees,
+  int? registrationYear, [
+  String registrationType = 'permanent',
+]) {
   final problems = <String>[];
   final bds = degrees.where((d) => d['degree'] == 'BDS').firstOrNull;
   if (bds != null) {
@@ -119,12 +128,16 @@ List<String> yearProblems(List<Map<String, dynamic>> degrees, int? registrationY
         .where((d) => d['degree'] == 'MDS' && (d['year'] as int) < bdsYear + mdsAfterBdsYears)
         .firstOrNull;
     if (early != null) {
-      problems.add('Your MDS (${early['year']}) must be at least $mdsAfterBdsYears years after your '
-          'BDS ($bdsYear). Check both years of passing.');
+      problems.add(
+        'Your MDS (${early['year']}) must be at least $mdsAfterBdsYears years after your '
+        'BDS ($bdsYear). Check both years of passing.',
+      );
     }
     if (registrationType == 'permanent' && registrationYear != null && bdsYear > registrationYear) {
-      problems.add("Your BDS ($bdsYear) can't be after the year you registered with the council "
-          '($registrationYear). Check both years.');
+      problems.add(
+        "Your BDS ($bdsYear) can't be after the year you registered with the council "
+        '($registrationYear). Check both years.',
+      );
     }
   }
   return problems;
@@ -139,47 +152,42 @@ List<Req> requirements(Map<String, dynamic>? dp, Map<String, dynamic>? c, String
   final docs = (c?['documents'] as List? ?? []).cast<Map<String, dynamic>>();
   final quals = (c?['qualifications'] as List? ?? []).cast<Map<String, dynamic>>();
   final kinds = docs.map((d) => d['kind']).toSet();
-  final certified = docs
-      .where((d) => d['kind'] == 'degree_certificate')
-      .map((d) => d['qualification_id'])
-      .toSet();
+  final certified = docs.where((d) => d['kind'] == 'degree_certificate').map((d) => d['qualification_id']).toSet();
   final reqs = <Req>[
     (
       key: 'registration',
       label: 'Council, registration number and year',
-      done: dp != null && dp['council'] != null && dp['registration_year'] != null
+      done: dp != null && dp['council'] != null && dp['registration_year'] != null,
     ),
     (
       key: 'registration_certificate',
       label: 'Registration certificate',
-      done: kinds.contains('registration_certificate')
+      done: kinds.contains('registration_certificate'),
     ),
     (key: 'bds', label: 'BDS degree', done: quals.any((q) => q['degree'] == 'BDS')),
     (
       key: 'degree_certificates',
       label: 'A certificate for every degree you listed',
-      done: quals.isNotEmpty &&
-          quals.every((q) => q['carried_over'] == true || certified.contains(q['id']))
+      done: quals.isNotEmpty && quals.every((q) => q['carried_over'] == true || certified.contains(q['id'])),
     ),
   ];
   if (c != null) {
-    for (final p in yearProblems(quals, dp?['registration_year'] as int?,
-        c['registration_type'] as String? ?? 'permanent')) {
+    for (final p in yearProblems(
+      quals,
+      dp?['registration_year'] as int?,
+      c['registration_type'] as String? ?? 'permanent',
+    )) {
       reqs.add((key: 'degree_years', label: p, done: false));
     }
     if (c['name_differs'] == true) {
-      reqs.add((
-        key: 'name_change_proof',
-        label: 'Proof of name change',
-        done: kinds.contains('name_change_proof')
-      ));
+      reqs.add((key: 'name_change_proof', label: 'Proof of name change', done: kinds.contains('name_change_proof')));
     }
     final until = c['registration_valid_until'] as String?;
     if (until != null && until.compareTo(todayIso) < 0) {
       reqs.add((
         key: 'renewal_receipt',
         label: 'Registration renewal receipt',
-        done: kinds.contains('renewal_receipt')
+        done: kinds.contains('renewal_receipt'),
       ));
     }
   }
@@ -189,9 +197,7 @@ List<Req> requirements(Map<String, dynamic>? dp, Map<String, dynamic>? c, String
 
 const editableStatuses = ['draft', 'needs_info'];
 bool canSubmit(Map<String, dynamic>? dp, Map<String, dynamic>? c, String todayIso) =>
-    c != null &&
-    editableStatuses.contains(c['status']) &&
-    requirements(dp, c, todayIso).every((r) => r.done);
+    c != null && editableStatuses.contains(c['status']) && requirements(dp, c, todayIso).every((r) => r.done);
 
 // server/app/services/profile_service.py _completeness
 ({int percent, List<String> missing}) completeness(Map<String, dynamic> dp, bool hasPhoto) {
@@ -209,7 +215,10 @@ bool canSubmit(Map<String, dynamic>? dp, Map<String, dynamic>? c, String todayIs
   final done = checks.where((c) => c.$2).length;
   return (
     percent: (100 * done / checks.length).round(),
-    missing: [for (final c in checks) if (!c.$2) c.$1],
+    missing: [
+      for (final c in checks)
+        if (!c.$2) c.$1,
+    ],
   );
 }
 
@@ -218,9 +227,7 @@ String? experienceLine(int? years, int? specialist) {
   if (years == null) return null;
   String y(int n) => n == 1 ? '1 year' : '$n years';
   final total = years < 1 ? 'Less than a year' : y(years);
-  return specialist != null && specialist != 0
-      ? '$total experience · $specialist as specialist'
-      : '$total experience';
+  return specialist != null && specialist != 0 ? '$total experience · $specialist as specialist' : '$total experience';
 }
 
 // client/main/src/components/profile/ProfileHub.tsx Header (the dentist's own view)
@@ -231,10 +238,8 @@ String? hubExperienceLine(int? years, int? specialist) {
 }
 
 // client/shared/src/types/user.ts degreeTitle; client/main/.../dentists/parts.tsx drName
-String degreeTitle(String degree, String? specialtyName) =>
-    specialtyName != null ? '$degree · $specialtyName' : degree;
-String drName(String name) =>
-    RegExp(r'^dr\.?\s', caseSensitive: false).hasMatch(name) ? name : 'Dr. $name';
+String degreeTitle(String degree, String? specialtyName) => specialtyName != null ? '$degree · $specialtyName' : degree;
+String drName(String name) => RegExp(r'^dr\.?\s', caseSensitive: false).hasMatch(name) ? name : 'Dr. $name';
 
 // server/app/core/languages.py search()
 /// Lower-case and strip combining marks (NFKD + \p{M} in the JS). Dart has no NFKD, so the
@@ -252,18 +257,52 @@ String fold(String text) {
 
 bool _isCombining(int r) => r >= 0x0300 && r <= 0x036F;
 const _accents = {
-  'à': 'a', 'á': 'a', 'â': 'a', 'ã': 'a', 'ä': 'a', 'å': 'a', 'ā': 'a', 'ç': 'c', 'è': 'e',
-  'é': 'e', 'ê': 'e', 'ë': 'e', 'ē': 'e', 'ì': 'i', 'í': 'i', 'î': 'i', 'ï': 'i', 'ī': 'i',
-  'ñ': 'n', 'ò': 'o', 'ó': 'o', 'ô': 'o', 'õ': 'o', 'ö': 'o', 'ō': 'o', 'ù': 'u', 'ú': 'u',
-  'û': 'u', 'ü': 'u', 'ū': 'u', 'ý': 'y', 'ÿ': 'y', 'ś': 's', 'ṣ': 's', 'ṭ': 't', 'ḍ': 'd',
-  'ṇ': 'n', 'ṛ': 'r', 'ḥ': 'h', 'ṃ': 'm',
+  'à': 'a',
+  'á': 'a',
+  'â': 'a',
+  'ã': 'a',
+  'ä': 'a',
+  'å': 'a',
+  'ā': 'a',
+  'ç': 'c',
+  'è': 'e',
+  'é': 'e',
+  'ê': 'e',
+  'ë': 'e',
+  'ē': 'e',
+  'ì': 'i',
+  'í': 'i',
+  'î': 'i',
+  'ï': 'i',
+  'ī': 'i',
+  'ñ': 'n',
+  'ò': 'o',
+  'ó': 'o',
+  'ô': 'o',
+  'õ': 'o',
+  'ö': 'o',
+  'ō': 'o',
+  'ù': 'u',
+  'ú': 'u',
+  'û': 'u',
+  'ü': 'u',
+  'ū': 'u',
+  'ý': 'y',
+  'ÿ': 'y',
+  'ś': 's',
+  'ṣ': 's',
+  'ṭ': 't',
+  'ḍ': 'd',
+  'ṇ': 'n',
+  'ṛ': 'r',
+  'ḥ': 'h',
+  'ṃ': 'm',
 };
 
 /// A language row as the API's catalogue holds it: [code, name, native, aliases].
 typedef LangRow = (String code, String name, String? native, List<String> aliases);
 
-List<LangRow> searchLanguages(List<LangRow> all, List<String> commonCodes, String query,
-    [int limit = 20]) {
+List<LangRow> searchLanguages(List<LangRow> all, List<String> commonCodes, String query, [int limit = 20]) {
   final q = fold(query.trim());
   final byCode = {for (final l in all) l.$1: l};
   if (q.isEmpty) return commonCodes.map((c) => byCode[c]!).take(limit).toList();
@@ -309,13 +348,7 @@ const sectionNames = {
   'membership': 'Memberships',
   'experience': 'Experience',
 };
-const itemLimits = {
-  'treatment': 60,
-  'practice_area': 10,
-  'award': 30,
-  'membership': 30,
-  'experience': 30,
-};
+const itemLimits = {'treatment': 60, 'practice_area': 10, 'award': 30, 'membership': 30, 'experience': 30};
 
 /// [entries]: maps with `code`, `title`, `organisation`, `start_year`, `end_year`.
 String? itemsProblem(String kind, List<Map<String, dynamic>> entries, int thisYear) {
@@ -341,11 +374,13 @@ String? itemsProblem(String kind, List<Map<String, dynamic>> entries, int thisYe
       continue;
     }
     if (title.length < 2) {
-      return fail(const {
-        'award': 'name the award',
-        'membership': 'name the association',
-        'experience': 'add your role, e.g. Consultant dentist',
-      }[kind]!);
+      return fail(
+        const {
+          'award': 'name the award',
+          'membership': 'name the association',
+          'experience': 'add your role, e.g. Consultant dentist',
+        }[kind]!,
+      );
     }
     if (kind == 'experience') {
       if (((e['organisation'] as String?) ?? '').trim().isEmpty) {
@@ -358,9 +393,7 @@ String? itemsProblem(String kind, List<Map<String, dynamic>> entries, int thisYe
   if (kind == 'practice_area' || kind == 'treatment') {
     final keys = [
       for (final e in entries)
-        (e['code'] as String?)?.isNotEmpty == true
-            ? e['code']
-            : ((e['title'] as String?) ?? '').trim().toLowerCase(),
+        (e['code'] as String?)?.isNotEmpty == true ? e['code'] : ((e['title'] as String?) ?? '').trim().toLowerCase(),
     ];
     if (keys.toSet().length != keys.length) return '$name: each one can only be added once.';
   }
@@ -390,7 +423,8 @@ const _notStarted = BannerSpec(
   tone: 'brand',
   eyebrow: 'Action required',
   title: 'Verify yourself as a dentist',
-  body: 'You signed up as a dentist. Get your registration verified so patients can find and book '
+  body:
+      'You signed up as a dentist. Get your registration verified so patients can find and book '
       'you, with a “Registration verified” badge on your profile. Four short steps, about 10 '
       'minutes.',
   checklist: [
@@ -401,8 +435,13 @@ const _notStarted = BannerSpec(
   cta: 'Start verification',
 );
 
-BannerSpec? banner(String status, Map<String, dynamic>? c, List<Req> reqs, bool canSubmitNow,
-    String Function(String iso) fmtDate) {
+BannerSpec? banner(
+  String status,
+  Map<String, dynamic>? c,
+  List<Req> reqs,
+  bool canSubmitNow,
+  String Function(String iso) fmtDate,
+) {
   final s = c?['status'] as String?;
   if (s == 'needs_info') {
     return BannerSpec(
@@ -422,7 +461,8 @@ BannerSpec? banner(String status, Map<String, dynamic>? c, List<Req> reqs, bool 
       tone: 'info',
       eyebrow: s == 'in_review' ? 'Under review' : 'Submitted',
       title: 'Your verification is being reviewed',
-      body: '${when != null ? 'Submitted on $when. ' : ''}Our team checks your registration with '
+      body:
+          '${when != null ? 'Submitted on $when. ' : ''}Our team checks your registration with '
           "your State Dental Council, usually within 2 working days. You'll see the decision here.",
       cta: 'View application',
     );
@@ -432,7 +472,8 @@ BannerSpec? banner(String status, Map<String, dynamic>? c, List<Req> reqs, bool 
       tone: 'danger',
       eyebrow: 'Not approved',
       title: "We couldn't verify your registration",
-      body: 'Review the reason below, correct your details or documents, and submit a new '
+      body:
+          'Review the reason below, correct your details or documents, and submit a new '
           'application.',
       note: c!['decision_note'] as String?,
       cta: 'Start a new application',

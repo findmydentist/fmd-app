@@ -4,8 +4,7 @@ import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 /// cookie_jar's [Storage] backed by the platform keystore, so `fmd_access` / `fmd_refresh`
 /// never sit in plain files (docs/02-backend.md Blocker 2, option a).
 class SecureCookieStorage implements Storage {
-  SecureCookieStorage([FlutterSecureStorage? storage])
-      : _s = storage ?? const FlutterSecureStorage();
+  SecureCookieStorage([FlutterSecureStorage? storage]) : _s = storage ?? const FlutterSecureStorage();
 
   final FlutterSecureStorage _s;
   static const _prefix = 'fmd_cookies.';

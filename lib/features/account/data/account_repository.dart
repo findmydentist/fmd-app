@@ -19,10 +19,8 @@ class AccountRepository {
   /// PATCH /me replaces every personal field: send them all. Returns MeRead.
   Future<J> updateDetails(J details) => _api.patch<J>('/me', details);
 
-  Future<J> uploadPhoto(Uint8List bytes, String filename) => _api.put<J>(
-        '/me/photo',
-        FormData.fromMap({'file': MultipartFile.fromBytes(bytes, filename: filename)}),
-      );
+  Future<J> uploadPhoto(Uint8List bytes, String filename) =>
+      _api.put<J>('/me/photo', FormData.fromMap({'file': MultipartFile.fromBytes(bytes, filename: filename)}));
   Future<J> removePhoto() => _api.delete<J>('/me/photo');
 
   Future<J> pincode(String pin) => _api.get<J>('/me/address/pincode/$pin');
@@ -48,13 +46,17 @@ class AccountRepository {
   Future<void> revokeSession(String id) => _api.delete<void>('/me/sessions/$id');
 }
 
-final sessionsProvider = FutureProvider.autoDispose<List<SessionInfo>>((ref) => ref.read(accountRepoProvider).sessions());
+final sessionsProvider = FutureProvider.autoDispose<List<SessionInfo>>(
+  (ref) => ref.read(accountRepoProvider).sessions(),
+);
 
 /// The signed-in user's own photo: served only with the session, so it's fetched through the client.
 final ownPhotoProvider = FutureProvider.family<Uint8List?, String>((ref, url) async {
   try {
-    final r = await ref.read(apiProvider).dio.get<List<int>>(url.replaceFirst('/api/v1', ''),
-        options: Options(responseType: ResponseType.bytes));
+    final r = await ref
+        .read(apiProvider)
+        .dio
+        .get<List<int>>(url.replaceFirst('/api/v1', ''), options: Options(responseType: ResponseType.bytes));
     return Uint8List.fromList(r.data!);
   } on DioException catch (e) {
     if (e.response?.statusCode == 404) return null;

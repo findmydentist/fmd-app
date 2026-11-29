@@ -19,11 +19,13 @@ class DentistProfileRepository {
 
   /// A patient calling this becomes a dentist. Changing council/number resets verification.
   Future<void> saveRegistration(String council, String number, int year) async {
-    await _after(_ref.read(apiProvider).put<J>('/me/dentist-profile', {
-      'council': council,
-      'registration_no': number,
-      'registration_year': year,
-    }));
+    await _after(
+      _ref.read(apiProvider).put<J>('/me/dentist-profile', {
+        'council': council,
+        'registration_no': number,
+        'registration_year': year,
+      }),
+    );
     _ref.invalidate(verificationProvider);
   }
 

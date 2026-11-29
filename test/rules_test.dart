@@ -8,10 +8,8 @@ import 'package:fmd_app/core/rules/rules.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 void main() {
-  final truth = jsonDecode(File('test/fixtures/api-recorded-session.json').readAsStringSync())
-      as Map<String, dynamic>;
-  final data =
-      jsonDecode(File('test/fixtures/p1-data.json').readAsStringSync()) as Map<String, dynamic>;
+  final truth = jsonDecode(File('test/fixtures/api-recorded-session.json').readAsStringSync()) as Map<String, dynamic>;
+  final data = jsonDecode(File('test/fixtures/p1-data.json').readAsStringSync()) as Map<String, dynamic>;
   const today = '2026-11-29';
   String msg(String k) => truth['errors'][k]['error']['message'] as String;
 
@@ -24,9 +22,7 @@ void main() {
           : <String, dynamic>{'council': 'KA', 'registration_year': 2016};
       test(name, () {
         final c = s['case'] as Map<String, dynamic>?;
-        final got = requirements(dp, c, today)
-            .map((r) => {'key': r.key, 'label': r.label, 'done': r.done})
-            .toList();
+        final got = requirements(dp, c, today).map((r) => {'key': r.key, 'label': r.label, 'done': r.done}).toList();
         expect(got, s['requirements']);
         expect(canSubmit(dp, c, today), s['can_submit']);
       });
@@ -34,14 +30,29 @@ void main() {
   });
 
   test('year rules: the exact messages the API sent', () {
-    expect(yearProblems([{'degree': 'BDS', 'year': 2017}], 2016), [msg('bds_after_registration')]);
     expect(
-        yearProblems([
-          {'degree': 'BDS', 'year': 2015},
-          {'degree': 'MDS', 'year': 2016},
-        ], 2016),
-        [msg('mds_too_soon')]);
-    expect(yearProblems([{'degree': 'BDS', 'year': 2017}], 2016, 'provisional'), isEmpty);
+      yearProblems([
+        {'degree': 'BDS', 'year': 2017},
+      ], 2016),
+      [msg('bds_after_registration')],
+    );
+    expect(
+      yearProblems([
+        {'degree': 'BDS', 'year': 2015},
+        {'degree': 'MDS', 'year': 2016},
+      ], 2016),
+      [msg('mds_too_soon')],
+    );
+    expect(
+      yearProblems(
+        [
+          {'degree': 'BDS', 'year': 2017},
+        ],
+        2016,
+        'provisional',
+      ),
+      isEmpty,
+    );
   });
 
   test('profile strength', () {
@@ -78,8 +89,7 @@ void main() {
         for (final x in d['degrees'] as List)
           if (x['degree'] == 'MDS') x['year'] as int,
       ];
-      expect(d['specialist_years'], mds.isEmpty ? null : 2026 - mds.reduce(min),
-          reason: d['public_id'] as String);
+      expect(d['specialist_years'], mds.isEmpty ? null : 2026 - mds.reduce(min), reason: d['public_id'] as String);
     }
   });
 
@@ -100,14 +110,23 @@ void main() {
 
   test('section rules: the API messages', () {
     expect(
-        itemsProblem('experience', [
-          {'title': 'Consultant', 'organisation': null, 'start_year': 2018},
-        ], 2026),
-        msg('experience_no_org'));
-    expect(itemsProblem('treatment', [{'title': 'ab'}], 2026), msg('treatment_short'));
+      itemsProblem('experience', [
+        {'title': 'Consultant', 'organisation': null, 'start_year': 2018},
+      ], 2026),
+      msg('experience_no_org'),
+    );
     expect(
-        itemsProblem('practice_area', [for (var i = 0; i < 11; i++) {'code': 'a$i'}], 2026),
-        msg('areas_too_many'));
+      itemsProblem('treatment', [
+        {'title': 'ab'},
+      ], 2026),
+      msg('treatment_short'),
+    );
+    expect(
+      itemsProblem('practice_area', [
+        for (var i = 0; i < 11; i++) {'code': 'a$i'},
+      ], 2026),
+      msg('areas_too_many'),
+    );
   });
 
   group('client checks', () {
@@ -123,23 +142,22 @@ void main() {
       expect(resolveIdentifier('9876543210').identifier, '+919876543210');
     });
     test('password', () {
-      expect(passwordProblem('abc'),
-          'Password needs 8+ characters, an uppercase letter, a number, a special character.');
+      expect(
+        passwordProblem('abc'),
+        'Password needs 8+ characters, an uppercase letter, a number, a special character.',
+      );
       expect(passwordProblem('Abcdef1!'), isNull);
     });
     test('address', () {
       expect(addressProblem({'country': 'IN'}), isNull);
-      expect(addressProblem({'country': 'IN', 'city': 'Pune'}),
-          'Add the flat / house, state, PIN code to complete your address, or clear it.');
       expect(
-          addressProblem({
-            'country': 'IN',
-            'address_line1': '1',
-            'city': 'Pune',
-            'state': 'MH',
-            'postal_code': '012345',
-          }),
-          'Enter a valid 6-digit PIN code.');
+        addressProblem({'country': 'IN', 'city': 'Pune'}),
+        'Add the flat / house, state, PIN code to complete your address, or clear it.',
+      );
+      expect(
+        addressProblem({'country': 'IN', 'address_line1': '1', 'city': 'Pune', 'state': 'MH', 'postal_code': '012345'}),
+        'Enter a valid 6-digit PIN code.',
+      );
     });
     test('mask email, names, lines', () {
       expect(maskEmail('nikhil.joshi@gmail.com'), 'n***********@gmail.com');

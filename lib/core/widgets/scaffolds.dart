@@ -41,29 +41,44 @@ class PushedPage extends StatelessWidget {
   final VoidCallback? onBack;
   @override
   Widget build(BuildContext context) => Scaffold(
-        body: SafeArea(
-          child: Column(children: [
-            Padding(
-              padding: const EdgeInsets.fromLTRB(10, 8, 10, 4),
-              child: Row(children: [
-                RoundIconButton('back', label: 'Back', onTap: onBack ?? () => context.canPop() ? context.pop() : context.go('/')),
+    body: SafeArea(
+      child: Column(
+        children: [
+          Padding(
+            padding: const EdgeInsets.fromLTRB(10, 8, 10, 4),
+            child: Row(
+              children: [
+                RoundIconButton(
+                  'back',
+                  label: 'Back',
+                  onTap: onBack ?? () => context.canPop() ? context.pop() : context.go('/'),
+                ),
                 const SizedBox(width: 10),
-                Expanded(child: Semantics(header: true, child: Text(title, style: T.h3.copyWith(fontSize: 17), overflow: TextOverflow.ellipsis))),
+                Expanded(
+                  child: Semantics(
+                    header: true,
+                    child: Text(title, style: T.h3.copyWith(fontSize: 17), overflow: TextOverflow.ellipsis),
+                  ),
+                ),
                 ...?actions,
-              ]),
+              ],
             ),
-            Expanded(
-              child: ListView(padding: const EdgeInsets.fromLTRB(T.pad, 10, T.pad, 24), children: children),
-            ),
-            if (bottom != null)
-              Container(
-                padding: const EdgeInsets.fromLTRB(T.pad, 10, T.pad, 12),
-                decoration: const BoxDecoration(border: Border(top: BorderSide(color: T.border))),
-                child: bottom,
+          ),
+          Expanded(
+            child: ListView(padding: const EdgeInsets.fromLTRB(T.pad, 10, T.pad, 24), children: children),
+          ),
+          if (bottom != null)
+            Container(
+              padding: const EdgeInsets.fromLTRB(T.pad, 10, T.pad, 12),
+              decoration: const BoxDecoration(
+                border: Border(top: BorderSide(color: T.border)),
               ),
-          ]),
-        ),
-      );
+              child: bottom,
+            ),
+        ],
+      ),
+    ),
+  );
 }
 
 /// Screen title + subtitle block.
@@ -73,11 +88,18 @@ class Heading extends StatelessWidget {
   final String? sub, eyebrow;
   @override
   Widget build(BuildContext context) => Padding(
-        padding: const EdgeInsets.only(bottom: 18),
-        child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-          if (eyebrow != null) Padding(padding: const EdgeInsets.only(bottom: 6), child: Eyebrow(eyebrow!)),
-          Semantics(header: true, child: Text(title, style: T.title)),
-          if (sub != null) Padding(padding: const EdgeInsets.only(top: 8), child: Text(sub!, style: T.bodyMuted.copyWith(fontSize: 14))),
-        ]),
-      );
+    padding: const EdgeInsets.only(bottom: 18),
+    child: Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        if (eyebrow != null) Padding(padding: const EdgeInsets.only(bottom: 6), child: Eyebrow(eyebrow!)),
+        Semantics(header: true, child: Text(title, style: T.title)),
+        if (sub != null)
+          Padding(
+            padding: const EdgeInsets.only(top: 8),
+            child: Text(sub!, style: T.bodyMuted.copyWith(fontSize: 14)),
+          ),
+      ],
+    ),
+  );
 }

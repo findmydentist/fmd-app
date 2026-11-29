@@ -34,9 +34,12 @@ class CodeScreen extends StatefulWidget {
     required Future<void> Function(String code) onSubmit,
     Future<void> Function()? onResend,
   }) async =>
-      await Navigator.of(context).push<bool>(MaterialPageRoute(
-        builder: (_) => CodeScreen(title: title, sentTo: sentTo, button: button, onSubmit: onSubmit, onResend: onResend),
-      )) ??
+      await Navigator.of(context).push<bool>(
+        MaterialPageRoute(
+          builder: (_) =>
+              CodeScreen(title: title, sentTo: sentTo, button: button, onSubmit: onSubmit, onResend: onResend),
+        ),
+      ) ??
       false;
 
   @override
@@ -101,24 +104,42 @@ class _CodeScreenState extends State<CodeScreen> {
   }
 
   @override
-  Widget build(BuildContext context) => PushedPage(title: '', children: [
-        Heading(widget.title),
-        Wrap(crossAxisAlignment: WrapCrossAlignment.center, children: [
-          Text.rich(TextSpan(text: "We've sent a 6-digit OTP to ", style: T.bodyMuted, children: [
-            TextSpan(text: widget.sentTo, style: const TextStyle(color: T.fg, fontWeight: FontWeight.w700)),
-            const TextSpan(text: '. '),
-          ])),
+  Widget build(BuildContext context) => PushedPage(
+    title: '',
+    children: [
+      Heading(widget.title),
+      Wrap(
+        crossAxisAlignment: WrapCrossAlignment.center,
+        children: [
+          Text.rich(
+            TextSpan(
+              text: "We've sent a 6-digit OTP to ",
+              style: T.bodyMuted,
+              children: [
+                TextSpan(
+                  text: widget.sentTo,
+                  style: const TextStyle(color: T.fg, fontWeight: FontWeight.w700),
+                ),
+                const TextSpan(text: '. '),
+              ],
+            ),
+          ),
           LinkText('Change', onTap: () => Navigator.of(context).pop(false)),
-        ]),
-        const Gap(12),
-        AutofillGroup(child: OtpField(controller: _code)),
-        ErrorBox(_error),
-        Btn(widget.button, key: _submitKey, busyLabel: widget.busyLabel, onPressed: _submit),
-        const Gap(8),
-        Center(
-          child: _left > 0
-              ? Padding(padding: const EdgeInsets.all(12), child: Text('Resend OTP in ${_left}s', style: T.bodyMuted))
-              : LinkText('Resend OTP', onTap: _resend, align: Alignment.center),
-        ),
-      ]);
+        ],
+      ),
+      const Gap(12),
+      AutofillGroup(child: OtpField(controller: _code)),
+      ErrorBox(_error),
+      Btn(widget.button, key: _submitKey, busyLabel: widget.busyLabel, onPressed: _submit),
+      const Gap(8),
+      Center(
+        child: _left > 0
+            ? Padding(
+                padding: const EdgeInsets.all(12),
+                child: Text('Resend OTP in ${_left}s', style: T.bodyMuted),
+              )
+            : LinkText('Resend OTP', onTap: _resend, align: Alignment.center),
+      ),
+    ],
+  );
 }

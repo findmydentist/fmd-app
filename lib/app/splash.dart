@@ -15,14 +15,17 @@ class SplashScreen extends ConsumerWidget {
         child: Center(
           child: Padding(
             padding: const EdgeInsets.all(24),
-            child: Column(mainAxisSize: MainAxisSize.min, children: [
-              Image.asset('assets/img/logo-fmd.webp', height: 64, semanticLabel: 'FindMyDentist'),
-              const Gap(28),
-              if (s.hasError)
-                ErrorView(s.error!, onRetry: () => ref.invalidate(sessionProvider))
-              else
-                const SizedBox(width: 120, child: ProgressBar(.6)),
-            ]),
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                Image.asset('assets/img/logo-fmd.webp', height: 64, semanticLabel: 'FindMyDentist'),
+                const Gap(28),
+                if (s.hasError)
+                  ErrorView(s.error!, onRetry: () => ref.invalidate(sessionProvider))
+                else
+                  const SizedBox(width: 120, child: ProgressBar(.6)),
+              ],
+            ),
           ),
         ),
       ),

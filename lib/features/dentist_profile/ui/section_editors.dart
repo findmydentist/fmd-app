@@ -24,14 +24,21 @@ class _SaveBar extends StatelessWidget {
   final String? error;
   final Future<void> Function() onSave;
   @override
-  Widget build(BuildContext context) => Column(mainAxisSize: MainAxisSize.min, children: [
-        ErrorBox(error),
-        Row(children: [
-          Expanded(child: Btn('Save', busyLabel: 'Saving…', onPressed: onSave)),
+  Widget build(BuildContext context) => Column(
+    mainAxisSize: MainAxisSize.min,
+    children: [
+      ErrorBox(error),
+      Row(
+        children: [
+          Expanded(
+            child: Btn('Save', busyLabel: 'Saving…', onPressed: onSave),
+          ),
           const SizedBox(width: 10),
           Expanded(child: Btn.secondary('Cancel', onPressed: () => context.pop())),
-        ]),
-      ]);
+        ],
+      ),
+    ],
+  );
 }
 
 /// Runs a save; on success leaves the editor, on failure shows the API's message.
@@ -50,16 +57,16 @@ mixin _Saves<W extends ConsumerStatefulWidget> on ConsumerState<W> {
 }
 
 Widget _toggle(String label, bool on, VoidCallback? onTap) => FilterChip(
-      label: Text(label, style: TextStyle(fontSize: 12.5, color: on ? T.accent : T.fg)),
-      selected: on,
-      showCheckmark: true,
-      checkmarkColor: T.accent,
-      selectedColor: T.soft,
-      backgroundColor: T.surface2,
-      side: BorderSide.none,
-      shape: const StadiumBorder(),
-      onSelected: onTap == null ? null : (_) => onTap(),
-    );
+  label: Text(label, style: TextStyle(fontSize: 12.5, color: on ? T.accent : T.fg)),
+  selected: on,
+  showCheckmark: true,
+  checkmarkColor: T.accent,
+  selectedColor: T.soft,
+  backgroundColor: T.surface2,
+  side: BorderSide.none,
+  shape: const StadiumBorder(),
+  onSelected: onTap == null ? null : (_) => onTap(),
+);
 
 // ───────────────────────────── About ─────────────────────────────
 
@@ -79,34 +86,39 @@ class _AboutEditorState extends ConsumerState<AboutEditor> with _Saves {
 
   @override
   Widget build(BuildContext context) => PushedPage(
-        title: 'About',
-        bottom: _SaveBar(
-          error: error,
-          onSave: () => save(() => ref.read(dentistProfileRepoProvider).saveDetails(
-                about: _c.text.trim().isEmpty ? null : _c.text.trim(),
-                languages: _dp(ref).languages, // send both: it replaces both
-              )),
-        ),
-        children: [
-          TextField(
-            controller: _c,
-            maxLength: 1500,
-            maxLines: 10,
-            minLines: 7,
-            onChanged: (_) => setState(() {}),
-            style: T.body,
-            decoration: const InputDecoration(
-              counterText: '',
-              hintText: 'e.g. I completed my MDS in Paediatric & Preventive Dentistry and have treated children for '
-                  'over 15 years. I focus on painless, preventive care…',
+    title: 'About',
+    bottom: _SaveBar(
+      error: error,
+      onSave: () => save(
+        () => ref
+            .read(dentistProfileRepoProvider)
+            .saveDetails(
+              about: _c.text.trim().isEmpty ? null : _c.text.trim(),
+              languages: _dp(ref).languages, // send both: it replaces both
             ),
-          ),
-          const Gap(6),
-          Text('${_c.text.length} / 1500', style: T.small),
-          const Gap(6),
-          Text("Don't include phone numbers, prices or offers. FMD may hide text that breaks these rules.", style: T.small),
-        ],
-      );
+      ),
+    ),
+    children: [
+      TextField(
+        controller: _c,
+        maxLength: 1500,
+        maxLines: 10,
+        minLines: 7,
+        onChanged: (_) => setState(() {}),
+        style: T.body,
+        decoration: const InputDecoration(
+          counterText: '',
+          hintText:
+              'e.g. I completed my MDS in Paediatric & Preventive Dentistry and have treated children for '
+              'over 15 years. I focus on painless, preventive care…',
+        ),
+      ),
+      const Gap(6),
+      Text('${_c.text.length} / 1500', style: T.small),
+      const Gap(6),
+      Text("Don't include phone numbers, prices or offers. FMD may hide text that breaks these rules.", style: T.small),
+    ],
+  );
 }
 
 // ───────────────────────────── Areas of practice ─────────────────────────────
@@ -128,7 +140,9 @@ class _AreasEditorState extends ConsumerState<AreasEditor> with _Saves {
       bottom: _SaveBar(
         error: error,
         onSave: () {
-          final entries = [for (final c in _pick) <String, dynamic>{'code': c}];
+          final entries = [
+            for (final c in _pick) <String, dynamic>{'code': c},
+          ];
           final existing = {for (final i in _dp(ref).practiceAreas) i.code: i.id};
           return save(
             () => ref.read(dentistProfileRepoProvider).saveItems('practice_area', [
@@ -139,22 +153,28 @@ class _AreasEditorState extends ConsumerState<AreasEditor> with _Saves {
         },
       ),
       children: [
-        Text('What you do a lot of, up to 10. Specialist titles come only from a verified MDS, shown under Education.',
-            style: T.small),
+        Text(
+          'What you do a lot of, up to 10. Specialist titles come only from a verified MDS, shown under Education.',
+          style: T.small,
+        ),
         const Gap(14),
         areas.when(
           loading: () => const SkeletonList(count: 2, height: 60),
           error: (e, _) => ErrorView(e, onRetry: () => ref.invalidate(practiceAreasProvider)),
-          data: (all) => Wrap(spacing: 8, runSpacing: 8, children: [
-            for (final MapEntry(key: code, value: name) in all.entries)
-              _toggle(
-                name,
-                _pick.contains(code),
-                !_pick.contains(code) && _pick.length >= 10
-                    ? null
-                    : () => setState(() => _pick.contains(code) ? _pick.remove(code) : _pick.add(code)),
-              ),
-          ]),
+          data: (all) => Wrap(
+            spacing: 8,
+            runSpacing: 8,
+            children: [
+              for (final MapEntry(key: code, value: name) in all.entries)
+                _toggle(
+                  name,
+                  _pick.contains(code),
+                  !_pick.contains(code) && _pick.length >= 10
+                      ? null
+                      : () => setState(() => _pick.contains(code) ? _pick.remove(code) : _pick.add(code)),
+                ),
+            ],
+          ),
         ),
       ],
     );
@@ -170,7 +190,10 @@ class TreatmentsEditor extends ConsumerStatefulWidget {
 }
 
 class _TreatmentsEditorState extends ConsumerState<TreatmentsEditor> with _Saves {
-  late final List<String> _pick = [for (final i in _dp(ref).treatments) if (i.code != null) i.code!];
+  late final List<String> _pick = [
+    for (final i in _dp(ref).treatments)
+      if (i.code != null) i.code!,
+  ];
   late final List<({String? id, String title})> _others = [
     for (final i in _dp(ref).treatments)
       if (i.code == null) (id: i.id, title: i.title ?? i.label),
@@ -205,30 +228,40 @@ class _TreatmentsEditorState extends ConsumerState<TreatmentsEditor> with _Saves
       bottom: _SaveBar(
         error: error,
         onSave: () {
-          final existing = {for (final i in _dp(ref).treatments) if (i.code != null) i.code: i.id};
+          final existing = {
+            for (final i in _dp(ref).treatments)
+              if (i.code != null) i.code: i.id,
+          };
           final entries = <J>[
             for (final c in _pick) {'id': existing[c], 'code': c},
             for (final o in _others) {'id': o.id, 'title': o.title},
           ];
-          return save(() => ref.read(dentistProfileRepoProvider).saveItems('treatment', entries),
-              problem: rules.itemsProblem('treatment', entries, _thisYear));
+          return save(
+            () => ref.read(dentistProfileRepoProvider).saveItems('treatment', entries),
+            problem: rules.itemsProblem('treatment', entries, _thisYear),
+          );
         },
       ),
       children: [
-        Row(children: [
-          Expanded(
-            child: TextField(
-              controller: _search,
-              onChanged: (_) => setState(() {}),
-              decoration: const InputDecoration(
-                hintText: 'Search treatments',
-                prefixIcon: Padding(padding: EdgeInsets.all(12), child: FmdIcon('search', size: 18, color: T.muted)),
+        Row(
+          children: [
+            Expanded(
+              child: TextField(
+                controller: _search,
+                onChanged: (_) => setState(() {}),
+                decoration: const InputDecoration(
+                  hintText: 'Search treatments',
+                  prefixIcon: Padding(
+                    padding: EdgeInsets.all(12),
+                    child: FmdIcon('search', size: 18, color: T.muted),
+                  ),
+                ),
               ),
             ),
-          ),
-          const SizedBox(width: 10),
-          Text('$_total of 60 selected', style: T.small),
-        ]),
+            const SizedBox(width: 10),
+            Text('$_total of 60 selected', style: T.small),
+          ],
+        ),
         const Gap(14),
         ...treatments.when(
           loading: () => [const SkeletonList(count: 3, height: 70)],
@@ -245,16 +278,20 @@ class _TreatmentsEditorState extends ConsumerState<TreatmentsEditor> with _Saves
               for (final g in groups.entries) ...[
                 Eyebrow(g.key),
                 const Gap(8),
-                Wrap(spacing: 8, runSpacing: 8, children: [
-                  for (final t in g.value)
-                    _toggle(
-                      t.name,
-                      _pick.contains(t.code),
-                      !_pick.contains(t.code) && _total >= 60
-                          ? null
-                          : () => setState(() => _pick.contains(t.code) ? _pick.remove(t.code) : _pick.add(t.code)),
-                    ),
-                ]),
+                Wrap(
+                  spacing: 8,
+                  runSpacing: 8,
+                  children: [
+                    for (final t in g.value)
+                      _toggle(
+                        t.name,
+                        _pick.contains(t.code),
+                        !_pick.contains(t.code) && _total >= 60
+                            ? null
+                            : () => setState(() => _pick.contains(t.code) ? _pick.remove(t.code) : _pick.add(t.code)),
+                      ),
+                  ],
+                ),
                 const Gap(16),
               ],
             ];
@@ -263,29 +300,35 @@ class _TreatmentsEditorState extends ConsumerState<TreatmentsEditor> with _Saves
         const Eyebrow('Not in the list'),
         const Gap(8),
         if (_others.isNotEmpty)
-          Wrap(spacing: 8, runSpacing: 8, children: [
-            for (final (i, o) in _others.indexed)
-              InputChip(
-                label: Text(o.title, style: const TextStyle(fontSize: 12.5)),
-                backgroundColor: T.surface2,
-                side: BorderSide.none,
-                deleteButtonTooltipMessage: 'Remove ${o.title}',
-                onDeleted: () => setState(() => _others.removeAt(i)),
-              ),
-          ]),
-        const Gap(8),
-        Row(children: [
-          Expanded(
-            child: TextField(
-              controller: _new,
-              maxLength: 100,
-              onSubmitted: (_) => _addOther(),
-              decoration: const InputDecoration(counterText: '', hintText: 'e.g. Maxillary obturator fixing'),
-            ),
+          Wrap(
+            spacing: 8,
+            runSpacing: 8,
+            children: [
+              for (final (i, o) in _others.indexed)
+                InputChip(
+                  label: Text(o.title, style: const TextStyle(fontSize: 12.5)),
+                  backgroundColor: T.surface2,
+                  side: BorderSide.none,
+                  deleteButtonTooltipMessage: 'Remove ${o.title}',
+                  onDeleted: () => setState(() => _others.removeAt(i)),
+                ),
+            ],
           ),
-          const SizedBox(width: 8),
-          Btn.small('Add', onPressed: _total >= 60 ? null : _addOther),
-        ]),
+        const Gap(8),
+        Row(
+          children: [
+            Expanded(
+              child: TextField(
+                controller: _new,
+                maxLength: 100,
+                onSubmitted: (_) => _addOther(),
+                decoration: const InputDecoration(counterText: '', hintText: 'e.g. Maxillary obturator fixing'),
+              ),
+            ),
+            const SizedBox(width: 8),
+            Btn.small('Add', onPressed: _total >= 60 ? null : _addOther),
+          ],
+        ),
       ],
     );
   }
@@ -309,7 +352,8 @@ class _LanguagesEditorState extends ConsumerState<LanguagesEditor> with _Saves {
     super.dispose();
   }
 
-  String _label(J l) => l['native'] != null && l['native'] != l['name'] ? '${l['name']} (${l['native']})' : l['name'] as String;
+  String _label(J l) =>
+      l['native'] != null && l['native'] != l['name'] ? '${l['name']} (${l['native']})' : l['name'] as String;
 
   @override
   Widget build(BuildContext context) {
@@ -322,22 +366,29 @@ class _LanguagesEditorState extends ConsumerState<LanguagesEditor> with _Saves {
       title: 'Languages you speak',
       bottom: _SaveBar(
         error: error,
-        onSave: () => save(() => ref.read(dentistProfileRepoProvider).saveDetails(about: _dp(ref).about, languages: _langs.keys.toList())),
+        onSave: () => save(
+          () =>
+              ref.read(dentistProfileRepoProvider).saveDetails(about: _dp(ref).about, languages: _langs.keys.toList()),
+        ),
       ),
       children: [
         Text('Patients often look for a dentist who speaks their language.', style: T.small),
         const Gap(12),
         if (_langs.isNotEmpty)
-          Wrap(spacing: 8, runSpacing: 8, children: [
-            for (final MapEntry(key: code, value: label) in _langs.entries)
-              InputChip(
-                label: Text(label, style: const TextStyle(fontSize: 12.5, color: T.accent)),
-                backgroundColor: T.soft,
-                side: BorderSide.none,
-                deleteButtonTooltipMessage: 'Remove $label',
-                onDeleted: () => setState(() => _langs.remove(code)),
-              ),
-          ]),
+          Wrap(
+            spacing: 8,
+            runSpacing: 8,
+            children: [
+              for (final MapEntry(key: code, value: label) in _langs.entries)
+                InputChip(
+                  label: Text(label, style: const TextStyle(fontSize: 12.5, color: T.accent)),
+                  backgroundColor: T.soft,
+                  side: BorderSide.none,
+                  deleteButtonTooltipMessage: 'Remove $label',
+                  onDeleted: () => setState(() => _langs.remove(code)),
+                ),
+            ],
+          ),
         const Gap(14),
         Field(
           label: 'Add a language',
@@ -356,20 +407,24 @@ class _LanguagesEditorState extends ConsumerState<LanguagesEditor> with _Saves {
               if (shown.isEmpty) return Text('No language matches “$q”. Try its English name.', style: T.small);
               return CardBox(
                 padding: const EdgeInsets.symmetric(vertical: 4),
-                child: Column(children: [
-                  for (final l in shown)
-                    ListTile(
-                      minTileHeight: 48,
-                      title: Text(l['name'] as String, style: T.body.copyWith(fontWeight: FontWeight.w700)),
-                      subtitle: l['native'] != null && l['native'] != l['name'] ? Text(l['native'] as String, style: T.small) : null,
-                      onTap: full
-                          ? null
-                          : () => setState(() {
+                child: Column(
+                  children: [
+                    for (final l in shown)
+                      ListTile(
+                        minTileHeight: 48,
+                        title: Text(l['name'] as String, style: T.body.copyWith(fontWeight: FontWeight.w700)),
+                        subtitle: l['native'] != null && l['native'] != l['name']
+                            ? Text(l['native'] as String, style: T.small)
+                            : null,
+                        onTap: full
+                            ? null
+                            : () => setState(() {
                                 _langs[l['code'] as String] = _label(l);
                                 _q.clear();
                               }),
-                    ),
-                ]),
+                      ),
+                  ],
+                ),
               );
             },
           ),
@@ -377,15 +432,19 @@ class _LanguagesEditorState extends ConsumerState<LanguagesEditor> with _Saves {
           const Gap(14),
           const Eyebrow('Common in India'),
           const Gap(8),
-          Wrap(spacing: 8, runSpacing: 8, children: [
-            for (final l in common.where((l) => !_langs.containsKey(l['code'])))
-              ActionChip(
-                label: Text('+ ${l['name']}', style: const TextStyle(fontSize: 12.5)),
-                backgroundColor: T.surface2,
-                side: BorderSide.none,
-                onPressed: () => setState(() => _langs[l['code'] as String] = _label(l)),
-              ),
-          ]),
+          Wrap(
+            spacing: 8,
+            runSpacing: 8,
+            children: [
+              for (final l in common.where((l) => !_langs.containsKey(l['code'])))
+                ActionChip(
+                  label: Text('+ ${l['name']}', style: const TextStyle(fontSize: 12.5)),
+                  backgroundColor: T.surface2,
+                  side: BorderSide.none,
+                  onPressed: () => setState(() => _langs[l['code'] as String] = _label(l)),
+                ),
+            ],
+          ),
         ],
         const Gap(12),
         Text('${_langs.length} of 15. Add only languages you can consult in.', style: T.small),
@@ -397,12 +456,19 @@ class _LanguagesEditorState extends ConsumerState<LanguagesEditor> with _Saves {
 // ───────────────────────────── Experience / awards / memberships ─────────────────────────────
 
 class _Row {
-  _Row({this.id, String title = '', String org = '', String city = '', String start = '', String end = '', this.current = false})
-      : title = TextEditingController(text: title),
-        org = TextEditingController(text: org),
-        city = TextEditingController(text: city),
-        start = TextEditingController(text: start),
-        end = TextEditingController(text: end);
+  _Row({
+    this.id,
+    String title = '',
+    String org = '',
+    String city = '',
+    String start = '',
+    String end = '',
+    this.current = false,
+  }) : title = TextEditingController(text: title),
+       org = TextEditingController(text: org),
+       city = TextEditingController(text: city),
+       start = TextEditingController(text: start),
+       end = TextEditingController(text: end);
   final String? id;
   final TextEditingController title, org, city, start, end;
   bool current;
@@ -463,8 +529,10 @@ class _RowsEditorState extends ConsumerState<RowsEditor> with _Saves {
             'end_year': kind == 'experience' && !r.current ? n(r.end) : null,
           },
     ];
-    return save(() => ref.read(dentistProfileRepoProvider).saveItems(kind, entries),
-        problem: rules.itemsProblem(kind, entries, _thisYear));
+    return save(
+      () => ref.read(dentistProfileRepoProvider).saveItems(kind, entries),
+      problem: rules.itemsProblem(kind, entries, _thisYear),
+    );
   }
 
   @override
@@ -481,55 +549,87 @@ class _RowsEditorState extends ConsumerState<RowsEditor> with _Saves {
           Padding(
             padding: const EdgeInsets.only(bottom: 12),
             child: CardBox(
-              child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                Eyebrow('${m.title} ${i + 1}'),
-                const Gap(10),
-                Field(
-                  label: switch (kind) { 'experience' => 'Role', 'award' => 'Award or certification', _ => 'Association' },
-                  controller: r.title,
-                  maxLength: 200,
-                  hint: switch (kind) {
-                    'experience' => 'e.g. Consultant dentist',
-                    'award' => 'e.g. Certified in implants',
-                    _ => 'e.g. Indian Dental Association',
-                  },
-                ),
-                if (kind != 'membership')
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Eyebrow('${m.title} ${i + 1}'),
+                  const Gap(10),
                   Field(
-                    label: kind == 'experience' ? 'Clinic, hospital or college' : 'Given by',
-                    optional: kind == 'award',
-                    controller: r.org,
+                    label: switch (kind) {
+                      'experience' => 'Role',
+                      'award' => 'Award or certification',
+                      _ => 'Association',
+                    },
+                    controller: r.title,
                     maxLength: 200,
-                    hint: kind == 'experience' ? 'e.g. Chisel Dental' : 'e.g. Nobel Biocare',
+                    hint: switch (kind) {
+                      'experience' => 'e.g. Consultant dentist',
+                      'award' => 'e.g. Certified in implants',
+                      _ => 'e.g. Indian Dental Association',
+                    },
                   ),
-                if (kind == 'experience') Field(label: 'City', optional: true, controller: r.city, maxLength: 100),
-                Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                  Expanded(
-                    child: Field(
-                      label: switch (kind) { 'experience' => 'From (year)', 'award' => 'Year', _ => 'Member since' },
-                      optional: kind != 'experience',
-                      controller: r.start,
-                      keyboard: TextInputType.number,
-                      formatters: year,
+                  if (kind != 'membership')
+                    Field(
+                      label: kind == 'experience' ? 'Clinic, hospital or college' : 'Given by',
+                      optional: kind == 'award',
+                      controller: r.org,
+                      maxLength: 200,
+                      hint: kind == 'experience' ? 'e.g. Chisel Dental' : 'e.g. Nobel Biocare',
                     ),
+                  if (kind == 'experience') Field(label: 'City', optional: true, controller: r.city, maxLength: 100),
+                  Row(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Expanded(
+                        child: Field(
+                          label: switch (kind) {
+                            'experience' => 'From (year)',
+                            'award' => 'Year',
+                            _ => 'Member since',
+                          },
+                          optional: kind != 'experience',
+                          controller: r.start,
+                          keyboard: TextInputType.number,
+                          formatters: year,
+                        ),
+                      ),
+                      if (kind == 'experience') ...[
+                        const SizedBox(width: 10),
+                        Expanded(
+                          child: Field(
+                            label: 'To (year)',
+                            controller: r.end,
+                            enabled: !r.current,
+                            keyboard: TextInputType.number,
+                            formatters: year,
+                          ),
+                        ),
+                      ],
+                    ],
                   ),
-                  if (kind == 'experience') ...[
-                    const SizedBox(width: 10),
-                    Expanded(child: Field(label: 'To (year)', controller: r.end, enabled: !r.current, keyboard: TextInputType.number, formatters: year)),
-                  ],
-                ]),
-                if (kind == 'experience')
-                  CheckRow(value: r.current, onChanged: (v) => setState(() => r.current = v), label: const Text('I work here now')),
-                Row(children: [
-                  if (i > 0)
-                    RoundIconButton('up', label: 'Move up', onTap: () => setState(() {
-                          _rows[i] = _rows[i - 1];
-                          _rows[i - 1] = r;
-                        })),
-                  if (i > 0) const SizedBox(width: 8),
-                  Btn.small('Remove', icon: 'trash', onPressed: () => setState(() => _rows.removeAt(i).dispose())),
-                ]),
-              ]),
+                  if (kind == 'experience')
+                    CheckRow(
+                      value: r.current,
+                      onChanged: (v) => setState(() => r.current = v),
+                      label: const Text('I work here now'),
+                    ),
+                  Row(
+                    children: [
+                      if (i > 0)
+                        RoundIconButton(
+                          'up',
+                          label: 'Move up',
+                          onTap: () => setState(() {
+                            _rows[i] = _rows[i - 1];
+                            _rows[i - 1] = r;
+                          }),
+                        ),
+                      if (i > 0) const SizedBox(width: 8),
+                      Btn.small('Remove', icon: 'trash', onPressed: () => setState(() => _rows.removeAt(i).dispose())),
+                    ],
+                  ),
+                ],
+              ),
             ),
           ),
         if (_rows.length < 30) Btn.secondary('+ ${m.add}', onPressed: () => setState(() => _rows.add(_Row()))),

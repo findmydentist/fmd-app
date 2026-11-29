@@ -54,53 +54,82 @@ class _RegistrationFormState extends ConsumerState<RegistrationForm> {
   @override
   Widget build(BuildContext context) {
     final councils = ref.watch(councilsProvider);
-    return Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-      councils.when(
-        loading: () => const Padding(padding: EdgeInsets.only(bottom: 14), child: Skeleton(height: 50)),
-        error: (e, _) => ErrorView(e, onRetry: () => ref.invalidate(councilsProvider)),
-        data: (c) => SelectField<String>(
-          label: 'State Dental Council',
-          items: c,
-          value: _council,
-          hint: "Choose the council you're registered with",
-          onChanged: (v) => setState(() => _council = v),
-        ),
-      ),
-      Field(label: 'Registration number', controller: _no, maxLength: 50, hint: 'e.g. A-12345', capitalization: TextCapitalization.characters),
-      Field(
-        label: 'Year of registration',
-        controller: _year,
-        keyboard: TextInputType.number,
-        hint: 'e.g. ${DateTime.now().year - 5}',
-        formatters: [FilteringTextInputFormatter.digitsOnly, LengthLimitingTextInputFormatter(4)],
-      ),
-      Container(
-        width: double.infinity,
-        margin: const EdgeInsets.only(bottom: 14),
-        padding: const EdgeInsets.all(12),
-        decoration: BoxDecoration(color: T.surface2, borderRadius: BorderRadius.circular(T.radiusSm)),
-        child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-          Text(
-            'Type the number exactly as it is printed on your council registration certificate, with any letters, '
-            'dashes or slashes. Formats differ between councils, for example:',
-            style: T.small,
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        councils.when(
+          loading: () => const Padding(padding: EdgeInsets.only(bottom: 14), child: Skeleton(height: 50)),
+          error: (e, _) => ErrorView(e, onRetry: () => ref.invalidate(councilsProvider)),
+          data: (c) => SelectField<String>(
+            label: 'State Dental Council',
+            items: c,
+            value: _council,
+            hint: "Choose the council you're registered with",
+            onChanged: (v) => setState(() => _council = v),
           ),
-          const Gap(8),
-          Wrap(spacing: 6, runSpacing: 6, children: [
-            for (final x in const ['A-12345', '12345', 'MP/4567/2015', 'KDC 9876'])
-              Container(
-                padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
-                decoration: BoxDecoration(color: T.surface, borderRadius: BorderRadius.circular(999)),
-                child: Text(x, style: const TextStyle(fontSize: 12, fontFamily: 'monospace', color: T.fg)),
+        ),
+        Field(
+          label: 'Registration number',
+          controller: _no,
+          maxLength: 50,
+          hint: 'e.g. A-12345',
+          capitalization: TextCapitalization.characters,
+        ),
+        Field(
+          label: 'Year of registration',
+          controller: _year,
+          keyboard: TextInputType.number,
+          hint: 'e.g. ${DateTime.now().year - 5}',
+          formatters: [FilteringTextInputFormatter.digitsOnly, LengthLimitingTextInputFormatter(4)],
+        ),
+        Container(
+          width: double.infinity,
+          margin: const EdgeInsets.only(bottom: 14),
+          padding: const EdgeInsets.all(12),
+          decoration: BoxDecoration(color: T.surface2, borderRadius: BorderRadius.circular(T.radiusSm)),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text(
+                'Type the number exactly as it is printed on your council registration certificate, with any letters, '
+                'dashes or slashes. Formats differ between councils, for example:',
+                style: T.small,
               ),
-          ]),
-          const Gap(8),
-          Text('The year is the year on that certificate, when you were first registered.', style: T.small),
-        ]),
-      ),
-      if (_had) const Notice('Changing your council or registration number resets verification.', color: T.warning, icon: 'alert'),
-      ErrorBox(_error),
-      Btn.small(_had ? 'Save registration' : 'Save and continue', kind: BtnKind.primary, busyLabel: 'Saving…', onPressed: _save),
-    ]);
+              const Gap(8),
+              Wrap(
+                spacing: 6,
+                runSpacing: 6,
+                children: [
+                  for (final x in const ['A-12345', '12345', 'MP/4567/2015', 'KDC 9876'])
+                    Container(
+                      padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
+                      decoration: BoxDecoration(color: T.surface, borderRadius: BorderRadius.circular(999)),
+                      child: Text(
+                        x,
+                        style: const TextStyle(fontSize: 12, fontFamily: 'monospace', color: T.fg),
+                      ),
+                    ),
+                ],
+              ),
+              const Gap(8),
+              Text('The year is the year on that certificate, when you were first registered.', style: T.small),
+            ],
+          ),
+        ),
+        if (_had)
+          const Notice(
+            'Changing your council or registration number resets verification.',
+            color: T.warning,
+            icon: 'alert',
+          ),
+        ErrorBox(_error),
+        Btn.small(
+          _had ? 'Save registration' : 'Save and continue',
+          kind: BtnKind.primary,
+          busyLabel: 'Saving…',
+          onPressed: _save,
+        ),
+      ],
+    );
   }
 }

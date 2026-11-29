@@ -13,23 +13,33 @@ class ClinicRepository {
   final Ref _ref;
 
   Future<Clinic> create(J body) async => Clinic.fromJson(await _ref.read(apiProvider).post<J>('/clinics', body));
-  Future<Clinic> update(String id, J body) async => Clinic.fromJson(await _ref.read(apiProvider).patch<J>('/clinics/$id', body));
+  Future<Clinic> update(String id, J body) async =>
+      Clinic.fromJson(await _ref.read(apiProvider).patch<J>('/clinics/$id', body));
 
   Future<void> updateMember(String clinicId, String userId, J body) =>
       _ref.read(apiProvider).patch<J>('/clinics/$clinicId/members/$userId', body);
 
-  Future<Invite> invite(String clinicId, String email, String role) async =>
-      Invite.fromJson(await _ref.read(apiProvider).post<J>('/clinics/$clinicId/invitations', {'email': email, 'role': role}));
+  Future<Invite> invite(String clinicId, String email, String role) async => Invite.fromJson(
+    await _ref.read(apiProvider).post<J>('/clinics/$clinicId/invitations', {'email': email, 'role': role}),
+  );
   Future<void> revoke(String clinicId, String inviteId) =>
       _ref.read(apiProvider).delete<void>('/clinics/$clinicId/invitations/$inviteId');
 }
 
 final membershipProvider = FutureProvider.autoDispose.family<Membership, String>(
-    (ref, id) async => Membership.fromJson(await ref.read(apiProvider).get<J>('/clinics/$id')));
+  (ref, id) async => Membership.fromJson(await ref.read(apiProvider).get<J>('/clinics/$id')),
+);
 
-final membersProvider = FutureProvider.autoDispose.family<List<Member>, String>((ref, id) async =>
-    (await ref.read(apiProvider).get<List<dynamic>>('/clinics/$id/members')).cast<J>().map(Member.fromJson).toList());
+final membersProvider = FutureProvider.autoDispose.family<List<Member>, String>(
+  (ref, id) async =>
+      (await ref.read(apiProvider).get<List<dynamic>>('/clinics/$id/members')).cast<J>().map(Member.fromJson).toList(),
+);
 
 /// Owners only (the server answers 403 to anyone else).
-final invitesProvider = FutureProvider.autoDispose.family<List<Invite>, String>((ref, id) async =>
-    (await ref.read(apiProvider).get<List<dynamic>>('/clinics/$id/invitations')).cast<J>().map(Invite.fromJson).toList());
+final invitesProvider = FutureProvider.autoDispose.family<List<Invite>, String>(
+  (ref, id) async =>
+      (await ref.read(apiProvider).get<List<dynamic>>('/clinics/$id/invitations'))
+          .cast<J>()
+          .map(Invite.fromJson)
+          .toList(),
+);

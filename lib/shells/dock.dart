@@ -39,34 +39,36 @@ class DockScaffold extends StatelessWidget {
             border: Border.all(color: T.border),
             boxShadow: const [BoxShadow(color: Color(0x66000000), blurRadius: 24, offset: Offset(0, 10))],
           ),
-          child: Row(children: [
-            for (final t in tabs)
-              Expanded(
-                child: Semantics(
-                  label: t.label,
-                  selected: shell.currentIndex == t.branch,
-                  button: true,
-                  excludeSemantics: true,
-                  child: InkWell(
-                    borderRadius: BorderRadius.circular(22),
-                    onTap: () => shell.goBranch(t.branch, initialLocation: t.branch == shell.currentIndex),
-                    child: Center(
-                      child: AnimatedContainer(
-                        duration: reduce ? Duration.zero : const Duration(milliseconds: 180),
-                        width: 52,
-                        height: 40,
-                        decoration: BoxDecoration(
-                          color: shell.currentIndex == t.branch ? T.soft : Colors.transparent,
-                          borderRadius: BorderRadius.circular(999),
+          child: Row(
+            children: [
+              for (final t in tabs)
+                Expanded(
+                  child: Semantics(
+                    label: t.label,
+                    selected: shell.currentIndex == t.branch,
+                    button: true,
+                    excludeSemantics: true,
+                    child: InkWell(
+                      borderRadius: BorderRadius.circular(22),
+                      onTap: () => shell.goBranch(t.branch, initialLocation: t.branch == shell.currentIndex),
+                      child: Center(
+                        child: AnimatedContainer(
+                          duration: reduce ? Duration.zero : const Duration(milliseconds: 180),
+                          width: 52,
+                          height: 40,
+                          decoration: BoxDecoration(
+                            color: shell.currentIndex == t.branch ? T.soft : Colors.transparent,
+                            borderRadius: BorderRadius.circular(999),
+                          ),
+                          alignment: Alignment.center,
+                          child: FmdIcon(t.icon, size: 22, color: shell.currentIndex == t.branch ? T.accent : T.muted),
                         ),
-                        alignment: Alignment.center,
-                        child: FmdIcon(t.icon, size: 22, color: shell.currentIndex == t.branch ? T.accent : T.muted),
                       ),
                     ),
                   ),
                 ),
-              ),
-          ]),
+            ],
+          ),
         ),
       ),
     );

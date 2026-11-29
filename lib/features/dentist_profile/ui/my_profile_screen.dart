@@ -55,41 +55,63 @@ class MyProfileScreen extends ConsumerWidget {
         if (dp.suspendedReason != null)
           ErrorBox("FMD has suspended your profile, so patients can't see it. Reason: ${dp.suspendedReason}"),
         CardBox(
-          child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-            Row(children: [
-              OwnAvatar(me: me, size: 72),
-              const SizedBox(width: 14),
-              Expanded(
-                child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                  Semantics(header: true, child: Text(rules.drName(me.fullName), style: T.cardTitle)),
-                  const Gap(3),
-                  Text(degreeLine.isEmpty ? 'Dentist' : degreeLine, style: T.bodyMuted),
-                  if (exp != null) Text(exp, style: T.small),
-                ]),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Row(
+                children: [
+                  OwnAvatar(me: me, size: 72),
+                  const SizedBox(width: 14),
+                  Expanded(
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Semantics(header: true, child: Text(rules.drName(me.fullName), style: T.cardTitle)),
+                        const Gap(3),
+                        Text(degreeLine.isEmpty ? 'Dentist' : degreeLine, style: T.bodyMuted),
+                        if (exp != null) Text(exp, style: T.small),
+                      ],
+                    ),
+                  ),
+                ],
               ),
-            ]),
-            if (dp.photoHiddenReason != null) _hidden(dp.photoHiddenReason),
-            LinkText(me.photoUrl != null ? 'Change photo' : 'Add photo', onTap: () => context.go('/account')),
-            Wrap(spacing: 10, runSpacing: 6, crossAxisAlignment: WrapCrossAlignment.center, children: [
-              Text('FMD Dentist ID', style: T.small),
-              SelectableText(dp.publicId, style: T.body.copyWith(fontWeight: FontWeight.w700, letterSpacing: .5)),
-              Btn.small('Copy', icon: 'copy', onPressed: () {
-                Clipboard.setData(ClipboardData(text: dp.publicId));
-                toast(context, 'Copied');
-              }),
-            ]),
-            if (dp.verified && dp.suspendedReason == null)
-              LinkText('View your public profile →', onTap: () => context.push('/dentists/${dp.publicId}')),
-            const Gap(10),
-            Row(children: [
-              Expanded(child: Text('Profile strength', style: T.small)),
-              Text('${dp.percent}%', style: T.label),
-            ]),
-            const Gap(6),
-            Semantics(label: 'Profile strength ${dp.percent}%', child: ProgressBar(dp.percent / 100)),
-            if (dp.missing.isNotEmpty)
-              Padding(padding: const EdgeInsets.only(top: 6), child: Text('Still to add: ${dp.missing.join(', ')}.', style: T.small)),
-          ]),
+              if (dp.photoHiddenReason != null) _hidden(dp.photoHiddenReason),
+              LinkText(me.photoUrl != null ? 'Change photo' : 'Add photo', onTap: () => context.go('/account')),
+              Wrap(
+                spacing: 10,
+                runSpacing: 6,
+                crossAxisAlignment: WrapCrossAlignment.center,
+                children: [
+                  Text('FMD Dentist ID', style: T.small),
+                  SelectableText(dp.publicId, style: T.body.copyWith(fontWeight: FontWeight.w700, letterSpacing: .5)),
+                  Btn.small(
+                    'Copy',
+                    icon: 'copy',
+                    onPressed: () {
+                      Clipboard.setData(ClipboardData(text: dp.publicId));
+                      toast(context, 'Copied');
+                    },
+                  ),
+                ],
+              ),
+              if (dp.verified && dp.suspendedReason == null)
+                LinkText('View your public profile →', onTap: () => context.push('/dentists/${dp.publicId}')),
+              const Gap(10),
+              Row(
+                children: [
+                  Expanded(child: Text('Profile strength', style: T.small)),
+                  Text('${dp.percent}%', style: T.label),
+                ],
+              ),
+              const Gap(6),
+              Semantics(label: 'Profile strength ${dp.percent}%', child: ProgressBar(dp.percent / 100)),
+              if (dp.missing.isNotEmpty)
+                Padding(
+                  padding: const EdgeInsets.only(top: 6),
+                  child: Text('Still to add: ${dp.missing.join(', ')}.', style: T.small),
+                ),
+            ],
+          ),
         ),
         const Gap(12),
         _Section(
@@ -98,16 +120,23 @@ class MyProfileScreen extends ConsumerWidget {
           verified: true,
           onEdit: dp.council != null ? () => context.push('/profile/registration') : null,
           child: dp.council != null
-              ? Column(children: [
-                  InfoRow('Council', dp.councilName),
-                  InfoRow('Registration no.', dp.registrationNo),
-                  InfoRow('Year', dp.registrationYear?.toString() ?? 'Not added yet'),
-                  Row(children: [
-                    SizedBox(width: 130, child: Text('Status', style: T.bodyMuted)),
-                    statusBadge(dp.verificationStatus),
-                  ]),
-                  LinkText(dp.verified ? 'View verification' : 'Go to verification', onTap: () => context.go('/verify')),
-                ])
+              ? Column(
+                  children: [
+                    InfoRow('Council', dp.councilName),
+                    InfoRow('Registration no.', dp.registrationNo),
+                    InfoRow('Year', dp.registrationYear?.toString() ?? 'Not added yet'),
+                    Row(
+                      children: [
+                        SizedBox(width: 130, child: Text('Status', style: T.bodyMuted)),
+                        statusBadge(dp.verificationStatus),
+                      ],
+                    ),
+                    LinkText(
+                      dp.verified ? 'View verification' : 'Go to verification',
+                      onTap: () => context.go('/verify'),
+                    ),
+                  ],
+                )
               : RegistrationForm(dp: dp, onSaved: () => context.go('/verify')),
         ),
         _Section(
@@ -115,36 +144,55 @@ class MyProfileScreen extends ConsumerWidget {
           hint: 'Only degrees our team checked against your certificates. Add an MDS through verification.',
           verified: true,
           child: dp.degrees.isEmpty
-              ? Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                  _empty('Your degrees appear here once your verification is approved.'),
-                  LinkText('Go to verification', onTap: () => context.go('/verify')),
-                ])
-              : Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                  for (final d in dp.degrees)
-                    Padding(
-                      padding: const EdgeInsets.only(bottom: 4),
-                      child: Text.rich(TextSpan(style: T.bodyMuted, children: [
-                        TextSpan(text: rules.degreeTitle(d.degree, d.specialtyName), style: const TextStyle(color: T.fg, fontWeight: FontWeight.w700)),
-                        TextSpan(text: ' · ${d.institute}, ${d.year}'),
-                      ])),
-                    ),
-                  if (dp.specialties.isNotEmpty) Text('Specialist in ${dp.specialties.join(', ')}', style: T.bodyMuted),
-                ]),
+              ? Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    _empty('Your degrees appear here once your verification is approved.'),
+                    LinkText('Go to verification', onTap: () => context.go('/verify')),
+                  ],
+                )
+              : Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    for (final d in dp.degrees)
+                      Padding(
+                        padding: const EdgeInsets.only(bottom: 4),
+                        child: Text.rich(
+                          TextSpan(
+                            style: T.bodyMuted,
+                            children: [
+                              TextSpan(
+                                text: rules.degreeTitle(d.degree, d.specialtyName),
+                                style: const TextStyle(color: T.fg, fontWeight: FontWeight.w700),
+                              ),
+                              TextSpan(text: ' · ${d.institute}, ${d.year}'),
+                            ],
+                          ),
+                        ),
+                      ),
+                    if (dp.specialties.isNotEmpty)
+                      Text('Specialist in ${dp.specialties.join(', ')}', style: T.bodyMuted),
+                  ],
+                ),
         ),
         _Section(
           title: 'About',
           hint: 'A few lines in your own words: your training, how you work and what patients can expect.',
           onEdit: () => context.push('/profile/about'),
           child: dp.about != null
-              ? Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                  Text(dp.about!, style: T.body),
-                  _hidden(dp.aboutHiddenReason),
-                ])
+              ? Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(dp.about!, style: T.body),
+                    _hidden(dp.aboutHiddenReason),
+                  ],
+                )
               : _empty('Tell patients about yourself. Profiles with an About section get more trust.'),
         ),
         _Section(
           title: 'Areas of practice',
-          hint: 'What you do a lot of, up to 10. Specialist titles come only from a verified MDS, shown under Education.',
+          hint:
+              'What you do a lot of, up to 10. Specialist titles come only from a verified MDS, shown under Education.',
           onEdit: () => context.push('/profile/areas'),
           child: _items(dp.practiceAreas, 'Pick the kinds of dentistry you practise most.'),
         ),
@@ -152,7 +200,10 @@ class MyProfileScreen extends ConsumerWidget {
           title: 'Treatments offered',
           hint: "The procedures you do. Up to 60; add any that aren't in the list.",
           onEdit: () => context.push('/profile/treatments'),
-          child: _items(dp.treatments, 'List the treatments you offer, like root canal treatment, implants or aligners.'),
+          child: _items(
+            dp.treatments,
+            'List the treatments you offer, like root canal treatment, implants or aligners.',
+          ),
         ),
         _rows(context, dp, 'experience'),
         _Section(
@@ -171,42 +222,55 @@ class MyProfileScreen extends ConsumerWidget {
 
   Widget _items(List<ProfileItem> items, String empty) => items.isEmpty
       ? _empty(empty)
-      : Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-          ChipList([for (final i in items) i.label]),
-          for (final i in items.where((i) => i.hiddenReason != null)) _hidden('${i.label}: ${i.hiddenReason}'),
-        ]);
+      : Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            ChipList([for (final i in items) i.label]),
+            for (final i in items.where((i) => i.hiddenReason != null)) _hidden('${i.label}: ${i.hiddenReason}'),
+          ],
+        );
 
   Widget _rows(BuildContext context, DentistProfile dp, String kind) {
     final m = rowSections[kind]!;
     final items = dp.section(kind);
     String? years(ProfileItem i) => switch (kind) {
-          'experience' => '${i.startYear} – ${i.endYear ?? 'present'}',
-          'membership' => i.startYear != null ? 'since ${i.startYear}' : null,
-          _ => i.startYear?.toString(),
-        };
+      'experience' => '${i.startYear} – ${i.endYear ?? 'present'}',
+      'membership' => i.startYear != null ? 'since ${i.startYear}' : null,
+      _ => i.startYear?.toString(),
+    };
     return _Section(
       title: m.title,
       hint: m.hint,
       onEdit: () => context.push('/profile/rows/$kind'),
       child: items.isEmpty
           ? _empty(m.empty)
-          : Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-              for (final i in items)
-                Padding(
-                  padding: const EdgeInsets.only(bottom: 8),
-                  child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                    Text(kind == 'experience' ? '${i.title} at ${i.organisation}' : i.label,
-                        style: T.body.copyWith(fontWeight: FontWeight.w600)),
-                    Text(
-                      [if (kind == 'award') i.organisation, if (kind == 'experience') i.city, years(i)]
-                          .whereType<String>()
-                          .join(' · '),
-                      style: T.small,
+          : Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                for (final i in items)
+                  Padding(
+                    padding: const EdgeInsets.only(bottom: 8),
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text(
+                          kind == 'experience' ? '${i.title} at ${i.organisation}' : i.label,
+                          style: T.body.copyWith(fontWeight: FontWeight.w600),
+                        ),
+                        Text(
+                          [
+                            if (kind == 'award') i.organisation,
+                            if (kind == 'experience') i.city,
+                            years(i),
+                          ].whereType<String>().join(' · '),
+                          style: T.small,
+                        ),
+                        _hidden(i.hiddenReason),
+                      ],
                     ),
-                    _hidden(i.hiddenReason),
-                  ]),
-                ),
-            ]),
+                  ),
+              ],
+            ),
     );
   }
 }
@@ -229,24 +293,44 @@ class _Section extends StatelessWidget {
   final Widget child;
   @override
   Widget build(BuildContext context) => Padding(
-        padding: const EdgeInsets.only(bottom: 12),
-        child: CardBox(
-          child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-            Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
+    padding: const EdgeInsets.only(bottom: 12),
+    child: CardBox(
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Row(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
               Expanded(
-                child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                  Wrap(spacing: 8, runSpacing: 6, crossAxisAlignment: WrapCrossAlignment.center, children: [
-                    Semantics(header: true, child: Text(title, style: T.h3)),
-                    verified ? const Pill('Verified by FMD', color: T.ok) : const Pill('Provided by you', color: T.muted),
-                  ]),
-                  if (hint != null) Padding(padding: const EdgeInsets.only(top: 4), child: Text(hint!, style: T.small)),
-                ]),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Wrap(
+                      spacing: 8,
+                      runSpacing: 6,
+                      crossAxisAlignment: WrapCrossAlignment.center,
+                      children: [
+                        Semantics(header: true, child: Text(title, style: T.h3)),
+                        verified
+                            ? const Pill('Verified by FMD', color: T.ok)
+                            : const Pill('Provided by you', color: T.muted),
+                      ],
+                    ),
+                    if (hint != null)
+                      Padding(
+                        padding: const EdgeInsets.only(top: 4),
+                        child: Text(hint!, style: T.small),
+                      ),
+                  ],
+                ),
               ),
               if (onEdit != null) ...[const SizedBox(width: 8), Btn.small('Edit', onPressed: onEdit)],
-            ]),
-            const Gap(12),
-            child,
-          ]),
-        ),
-      );
+            ],
+          ),
+          const Gap(12),
+          child,
+        ],
+      ),
+    ),
+  );
 }

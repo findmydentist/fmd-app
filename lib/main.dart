@@ -13,10 +13,9 @@ import 'core/storage/secure_cookie_storage.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
-  SystemChrome.setSystemUIOverlayStyle(SystemUiOverlayStyle.light.copyWith(
-    statusBarColor: Colors.transparent,
-    systemNavigationBarColor: T.bg,
-  ));
+  SystemChrome.setSystemUIOverlayStyle(
+    SystemUiOverlayStyle.light.copyWith(statusBarColor: Colors.transparent, systemNavigationBarColor: T.bg),
+  );
   final api = ApiClient(
     baseUrl: Config.apiBase,
     jar: PersistCookieJar(storage: SecureCookieStorage(), persistSession: true),
@@ -31,9 +30,9 @@ class FmdApp extends ConsumerWidget {
   const FmdApp({super.key});
   @override
   Widget build(BuildContext context, WidgetRef ref) => MaterialApp.router(
-        title: 'FMD',
-        debugShowCheckedModeBanner: false,
-        theme: buildTheme(),
-        routerConfig: ref.watch(routerProvider),
-      );
+    title: 'FMD',
+    debugShowCheckedModeBanner: false,
+    theme: buildTheme(),
+    routerConfig: ref.watch(routerProvider),
+  );
 }

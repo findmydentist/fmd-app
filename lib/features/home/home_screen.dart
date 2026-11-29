@@ -52,8 +52,10 @@ class HomeScreen extends ConsumerWidget {
           child: Container(
             padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 7),
             decoration: BoxDecoration(color: T.surface2, borderRadius: BorderRadius.circular(999)),
-            child: Text([me.phone, me.email, me.city].whereType<String>().where((s) => s.isNotEmpty).join(' · '),
-                style: T.small.copyWith(color: T.fg)),
+            child: Text(
+              [me.phone, me.email, me.city].whereType<String>().where((s) => s.isNotEmpty).join(' · '),
+              style: T.small.copyWith(color: T.fg),
+            ),
           ),
         ),
         const Gap(20),
@@ -61,9 +63,16 @@ class HomeScreen extends ConsumerWidget {
           _Card(
             icon: 'smile',
             title: 'Are you a dentist?',
-            body: 'Create your dentist profile and get your registration verified to appear to patients with a '
+            body:
+                'Create your dentist profile and get your registration verified to appear to patients with a '
                 '“Registration verified” badge.',
-            actions: [Btn.small('Create dentist profile', kind: BtnKind.primary, onPressed: () => context.push('/dentist/join'))],
+            actions: [
+              Btn.small(
+                'Create dentist profile',
+                kind: BtnKind.primary,
+                onPressed: () => context.push('/dentist/join'),
+              ),
+            ],
           )
         else
           _dentistCard(context, dp),
@@ -90,15 +99,16 @@ class HomeScreen extends ConsumerWidget {
       title: 'Dentist profile',
       badge: statusBadge(dp.verificationStatus),
       lines: [
-        dp.council != null
-            ? '${dp.councilName} · Reg. no. ${dp.registrationNo}'
-            : 'Council registration not added yet',
+        dp.council != null ? '${dp.councilName} · Reg. no. ${dp.registrationNo}' : 'Council registration not added yet',
         if (dp.specialties.isNotEmpty) dp.specialties.join(' · '),
         _statusHint[dp.verificationStatus] ?? '',
       ],
       actions: [
-        Btn.small(mustVerify ? 'Verify yourself as a dentist' : 'View verification',
-            kind: BtnKind.primary, onPressed: () => context.go('/verify')),
+        Btn.small(
+          mustVerify ? 'Verify yourself as a dentist' : 'View verification',
+          kind: BtnKind.primary,
+          onPressed: () => context.go('/verify'),
+        ),
         if (dp.council != null) Btn.small('Edit registration', onPressed: () => context.push('/profile/registration')),
       ],
     );
@@ -106,7 +116,14 @@ class HomeScreen extends ConsumerWidget {
 }
 
 class _Card extends StatelessWidget {
-  const _Card({required this.icon, required this.title, this.body, this.lines = const [], this.badge, required this.actions});
+  const _Card({
+    required this.icon,
+    required this.title,
+    this.body,
+    this.lines = const [],
+    this.badge,
+    required this.actions,
+  });
   final String icon, title;
   final String? body;
   final List<String> lines;
@@ -114,23 +131,39 @@ class _Card extends StatelessWidget {
   final List<Widget> actions;
   @override
   Widget build(BuildContext context) => CardBox(
-        child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-          Container(
-            width: 40,
-            height: 40,
-            decoration: BoxDecoration(color: T.soft, borderRadius: BorderRadius.circular(T.radiusSm)),
-            alignment: Alignment.center,
-            child: FmdIcon(icon, size: 22, color: T.accent),
-          ),
-          const Gap(12),
-          Wrap(spacing: 8, runSpacing: 6, crossAxisAlignment: WrapCrossAlignment.center, children: [
+    child: Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Container(
+          width: 40,
+          height: 40,
+          decoration: BoxDecoration(color: T.soft, borderRadius: BorderRadius.circular(T.radiusSm)),
+          alignment: Alignment.center,
+          child: FmdIcon(icon, size: 22, color: T.accent),
+        ),
+        const Gap(12),
+        Wrap(
+          spacing: 8,
+          runSpacing: 6,
+          crossAxisAlignment: WrapCrossAlignment.center,
+          children: [
             Text(title, style: T.h3.copyWith(fontSize: 16)),
             ?badge,
-          ]),
-          if (body != null) Padding(padding: const EdgeInsets.only(top: 6), child: Text(body!, style: T.bodyMuted)),
-          for (final l in lines) Padding(padding: const EdgeInsets.only(top: 6), child: Text(l, style: T.bodyMuted)),
-          const Gap(14),
-          Wrap(spacing: 8, runSpacing: 8, children: actions),
-        ]),
-      );
+          ],
+        ),
+        if (body != null)
+          Padding(
+            padding: const EdgeInsets.only(top: 6),
+            child: Text(body!, style: T.bodyMuted),
+          ),
+        for (final l in lines)
+          Padding(
+            padding: const EdgeInsets.only(top: 6),
+            child: Text(l, style: T.bodyMuted),
+          ),
+        const Gap(14),
+        Wrap(spacing: 8, runSpacing: 8, children: actions),
+      ],
+    ),
+  );
 }

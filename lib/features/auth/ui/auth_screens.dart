@@ -27,13 +27,13 @@ class _AuthTabs extends StatelessWidget {
   final int index;
   @override
   Widget build(BuildContext context) => Padding(
-        padding: const EdgeInsets.only(bottom: 22),
-        child: Segmented(
-          tabs: const ['Login', 'Register'],
-          index: index,
-          onChanged: (i) => i == index ? null : context.go(i == 0 ? '/login' : '/register'),
-        ),
-      );
+    padding: const EdgeInsets.only(bottom: 22),
+    child: Segmented(
+      tabs: const ['Login', 'Register'],
+      index: index,
+      onChanged: (i) => i == index ? null : context.go(i == 0 ? '/login' : '/register'),
+    ),
+  );
 }
 
 /// Signed-out form page: logo on top, centred column.
@@ -43,23 +43,32 @@ class AuthPage extends StatelessWidget {
   final bool back;
   @override
   Widget build(BuildContext context) => Scaffold(
-        body: SafeArea(
-          child: ListView(padding: const EdgeInsets.fromLTRB(T.pad, 8, T.pad, 32), children: [
-            Row(children: [
+    body: SafeArea(
+      child: ListView(
+        padding: const EdgeInsets.fromLTRB(T.pad, 8, T.pad, 32),
+        children: [
+          Row(
+            children: [
               if (back)
-                RoundIconButton('back', label: 'Back', onTap: () => context.canPop() ? context.pop() : context.go('/welcome'))
+                RoundIconButton(
+                  'back',
+                  label: 'Back',
+                  onTap: () => context.canPop() ? context.pop() : context.go('/welcome'),
+                )
               else
                 const SizedBox(height: 44),
               const Spacer(),
               const _Logo(size: 34),
               const Spacer(),
               const SizedBox(width: 44),
-            ]),
-            const Gap(18),
-            ...children,
-          ]),
-        ),
-      );
+            ],
+          ),
+          const Gap(18),
+          ...children,
+        ],
+      ),
+    ),
+  );
 }
 
 // ───────────────────────────── A1 Welcome ─────────────────────────────
@@ -68,17 +77,26 @@ class WelcomeScreen extends StatelessWidget {
   const WelcomeScreen({super.key});
   @override
   Widget build(BuildContext context) => Scaffold(
-        body: SafeArea(
-          child: ListView(padding: const EdgeInsets.fromLTRB(T.pad, 32, T.pad, 24), children: [
-            const Align(alignment: Alignment.centerLeft, child: _Logo(size: 64)),
-            const Gap(28),
-            Semantics(header: true, child: Text('Dental care you can trust, a tap away.', style: T.title.copyWith(fontSize: 30))),
-            const Gap(20),
-            // "Book appointments and keep your records…" dropped: no booking yet (owner, 29 Nov 2026).
-            for (final p in const ['Find verified dentists and clinics near you', 'Dentists: build your professional profile'])
-              Padding(
-                padding: const EdgeInsets.only(bottom: 12),
-                child: Row(children: [
+    body: SafeArea(
+      child: ListView(
+        padding: const EdgeInsets.fromLTRB(T.pad, 32, T.pad, 24),
+        children: [
+          const Align(alignment: Alignment.centerLeft, child: _Logo(size: 64)),
+          const Gap(28),
+          Semantics(
+            header: true,
+            child: Text('Dental care you can trust, a tap away.', style: T.title.copyWith(fontSize: 30)),
+          ),
+          const Gap(20),
+          // "Book appointments and keep your records…" dropped: no booking yet (owner, 29 Nov 2026).
+          for (final p in const [
+            'Find verified dentists and clinics near you',
+            'Dentists: build your professional profile',
+          ])
+            Padding(
+              padding: const EdgeInsets.only(bottom: 12),
+              child: Row(
+                children: [
                   Container(
                     width: 26,
                     height: 26,
@@ -88,23 +106,32 @@ class WelcomeScreen extends StatelessWidget {
                   ),
                   const SizedBox(width: 12),
                   Expanded(child: Text(p, style: T.body.copyWith(fontSize: 15))),
-                ]),
+                ],
               ),
-            const Gap(28),
-            Btn('Log in', onPressed: () => context.push('/login')),
-            const Gap(10),
-            Btn.secondary('Create account', onPressed: () => context.push('/register')),
-            const Gap(14),
-            Wrap(alignment: WrapAlignment.spaceBetween, crossAxisAlignment: WrapCrossAlignment.center, children: [
-              Row(mainAxisSize: MainAxisSize.min, children: [
-                Text('Are you a dentist? ', style: T.bodyMuted),
-                LinkText('Register here', onTap: () => context.push('/register/dentist')),
-              ]),
+            ),
+          const Gap(28),
+          Btn('Log in', onPressed: () => context.push('/login')),
+          const Gap(10),
+          Btn.secondary('Create account', onPressed: () => context.push('/register')),
+          const Gap(14),
+          Wrap(
+            alignment: WrapAlignment.spaceBetween,
+            crossAxisAlignment: WrapCrossAlignment.center,
+            children: [
+              Wrap(
+                crossAxisAlignment: WrapCrossAlignment.center,
+                children: [
+                  Text('Are you a dentist? ', style: T.bodyMuted),
+                  LinkText('Register here', onTap: () => context.push('/register/dentist')),
+                ],
+              ),
               LinkText('Find a dentist', onTap: () => context.push('/browse')),
-            ]),
-          ]),
-        ),
-      );
+            ],
+          ),
+        ],
+      ),
+    ),
+  );
 }
 
 // ───────────────────────────── A2 Log in ─────────────────────────────
@@ -149,15 +176,17 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
       return setState(() => _error = ApiError.from(e).message);
     }
     if (!mounted) return;
-    await CodeScreen.open(context,
-        title: 'Enter OTP to log in',
-        sentTo: r.identifier,
-        button: 'Login',
-        onResend: () => _repo.sendOtp(r.identifier, 'login'),
-        onSubmit: (code) async {
-          await _repo.loginWithOtp(r.identifier, code);
-          await _signedIn();
-        });
+    await CodeScreen.open(
+      context,
+      title: 'Enter OTP to log in',
+      sentTo: r.identifier,
+      button: 'Login',
+      onResend: () => _repo.sendOtp(r.identifier, 'login'),
+      onSubmit: (code) async {
+        await _repo.loginWithOtp(r.identifier, code);
+        await _signedIn();
+      },
+    );
   }
 
   Future<void> _loginPassword() async {
@@ -174,25 +203,31 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
     }
     if (challenge == null) return _signedIn();
     if (!mounted) return;
-    await CodeScreen.open(context,
-        title: 'Two-factor verification',
-        sentTo: 'your mobile',
-        button: 'Verify & log in',
-        onSubmit: (code) async {
-          await _repo.verifyMfa(challenge!, code);
-          await _signedIn();
-        });
+    await CodeScreen.open(
+      context,
+      title: 'Two-factor verification',
+      sentTo: 'your mobile',
+      button: 'Verify & log in',
+      onSubmit: (code) async {
+        await _repo.verifyMfa(challenge!, code);
+        await _signedIn();
+      },
+    );
   }
 
   @override
-  Widget build(BuildContext context) => AuthPage(children: [
-        const _AuthTabs(0),
-        Heading('Welcome back',
-            sub: _otp
-                ? "We'll send a one-time password to your mobile or email."
-                : 'Sign in with your mobile number or email.'),
-        AutofillGroup(
-          child: Column(children: [
+  Widget build(BuildContext context) => AuthPage(
+    children: [
+      const _AuthTabs(0),
+      Heading(
+        'Welcome back',
+        sub: _otp
+            ? "We'll send a one-time password to your mobile or email."
+            : 'Sign in with your mobile number or email.',
+      ),
+      AutofillGroup(
+        child: Column(
+          children: [
             Field(
               label: 'Mobile Number / Email ID',
               controller: _id,
@@ -205,28 +240,40 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
               PasswordField(
                 controller: _pw,
                 trailing: Align(
-                    alignment: Alignment.centerRight,
-                    child: LinkText('Forgot password?', onTap: () => context.push('/forgot'))),
+                  alignment: Alignment.centerRight,
+                  child: LinkText('Forgot password?', onTap: () => context.push('/forgot')),
+                ),
               ),
-          ]),
+          ],
         ),
-        ErrorBox(_error),
-        _otp
-            ? Btn('Send OTP', busyLabel: 'Sending OTP…', onPressed: _sendOtp)
-            : Btn('Login', busyLabel: 'Please wait…', onPressed: _loginPassword),
-        const Gap(6),
-        Wrap(alignment: WrapAlignment.spaceBetween, crossAxisAlignment: WrapCrossAlignment.center, children: [
-          LinkText(_otp ? 'Login with password' : 'Login with OTP instead',
-              onTap: () => setState(() {
-                    _otp = !_otp;
-                    _error = null;
-                  })),
-          Row(mainAxisSize: MainAxisSize.min, children: [
-            Text('New to FMD? ', style: T.bodyMuted),
-            LinkText('Register', onTap: () => context.go('/register')),
-          ]),
-        ]),
-      ]);
+      ),
+      ErrorBox(_error),
+      _otp
+          ? Btn('Send OTP', busyLabel: 'Sending OTP…', onPressed: _sendOtp)
+          : Btn('Login', busyLabel: 'Please wait…', onPressed: _loginPassword),
+      const Gap(6),
+      Wrap(
+        alignment: WrapAlignment.spaceBetween,
+        crossAxisAlignment: WrapCrossAlignment.center,
+        children: [
+          LinkText(
+            _otp ? 'Login with password' : 'Login with OTP instead',
+            onTap: () => setState(() {
+              _otp = !_otp;
+              _error = null;
+            }),
+          ),
+          Wrap(
+            crossAxisAlignment: WrapCrossAlignment.center,
+            children: [
+              Text('New to FMD? ', style: T.bodyMuted),
+              LinkText('Register', onTap: () => context.go('/register')),
+            ],
+          ),
+        ],
+      ),
+    ],
+  );
 }
 
 // ───────────────────────────── A3 / A4 Register ─────────────────────────────
@@ -267,7 +314,8 @@ class _RegisterScreenState extends ConsumerState<RegisterScreen> {
     if (!_age || !_terms) {
       return setState(() => _error = 'Please tick both boxes to confirm your age and accept the terms.');
     }
-    final problem = rules.phoneProblem(_mobile.text) ??
+    final problem =
+        rules.phoneProblem(_mobile.text) ??
         rules.passwordProblem(_pw.text) ??
         (_pw2.text != _pw.text ? "Passwords don't match" : null);
     if (problem != null) return setState(() => _error = problem);
@@ -280,55 +328,77 @@ class _RegisterScreenState extends ConsumerState<RegisterScreen> {
       return setState(() => _error = ApiError.from(e).message);
     }
     if (!mounted) return;
-    await CodeScreen.open(context,
-        title: 'Verify your mobile number',
-        sentTo: phone,
-        button: 'Verify & create account',
-        onResend: () => repo.sendOtp(phone, 'signup'),
-        onSubmit: (code) async {
-          await repo.register(
-              fullName: name, phone: phone, password: _pw.text, otp: code, marketing: _offers, dentist: widget.dentist);
-          await ref.read(sessionProvider.notifier).reload();
-        });
+    await CodeScreen.open(
+      context,
+      title: 'Verify your mobile number',
+      sentTo: phone,
+      button: 'Verify & create account',
+      onResend: () => repo.sendOtp(phone, 'signup'),
+      onSubmit: (code) async {
+        await repo.register(
+          fullName: name,
+          phone: phone,
+          password: _pw.text,
+          otp: code,
+          marketing: _offers,
+          dentist: widget.dentist,
+        );
+        await ref.read(sessionProvider.notifier).reload();
+      },
+    );
   }
 
   @override
   Widget build(BuildContext context) {
     final d = widget.dentist;
-    return AuthPage(children: [
-      const _AuthTabs(1),
-      Semantics(header: true, child: Text(d ? 'Join FMD as a dentist' : 'Join FMD', style: T.title)),
-      Row(children: [
-        Text(d ? 'Not a dentist? ' : 'Are you a dentist? ', style: T.bodyMuted),
-        LinkText('Register here', onTap: () => context.go(d ? '/register' : '/register/dentist')),
-      ]),
-      const Gap(10),
-      AutofillGroup(
-        child: Column(children: [
-          Field(
-              label: 'Full Name',
-              controller: _name,
-              maxLength: 200,
-              autofill: const [AutofillHints.name],
-              capitalization: TextCapitalization.words),
-          PhoneField(controller: _mobile),
-          PasswordField(controller: _pw, label: 'Create Password', checklist: true, newPassword: true),
-          PasswordField(controller: _pw2, label: 'Confirm Password', newPassword: true),
-        ]),
-      ),
-      CheckRow(
+    return AuthPage(
+      children: [
+        const _AuthTabs(1),
+        Semantics(header: true, child: Text(d ? 'Join FMD as a dentist' : 'Join FMD', style: T.title)),
+        Wrap(
+          crossAxisAlignment: WrapCrossAlignment.center,
+          children: [
+            Text(d ? 'Not a dentist? ' : 'Are you a dentist? ', style: T.bodyMuted),
+            LinkText('Register here', onTap: () => context.go(d ? '/register' : '/register/dentist')),
+          ],
+        ),
+        const Gap(10),
+        AutofillGroup(
+          child: Column(
+            children: [
+              Field(
+                label: 'Full Name',
+                controller: _name,
+                maxLength: 200,
+                autofill: const [AutofillHints.name],
+                capitalization: TextCapitalization.words,
+              ),
+              PhoneField(controller: _mobile),
+              PasswordField(controller: _pw, label: 'Create Password', checklist: true, newPassword: true),
+              PasswordField(controller: _pw2, label: 'Confirm Password', newPassword: true),
+            ],
+          ),
+        ),
+        CheckRow(
           value: _offers,
           onChanged: (v) => setState(() => _offers = v),
-          label: const Text('Receive relevant offers and promotional communication from FMD')),
-      CheckRow(value: _age, onChanged: (v) => setState(() => _age = v), label: const Text('I confirm I am 18 years or older')),
-      CheckRow(
+          label: const Text('Receive relevant offers and promotional communication from FMD'),
+        ),
+        CheckRow(
+          value: _age,
+          onChanged: (v) => setState(() => _age = v),
+          label: const Text('I confirm I am 18 years or older'),
+        ),
+        CheckRow(
           value: _terms,
           onChanged: (v) => setState(() => _terms = v),
-          label: const Text('By signing up, I agree to the terms of use and privacy policy')),
-      const Gap(12),
-      ErrorBox(_error),
-      Btn('Send OTP', busyLabel: 'Sending OTP…', onPressed: _send),
-    ]);
+          label: const Text('By signing up, I agree to the terms of use and privacy policy'),
+        ),
+        const Gap(12),
+        ErrorBox(_error),
+        Btn('Send OTP', busyLabel: 'Sending OTP…', onPressed: _send),
+      ],
+    );
   }
 }
 
@@ -363,35 +433,47 @@ class _ForgotScreenState extends ConsumerState<ForgotScreen> {
     }
     if (!mounted) return;
     String? proof;
-    final ok = await CodeScreen.open(context,
-        title: "Verify it's you",
-        sentTo: r.identifier,
-        button: 'Continue',
-        onResend: () => repo.sendOtp(r.identifier, 'reset_password'),
-        onSubmit: (code) async => proof = await repo.verifyResetCode(r.identifier, code));
+    final ok = await CodeScreen.open(
+      context,
+      title: "Verify it's you",
+      sentTo: r.identifier,
+      button: 'Continue',
+      onResend: () => repo.sendOtp(r.identifier, 'reset_password'),
+      onSubmit: (code) async => proof = await repo.verifyResetCode(r.identifier, code),
+    );
     if (ok && proof != null && mounted) {
       await Navigator.of(context).push(MaterialPageRoute(builder: (_) => _NewPasswordScreen(r.identifier, proof!)));
     }
   }
 
   @override
-  Widget build(BuildContext context) => AuthPage(back: true, children: [
-        const Heading('Forgot password?',
-            sub: "Enter your registered mobile number or email and we'll send you an OTP to reset it."),
-        Field(
-            label: 'Mobile Number / Email ID',
-            controller: _id,
-            hint: '98765 43210 or you@example.com',
-            keyboard: TextInputType.emailAddress,
-            autofill: const [AutofillHints.username]),
-        ErrorBox(_error),
-        Btn('Send OTP', busyLabel: 'Sending OTP…', onPressed: _send),
-        const Gap(10),
-        Row(mainAxisAlignment: MainAxisAlignment.center, children: [
+  Widget build(BuildContext context) => AuthPage(
+    back: true,
+    children: [
+      const Heading(
+        'Forgot password?',
+        sub: "Enter your registered mobile number or email and we'll send you an OTP to reset it.",
+      ),
+      Field(
+        label: 'Mobile Number / Email ID',
+        controller: _id,
+        hint: '98765 43210 or you@example.com',
+        keyboard: TextInputType.emailAddress,
+        autofill: const [AutofillHints.username],
+      ),
+      ErrorBox(_error),
+      Btn('Send OTP', busyLabel: 'Sending OTP…', onPressed: _send),
+      const Gap(10),
+      Wrap(
+        alignment: WrapAlignment.center,
+        crossAxisAlignment: WrapCrossAlignment.center,
+        children: [
           Text('Remembered it? ', style: T.bodyMuted),
           LinkText('Back to login', onTap: () => context.go('/login')),
-        ]),
-      ]);
+        ],
+      ),
+    ],
+  );
 }
 
 class _NewPasswordScreen extends ConsumerStatefulWidget {
@@ -428,20 +510,29 @@ class _NewPasswordScreenState extends ConsumerState<_NewPasswordScreen> {
 
   @override
   Widget build(BuildContext context) => _done
-      ? AuthPage(children: [
-          const Heading('Password changed',
-              sub: "For your security, you've been signed out on all devices. Log in with your new password."),
-          Btn('Go to login', onPressed: () => context.go('/login')),
-        ])
-      : AuthPage(back: true, children: [
-          const Heading('Set a new password'),
-          AutofillGroup(
-            child: Column(children: [
-              PasswordField(controller: _pw, label: 'New Password', checklist: true, newPassword: true),
-              PasswordField(controller: _pw2, label: 'Confirm Password', newPassword: true),
-            ]),
-          ),
-          ErrorBox(_error),
-          Btn('Save new password', busyLabel: 'Saving…', onPressed: _save),
-        ]);
+      ? AuthPage(
+          children: [
+            const Heading(
+              'Password changed',
+              sub: "For your security, you've been signed out on all devices. Log in with your new password.",
+            ),
+            Btn('Go to login', onPressed: () => context.go('/login')),
+          ],
+        )
+      : AuthPage(
+          back: true,
+          children: [
+            const Heading('Set a new password'),
+            AutofillGroup(
+              child: Column(
+                children: [
+                  PasswordField(controller: _pw, label: 'New Password', checklist: true, newPassword: true),
+                  PasswordField(controller: _pw2, label: 'Confirm Password', newPassword: true),
+                ],
+              ),
+            ),
+            ErrorBox(_error),
+            Btn('Save new password', busyLabel: 'Saving…', onPressed: _save),
+          ],
+        );
 }

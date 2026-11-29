@@ -27,8 +27,7 @@ class VerificationNotifier extends AsyncNotifier<VerificationState> {
 
   Future<void> updateCase(J body) => _set(ref.read(apiProvider).patch<J>('/me/verification', body));
 
-  Future<void> addQualification(J body) =>
-      _set(ref.read(apiProvider).post<J>('/me/verification/qualifications', body));
+  Future<void> addQualification(J body) => _set(ref.read(apiProvider).post<J>('/me/verification/qualifications', body));
 
   Future<void> updateQualification(String id, J body) =>
       _set(ref.read(apiProvider).patch<J>('/me/verification/qualifications/$id', body));
@@ -36,15 +35,23 @@ class VerificationNotifier extends AsyncNotifier<VerificationState> {
   Future<void> removeQualification(String id) =>
       _set(ref.read(apiProvider).delete<J>('/me/verification/qualifications/$id'));
 
-  Future<void> upload({required String kind, required String path, required String filename, String? qualificationId}) =>
-      _set(ref.read(apiProvider).post<J>(
-            '/me/verification/documents',
-            FormData.fromMap({
-              'kind': kind,
-              'qualification_id': ?qualificationId,
-              'file': MultipartFile.fromFileSync(path, filename: filename),
-            }),
-          ));
+  Future<void> upload({
+    required String kind,
+    required String path,
+    required String filename,
+    String? qualificationId,
+  }) => _set(
+    ref
+        .read(apiProvider)
+        .post<J>(
+          '/me/verification/documents',
+          FormData.fromMap({
+            'kind': kind,
+            'qualification_id': ?qualificationId,
+            'file': MultipartFile.fromFileSync(path, filename: filename),
+          }),
+        ),
+  );
 
   Future<void> removeDocument(String id) => _set(ref.read(apiProvider).delete<J>('/me/verification/documents/$id'));
 

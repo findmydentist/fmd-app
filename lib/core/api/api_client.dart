@@ -17,17 +17,19 @@ class ApiClient {
     String? gateUser,
     String? gatePassword,
     HttpClientAdapter? adapter,
-  }) : dio = Dio(BaseOptions(
-          baseUrl: baseUrl,
-          connectTimeout: const Duration(seconds: 15),
-          receiveTimeout: const Duration(seconds: 30),
-          headers: {
-            'user-agent': userAgent,
-            'accept': 'application/json',
-            if (gateUser != null && gateUser.isNotEmpty)
-              'authorization': 'Basic ${base64Encode(utf8.encode('$gateUser:$gatePassword'))}',
-          },
-        )) {
+  }) : dio = Dio(
+         BaseOptions(
+           baseUrl: baseUrl,
+           connectTimeout: const Duration(seconds: 15),
+           receiveTimeout: const Duration(seconds: 30),
+           headers: {
+             'user-agent': userAgent,
+             'accept': 'application/json',
+             if (gateUser != null && gateUser.isNotEmpty)
+               'authorization': 'Basic ${base64Encode(utf8.encode('$gateUser:$gatePassword'))}',
+           },
+         ),
+       ) {
     if (adapter != null) dio.httpClientAdapter = adapter;
     dio.interceptors
       ..add(CookieManager(jar))
@@ -70,8 +72,7 @@ class ApiClient {
   Future<T> post<T>(String path, [Object? body]) => _wrap(() => dio.post<T>(path, data: body));
   Future<T> put<T>(String path, [Object? body]) => _wrap(() => dio.put<T>(path, data: body));
   Future<T> patch<T>(String path, [Object? body]) => _wrap(() => dio.patch<T>(path, data: body));
-  Future<T> delete<T>(String path, [Object? body]) =>
-      _wrap(() => dio.delete<T>(path, data: body));
+  Future<T> delete<T>(String path, [Object? body]) => _wrap(() => dio.delete<T>(path, data: body));
 
   static Map<String, dynamic>? _clean(Map<String, dynamic>? q) =>
       q == null ? null : (Map.of(q)..removeWhere((_, v) => v == null || v == ''));

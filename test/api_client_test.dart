@@ -1,38 +1,10 @@
-import 'dart:convert';
-import 'dart:typed_data';
-
 import 'package:cookie_jar/cookie_jar.dart';
 import 'package:dio/dio.dart';
 import 'package:fmd_app/core/api/api_client.dart';
 import 'package:fmd_app/core/api/api_error.dart';
 import 'package:flutter_test/flutter_test.dart';
 
-/// Answers by path from [routes]; records every call.
-class FakeAdapter implements HttpClientAdapter {
-  FakeAdapter(this.routes);
-  final Map<String, (int, Object?, Map<String, List<String>>) Function(RequestOptions)> routes;
-  final calls = <String>[];
-
-  @override
-  Future<ResponseBody> fetch(RequestOptions o, Stream<Uint8List>? body, Future<void>? cancel) async {
-    calls.add('${o.method} ${o.path}');
-    await Future<void>.delayed(const Duration(milliseconds: 5));
-    final route = routes[o.path];
-    if (route == null) throw DioException.connectionError(requestOptions: o, reason: 'offline');
-    final (status, data, headers) = route(o);
-    return ResponseBody.fromString(data == null ? '' : jsonEncode(data), status, headers: {
-      'content-type': ['application/json'],
-      ...headers,
-    });
-  }
-
-  @override
-  void close({bool force = false}) {}
-}
-
-Map<String, Object> err(String code, String message) => {
-      'error': {'code': code, 'message': message},
-    };
+import 'support/fake_api.dart';
 
 void main() {
   late CookieJar jar;
@@ -49,7 +21,10 @@ void main() {
     test('422 shows detail[0].msg without "Value error, "', () {
       final e = ApiError.fromResponse(422, {
         'detail': [
-          {'loc': ['body'], 'msg': "Value error, Registration year can't be in the future"},
+          {
+            'loc': ['body'],
+            'msg': "Value error, Registration year can't be in the future",
+          },
         ],
       });
       expect(e.message, "Registration year can't be in the future");
@@ -57,8 +32,7 @@ void main() {
     });
     test('no response = offline', () async {
       final c = client(FakeAdapter({}));
-      await expectLater(c.get<void>('/nowhere'),
-          throwsA(isA<ApiError>().having((e) => e.offline, 'offline', isTrue)));
+      await expectLater(c.get<void>('/nowhere'), throwsA(isA<ApiError>().having((e) => e.offline, 'offline', isTrue)));
     });
     test('toString never carries the message', () {
       expect(const ApiError('secret 123456').toString(), isNot(contains('123456')));
@@ -69,19 +43,24 @@ void main() {
     test('two expired calls share one refresh, then each retries once', () async {
       var refreshed = false;
       final a = FakeAdapter({
-        '/auth/me': (o) => refreshed
-            ? (200, {'ok': o.headers['cookie']}, {})
-            : (401, err('unauthorized', 'Not authenticated'), {}),
+        '/auth/me': (o) =>
+            refreshed ? (200, {'ok': o.headers['cookie']}, {}) : (401, err('unauthorized', 'Not authenticated'), {}),
         '/auth/refresh': (o) {
           refreshed = true;
-          return (204, null, {
-            'set-cookie': ['fmd_access=new; Path=/; HttpOnly'],
-          });
+          return (
+            204,
+            null,
+            {
+              'set-cookie': ['fmd_access=new; Path=/; HttpOnly'],
+            },
+          );
         },
       });
       final c = client(a);
-      await jar.saveFromResponse(Uri.parse('http://api.test/api/v1'),
-          [Cookie('fmd_access', 'old')..path = '/', Cookie('fmd_refresh', 'r')..path = '/']);
+      await jar.saveFromResponse(Uri.parse('http://api.test/api/v1'), [
+        Cookie('fmd_access', 'old')..path = '/',
+        Cookie('fmd_refresh', 'r')..path = '/',
+      ]);
       final results = await Future.wait([
         c.get<Map<String, dynamic>>('/auth/me'),
         c.get<Map<String, dynamic>>('/auth/me'),
@@ -99,8 +78,9 @@ void main() {
             (401, err('unauthorized', 'That OTP is wrong or has expired. Request a new one.'), {}),
       });
       await expectLater(
-          client(a).post<void>('/auth/login/otp', {'identifier': 'x', 'code': '000000'}),
-          throwsA(isA<ApiError>().having((e) => e.message, 'message', contains('OTP is wrong'))));
+        client(a).post<void>('/auth/login/otp', {'identifier': 'x', 'code': '000000'}),
+        throwsA(isA<ApiError>().having((e) => e.message, 'message', contains('OTP is wrong'))),
+      );
       expect(a.calls, ['POST /auth/login/otp']);
     });
 
@@ -108,12 +88,10 @@ void main() {
       var ended = 0;
       final a = FakeAdapter({
         '/auth/me': (o) => (401, err('unauthorized', 'Not authenticated'), {}),
-        '/auth/refresh': (o) =>
-            (401, err('unauthorized', 'Your session has ended. Log in again.'), {}),
+        '/auth/refresh': (o) => (401, err('unauthorized', 'Your session has ended. Log in again.'), {}),
       });
       final c = client(a)..onSessionEnded = () => ended++;
-      await jar.saveFromResponse(
-          Uri.parse('http://api.test/api/v1'), [Cookie('fmd_refresh', 'r')..path = '/']);
+      await jar.saveFromResponse(Uri.parse('http://api.test/api/v1'), [Cookie('fmd_refresh', 'r')..path = '/']);
       final f1 = c.get<void>('/auth/me');
       final f2 = c.get<void>('/auth/me');
       for (final f in [f1, f2]) {

@@ -29,17 +29,31 @@ bool _isPublic(String loc) => _publicPaths.contains(loc) || loc.startsWith('/inv
 /// Pure redirect rules (tested in test/router_test.dart).
 /// While the session restores, everything waits on /splash and then continues where it was going
 /// (an invite app link, for example).
-String? redirectFor(Uri uri,
-    {required bool restored, required bool signedIn, required bool isDentist, String? pendingInvite, String? clinic}) {
+String? redirectFor(
+  Uri uri, {
+  required bool restored,
+  required bool signedIn,
+  required bool isDentist,
+  String? pendingInvite,
+  String? clinic,
+  bool expired = false,
+}) {
   final loc = uri.path;
   if (!restored) return loc == '/splash' ? null : '/splash?from=${Uri.encodeComponent(uri.toString())}';
   if (loc == '/splash') {
     final target = uri.queryParameters['from'] ?? (signedIn ? '/home' : '/welcome');
-    return redirectFor(Uri.parse(target),
-            restored: true, signedIn: signedIn, isDentist: isDentist, pendingInvite: pendingInvite, clinic: clinic) ??
+    return redirectFor(
+          Uri.parse(target),
+          restored: true,
+          signedIn: signedIn,
+          isDentist: isDentist,
+          pendingInvite: pendingInvite,
+          clinic: clinic,
+        ) ??
         target;
   }
-  if (!signedIn) return _isPublic(loc) ? null : '/welcome';
+  // A session the server ended goes to Log in, which says why.
+  if (!signedIn) return _isPublic(loc) ? null : (expired ? '/login' : '/welcome');
   if (_authPaths.contains(loc)) return pendingInvite != null ? '/invite/$pendingInvite' : '/home';
   if (loc == '/browse') return '/find';
   if ((loc.startsWith('/profile') || loc == '/verify') && !isDentist) return '/home';
@@ -55,20 +69,22 @@ final routerProvider = Provider<GoRouter>((ref) {
     ..listen(activeClinicProvider, (_, _) => refresh.value++)
     ..onDispose(refresh.dispose);
 
-  GoRoute r(String path, Widget Function(GoRouterState s) build) =>
-      GoRoute(path: path, builder: (_, s) => build(s));
+  GoRoute r(String path, Widget Function(GoRouterState s) build) => GoRoute(path: path, builder: (_, s) => build(s));
 
   return GoRouter(
     initialLocation: '/splash',
     refreshListenable: refresh,
     redirect: (context, state) {
       final s = ref.read(sessionProvider);
-      return redirectFor(state.uri,
-          restored: s.hasValue,
-          signedIn: s.value != null,
-          isDentist: s.value?.isDentist ?? false,
-          pendingInvite: ref.read(pendingInviteProvider),
-          clinic: ref.read(activeClinicProvider));
+      return redirectFor(
+        state.uri,
+        restored: s.hasValue,
+        signedIn: s.value != null,
+        isDentist: s.value?.isDentist ?? false,
+        pendingInvite: ref.read(pendingInviteProvider),
+        clinic: ref.read(activeClinicProvider),
+        expired: ref.read(sessionProvider.notifier).expired,
+      );
     },
     routes: [
       r('/splash', (_) => const SplashScreen()),
@@ -80,11 +96,14 @@ final routerProvider = Provider<GoRouter>((ref) {
       r('/invite/:token', (s) => InviteScreen(s.pathParameters['token']!)),
       r('/browse', (_) => const FindScreen(visitor: true)),
       r('/how', (_) => const HowScreen()),
-      r('/dentists/:id', (s) => PublicProfileScreen(
-            s.pathParameters['id']!,
-            searchId: s.uri.queryParameters['sid'],
-            position: int.tryParse(s.uri.queryParameters['pos'] ?? ''),
-          )),
+      r(
+        '/dentists/:id',
+        (s) => PublicProfileScreen(
+          s.pathParameters['id']!,
+          searchId: s.uri.queryParameters['sid'],
+          position: int.tryParse(s.uri.queryParameters['pos'] ?? ''),
+        ),
+      ),
       // Pushed over the shells (no dock).
       r('/account/edit', (_) => const EditDetailsScreen()),
       r('/dentist/join', (_) => const BecomeDentistScreen()),
@@ -99,16 +118,21 @@ final routerProvider = Provider<GoRouter>((ref) {
       r('/clinic/register', (_) => const RegisterClinicScreen()),
       r('/clinic/choose', (_) => const ChooseWorkspaceScreen()),
       StatefulShellRoute.indexedStack(
-        builder: (context, state, shell) => Consumer(builder: (context, ref, _) {
-          final dentist = ref.watch(sessionProvider).value?.isDentist ?? false;
-          return DockScaffold(shell: shell, tabs: [
-            const DockTab('home', 'Home', 0),
-            const DockTab('search', 'Find', 1),
-            if (dentist) const DockTab('user', 'My profile', 2),
-            if (dentist) const DockTab('shield', 'Verification', 3),
-            const DockTab('lock', 'Account', 4),
-          ]);
-        }),
+        builder: (context, state, shell) => Consumer(
+          builder: (context, ref, _) {
+            final dentist = ref.watch(sessionProvider).value?.isDentist ?? false;
+            return DockScaffold(
+              shell: shell,
+              tabs: [
+                const DockTab('home', 'Home', 0),
+                const DockTab('search', 'Find', 1),
+                if (dentist) const DockTab('user', 'My profile', 2),
+                if (dentist) const DockTab('shield', 'Verification', 3),
+                const DockTab('lock', 'Account', 4),
+              ],
+            );
+          },
+        ),
         branches: [
           StatefulShellBranch(routes: [r('/home', (_) => const HomeScreen())]),
           StatefulShellBranch(routes: [r('/find', (_) => const FindScreen())]),
@@ -119,11 +143,10 @@ final routerProvider = Provider<GoRouter>((ref) {
       ),
       StatefulShellRoute.indexedStack(
         builder: (context, state, shell) => ClinicShell(
-          child: DockScaffold(shell: shell, tabs: const [
-            DockTab('home', 'Home', 0),
-            DockTab('users', 'Staff', 1),
-            DockTab('gear', 'Settings', 2),
-          ]),
+          child: DockScaffold(
+            shell: shell,
+            tabs: const [DockTab('home', 'Home', 0), DockTab('users', 'Staff', 1), DockTab('gear', 'Settings', 2)],
+          ),
         ),
         branches: [
           StatefulShellBranch(routes: [r('/clinic/home', (_) => const ClinicHomeScreen())]),

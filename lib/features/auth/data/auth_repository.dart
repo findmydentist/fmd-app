@@ -22,17 +22,16 @@ class AuthRepository {
     required String otp,
     required bool marketing,
     required bool dentist,
-  }) =>
-      _api.post<void>('/auth/register', {
-        'full_name': fullName,
-        'phone': phone,
-        'password': password,
-        'otp': otp,
-        'marketing_opt_in': marketing,
-        'accept_terms': true,
-        'age_confirmed': true,
-        'account_type': dentist ? 'dentist' : 'patient',
-      });
+  }) => _api.post<void>('/auth/register', {
+    'full_name': fullName,
+    'phone': phone,
+    'password': password,
+    'otp': otp,
+    'marketing_opt_in': marketing,
+    'accept_terms': true,
+    'age_confirmed': true,
+    'account_type': dentist ? 'dentist' : 'patient',
+  });
 
   /// Returns a challenge token when two-step is on, else null (signed in).
   Future<String?> loginWithPassword(String login, String password) async {
@@ -48,11 +47,14 @@ class AuthRepository {
 
   Future<String> verifyResetCode(String identifier, String code) async =>
       (await _api.post<J>('/auth/otp/verify', {
-        'identifier': identifier,
-        'purpose': 'reset_password',
-        'code': code,
-      }))['proof_token'] as String;
+            'identifier': identifier,
+            'purpose': 'reset_password',
+            'code': code,
+          }))['proof_token']
+          as String;
 
   Future<void> resetPassword(String identifier, String proof, String newPassword) => _api.post<void>(
-      '/auth/password/reset', {'identifier': identifier, 'proof_token': proof, 'new_password': newPassword});
+    '/auth/password/reset',
+    {'identifier': identifier, 'proof_token': proof, 'new_password': newPassword},
+  );
 }

@@ -25,11 +25,21 @@ class EditDetailsScreen extends ConsumerStatefulWidget {
 class _EditDetailsScreenState extends ConsumerState<EditDetailsScreen> {
   late final J _orig = ref.read(sessionProvider).value!.personalDetails;
   late final _c = {
-    for (final k in const ['full_name', 'address_line1', 'address_line2', 'landmark', 'city', 'state', 'postal_code', 'emergency_contact_name'])
+    for (final k in const [
+      'full_name',
+      'address_line1',
+      'address_line2',
+      'landmark',
+      'city',
+      'state',
+      'postal_code',
+      'emergency_contact_name',
+    ])
       k: TextEditingController(text: _orig[k] as String? ?? ''),
   };
   late final _ecPhone = TextEditingController(
-      text: (_orig['emergency_contact_phone'] as String?)?.replaceFirst(rules.countryCode, '') ?? '');
+    text: (_orig['emergency_contact_phone'] as String?)?.replaceFirst(rules.countryCode, '') ?? '',
+  );
   late String _country = _orig['country'] as String? ?? 'IN';
   late String? _dob = _orig['date_of_birth'] as String?;
   late String? _gender = _orig['gender'] as String?;
@@ -91,15 +101,19 @@ class _EditDetailsScreenState extends ConsumerState<EditDetailsScreen> {
       var perm = await Geolocator.checkPermission();
       if (perm == LocationPermission.denied) perm = await Geolocator.requestPermission();
       if (perm == LocationPermission.denied || perm == LocationPermission.deniedForever) {
-        return setState(() => _note = (
-              text: "Location access is blocked. Allow it for FMD in your phone's settings, or type the address.",
-              error: true,
-            ));
+        return setState(
+          () => _note = (
+            text: "Location access is blocked. Allow it for FMD in your phone's settings, or type the address.",
+            error: true,
+          ),
+        );
       }
       final pos = await Geolocator.getCurrentPosition(
-          locationSettings: const LocationSettings(accuracy: LocationAccuracy.high, timeLimit: Duration(seconds: 10)));
-      final r = await ref.read(accountRepoProvider).reverse(
-          double.parse(pos.latitude.toStringAsFixed(6)), double.parse(pos.longitude.toStringAsFixed(6)));
+        locationSettings: const LocationSettings(accuracy: LocationAccuracy.high, timeLimit: Duration(seconds: 10)),
+      );
+      final r = await ref
+          .read(accountRepoProvider)
+          .reverse(double.parse(pos.latitude.toStringAsFixed(6)), double.parse(pos.longitude.toStringAsFixed(6)));
       setState(() {
         final country = r['country'] as String? ?? _country;
         if (country != _country) {
@@ -120,12 +134,14 @@ class _EditDetailsScreenState extends ConsumerState<EditDetailsScreen> {
     } on ApiError catch (e) {
       setState(() => _note = (text: e.message, error: true));
     } catch (e) {
-      setState(() => _note = (
-            text: e.toString().contains('Timeout')
-                ? 'Finding your location took too long. Try again, or type the address.'
-                : "We couldn't find your location. Type the address instead.",
-            error: true,
-          ));
+      setState(
+        () => _note = (
+          text: e.toString().contains('Timeout')
+              ? 'Finding your location took too long. Try again, or type the address.'
+              : "We couldn't find your location. Type the address instead.",
+          error: true,
+        ),
+      );
     } finally {
       if (mounted) setState(() => _locating = false);
     }
@@ -145,7 +161,8 @@ class _EditDetailsScreenState extends ConsumerState<EditDetailsScreen> {
     };
     final ecName = t('emergency_contact_name');
     final ecPhone = _ecPhone.text.trim().isEmpty ? null : _ecPhone.text;
-    final problem = rules.addressProblem(address) ??
+    final problem =
+        rules.addressProblem(address) ??
         ((ecName == null) != (ecPhone == null)
             ? 'Add both a name and a mobile number for your emergency contact, or leave both empty.'
             : null) ??
@@ -170,16 +187,24 @@ class _EditDetailsScreenState extends ConsumerState<EditDetailsScreen> {
     }
   }
 
-  Widget _f(String key, String label, {bool optional = false, String? hint, int max = 200, TextInputType? kb, Iterable<String>? autofill}) => Field(
-        label: label,
-        optional: optional,
-        controller: _c[key],
-        hint: hint,
-        maxLength: max,
-        keyboard: kb,
-        autofill: autofill,
-        onChanged: (_) => _typed.add(key),
-      );
+  Widget _f(
+    String key,
+    String label, {
+    bool optional = false,
+    String? hint,
+    int max = 200,
+    TextInputType? kb,
+    Iterable<String>? autofill,
+  }) => Field(
+    label: label,
+    optional: optional,
+    controller: _c[key],
+    hint: hint,
+    maxLength: max,
+    keyboard: kb,
+    autofill: autofill,
+    onChanged: (_) => _typed.add(key),
+  );
 
   @override
   Widget build(BuildContext context) {
@@ -187,19 +212,29 @@ class _EditDetailsScreenState extends ConsumerState<EditDetailsScreen> {
     final countries = ref.watch(countriesProvider).value ?? const ['IN'];
     final countryItems = {
       'IN': countryNames['IN'] ?? 'India',
-      for (final c in ([...countries]..remove('IN')..sort((a, b) => (countryNames[a] ?? a).compareTo(countryNames[b] ?? b))))
+      for (final c
+          in ([...countries]
+            ..remove('IN')
+            ..sort((a, b) => (countryNames[a] ?? a).compareTo(countryNames[b] ?? b))))
         c: countryNames[c] ?? c,
     };
     return PushedPage(
       title: 'Personal details',
-      bottom: Column(mainAxisSize: MainAxisSize.min, children: [
-        ErrorBox(_error),
-        Row(children: [
-          Expanded(child: Btn('Save changes', busyLabel: 'Saving…', onPressed: _save)),
-          const SizedBox(width: 10),
-          Expanded(child: Btn.secondary('Cancel', onPressed: () => Navigator.of(context).pop())),
-        ]),
-      ]),
+      bottom: Column(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          ErrorBox(_error),
+          Row(
+            children: [
+              Expanded(
+                child: Btn('Save changes', busyLabel: 'Saving…', onPressed: _save),
+              ),
+              const SizedBox(width: 10),
+              Expanded(child: Btn.secondary('Cancel', onPressed: () => Navigator.of(context).pop())),
+            ],
+          ),
+        ],
+      ),
       children: [
         Text('About you', style: T.h3),
         const Gap(12),
@@ -207,37 +242,60 @@ class _EditDetailsScreenState extends ConsumerState<EditDetailsScreen> {
         const FieldLabel('Date of birth', optional: true),
         Padding(
           padding: const EdgeInsets.only(bottom: 14),
-          child: Row(children: [
-            Expanded(
-              child: Btn.small(_dob == null ? 'Not set' : DateFormat('d MMMM y').format(DateTime.parse(_dob!)), icon: 'cal',
-                  expand: true, onPressed: () async {
-                final now = DateTime.now();
-                final d = await showDatePicker(
-                  context: context,
-                  firstDate: DateTime(1900),
-                  lastDate: now,
-                  initialDate: _dob != null ? DateTime.parse(_dob!) : DateTime(now.year - 30),
-                );
-                if (d != null) setState(() => _dob = DateFormat('yyyy-MM-dd').format(d));
-              }),
-            ),
-            if (_dob != null) LinkText('  Clear', onTap: () => setState(() => _dob = null)),
-          ]),
+          child: Row(
+            children: [
+              Expanded(
+                child: Btn.small(
+                  _dob == null ? 'Not set' : DateFormat('d MMMM y').format(DateTime.parse(_dob!)),
+                  icon: 'cal',
+                  expand: true,
+                  onPressed: () async {
+                    final now = DateTime.now();
+                    final d = await showDatePicker(
+                      context: context,
+                      firstDate: DateTime(1900),
+                      lastDate: now,
+                      initialDate: _dob != null ? DateTime.parse(_dob!) : DateTime(now.year - 30),
+                    );
+                    if (d != null) setState(() => _dob = DateFormat('yyyy-MM-dd').format(d));
+                  },
+                ),
+              ),
+              if (_dob != null) LinkText('  Clear', onTap: () => setState(() => _dob = null)),
+            ],
+          ),
         ),
         SelectField<String?>(
-            label: 'Gender', optional: true, items: {null: 'Not set', ...genders}, value: _gender, onChanged: (v) => setState(() => _gender = v)),
+          label: 'Gender',
+          optional: true,
+          items: {null: 'Not set', ...genders},
+          value: _gender,
+          onChanged: (v) => setState(() => _gender = v),
+        ),
         const Divider(),
         const Gap(16),
-        Text.rich(TextSpan(text: 'Address', style: T.h3, children: [
-          TextSpan(text: ' (optional)', style: T.h3.copyWith(color: T.muted, fontWeight: FontWeight.w500)),
-        ])),
+        Text.rich(
+          TextSpan(
+            text: 'Address',
+            style: T.h3,
+            children: [
+              TextSpan(
+                text: ' (optional)',
+                style: T.h3.copyWith(color: T.muted, fontWeight: FontWeight.w500),
+              ),
+            ],
+          ),
+        ),
         const Gap(10),
-        Btn.small(_locating ? 'Finding you…' : 'Use my current location', icon: 'pin', onPressed: _locating ? null : _locate),
+        Btn.small(
+          _locating ? 'Finding you…' : 'Use my current location',
+          icon: 'pin',
+          onPressed: _locating ? null : _locate,
+        ),
         const Gap(6),
         Text("Your location is used once to fill the form and isn't saved.", style: T.small),
         const Gap(12),
-        if (_note != null)
-          _note!.error ? ErrorBox(_note!.text) : Notice(_note!.text),
+        if (_note != null) _note!.error ? ErrorBox(_note!.text) : Notice(_note!.text),
         SelectField<String>(
           key: ValueKey('country-$_country'),
           label: 'Country',
@@ -265,18 +323,22 @@ class _EditDetailsScreenState extends ConsumerState<EditDetailsScreen> {
         if (_localities.isNotEmpty)
           Padding(
             padding: const EdgeInsets.only(bottom: 14),
-            child: Wrap(spacing: 6, runSpacing: 6, children: [
-              for (final l in _localities)
-                ActionChip(
-                  label: Text(l, style: const TextStyle(fontSize: 12)),
-                  backgroundColor: T.surface2,
-                  side: BorderSide.none,
-                  onPressed: () => setState(() {
-                    _c['address_line2']!.text = l;
-                    _typed.add('address_line2');
-                  }),
-                ),
-            ]),
+            child: Wrap(
+              spacing: 6,
+              runSpacing: 6,
+              children: [
+                for (final l in _localities)
+                  ActionChip(
+                    label: Text(l, style: const TextStyle(fontSize: 12)),
+                    backgroundColor: T.surface2,
+                    side: BorderSide.none,
+                    onPressed: () => setState(() {
+                      _c['address_line2']!.text = l;
+                      _typed.add('address_line2');
+                    }),
+                  ),
+              ],
+            ),
           ),
         _f('landmark', 'Landmark', optional: true, max: 100, hint: 'Near City Hospital'),
         _f('city', 'Town / city', max: 100, autofill: const [AutofillHints.addressCity]),
@@ -293,7 +355,11 @@ class _EditDetailsScreenState extends ConsumerState<EditDetailsScreen> {
           )
         else
           _f('state', 'State / province / region', max: 100),
-        if (_osm) Padding(padding: const EdgeInsets.only(bottom: 12), child: Text('Location data © OpenStreetMap contributors', style: T.small)),
+        if (_osm)
+          Padding(
+            padding: const EdgeInsets.only(bottom: 12),
+            child: Text('Location data © OpenStreetMap contributors', style: T.small),
+          ),
         const Divider(),
         const Gap(16),
         Text('Emergency contact', style: T.h3),
