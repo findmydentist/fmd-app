@@ -85,6 +85,24 @@ class HomeScreen extends ConsumerWidget {
           )
         else
           _dentistCard(context, dp),
+        if (Config.demo && me.raw['account_kind'] == 'student') ...[
+          const Gap(12),
+          _Card(
+            icon: 'spark',
+            title: 'FMD Scholar',
+            body: 'Notes, flashcards, quizzes and viva practice by topic.',
+            actions: [Btn.small('Open FMD Scholar', kind: BtnKind.primary, onPressed: () => context.push('/scholar'))],
+          ),
+        ],
+        if (Config.demo && me.raw['account_kind'] == 'company') ...[
+          const Gap(12),
+          _Card(
+            icon: 'brief',
+            title: (me.raw['company'] as Map?)?['name'] as String? ?? 'Your company',
+            body: 'Your company page, products for clinics, quote requests and jobs.',
+            actions: [Btn.small('Open company page', kind: BtnKind.primary, onPressed: () => context.push('/company'))],
+          ),
+        ],
         if (Config.demo) ...[
           const Gap(12),
           _Card(
@@ -101,6 +119,18 @@ class HomeScreen extends ConsumerWidget {
             title: 'Health records',
             body: 'Your X-rays, reports and prescriptions. Private unless you share them.',
             actions: [Btn.small('Open records', onPressed: () => context.go('/records'))],
+          ),
+        ],
+        if (Config.demo) ...[
+          const Gap(12),
+          _Card(
+            icon: 'brief',
+            title: 'FMD Jobs',
+            body: 'Careers in dentistry. Every listing is free.',
+            actions: [
+              Btn.small('Browse jobs', onPressed: () => context.push('/jobs')),
+              Btn.small('Membership', onPressed: () => context.push('/membership')),
+            ],
           ),
         ],
         if (ws > 0) ...[

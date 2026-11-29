@@ -4,7 +4,7 @@ import '../../models/json.dart';
 import '../../rules/rules.dart' as rules;
 
 /// Where the app keeps the demo's changes.
-const demoStateKey = 'fmd_demo_state_v2'; // bump when data/accounts.json changes shape or content
+const demoStateKey = 'fmd_demo_state_v3'; // bump when data/accounts.json changes shape or content
 
 /// Reads one file from data/ (the app uses rootBundle, tests read from disk).
 typedef DemoLoader = Future<String> Function(String path);
@@ -12,6 +12,8 @@ typedef DemoLoader = Future<String> Function(String path);
 /// The read-only demo data in data/ (see data/README.md).
 class DemoData {
   DemoData._(
+    this.business,
+    this.scholar,
     this.explore,
     this.recordSeed,
     this.clinicSeed,
@@ -26,6 +28,9 @@ class DemoData {
     this._languages,
     this._common,
   );
+
+  /// data/business.json and data/scholar.json: Phases 7 and 8.
+  final J business, scholar;
 
   /// data/explore.json: Phase 6 posts, moments, clips, topics and chats.
   final J explore;
@@ -52,6 +57,8 @@ class DemoData {
     final lang = await json('languages.json');
     Map<String, J> byKey(Object? m) => (m as Map).map((k, v) => MapEntry(k as String, v as J));
     return DemoData._(
+      await json('business.json'),
+      await json('scholar.json'),
       await json('explore.json'),
       await json('records.json'),
       await json('clinic.json'),

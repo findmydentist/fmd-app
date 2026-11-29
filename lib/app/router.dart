@@ -10,6 +10,11 @@ import '../features/auth/ui/auth_screens.dart';
 import '../features/booking/ui/appointments_screen.dart';
 import '../features/booking/ui/book_screen.dart';
 import '../features/clinic/ui/clinic_screens.dart';
+import '../features/business/clinic_money_screens.dart';
+import '../features/business/company_screen.dart';
+import '../features/business/jobs_screen.dart';
+import '../features/business/membership_screen.dart';
+import '../features/business/scholar_screens.dart';
 import '../features/chat/chat_screens.dart';
 import '../features/clinic_ops/ui/ops_screens.dart';
 import '../features/explore/ui/explore_screen.dart';
@@ -137,6 +142,14 @@ final routerProvider = Provider<GoRouter>((ref) {
       r('/clinic-shared', (_) => const ClinicSharedScreen()),
       r('/notifications', (_) => const NotificationsScreen()),
       r('/chats', (_) => const ChatsScreen()),
+      r('/jobs', (_) => const JobsScreen()),
+      r('/membership', (_) => const MembershipScreen()),
+      r('/scholar', (_) => const ScholarScreen()),
+      r('/scholar/:id', (s) => ScholarTopicScreen(s.pathParameters['id']!)),
+      r('/company', (_) => const CompanyScreen()),
+      r('/clinic-billing', (_) => const BillingScreen()),
+      r('/clinic-reports', (_) => const ReportsScreen()),
+      r('/suppliers', (_) => const SuppliersScreen()),
       r('/chat/:id', (s) => ChatScreen(s.pathParameters['id']!)),
       r('/clinic-patient/:id', (s) => PatientScreen(s.pathParameters['id']!)),
       r('/clinic/email', (_) => const ClinicEmailGate()),

@@ -11,8 +11,8 @@ its backend exists. Ask the backend team for the order; this is a suggestion.
 | 4 | Patient records and sharing (vault, access history) | Missing | 🟡 Demo only (apis-phase4.md) |
 | 5 | Notifications and push | Missing | 🟡 In-app only, demo (apis-phase5.md); no push yet |
 | 6 | Explore (posts, clips, Moments), chat, FMD AI assistant | Missing | 🟡 Demo only, scripted AI (apis-phase6.md) |
-| 7 | Jobs and consultations, billing, reports, memberships and payments | Missing | ⬜ Not started |
-| 8 | Dental students (FMD Scholar), dental companies | Missing | ⬜ Not started |
+| 7 | Jobs and consultations, billing, reports, memberships and payments | Missing | 🟡 Demo only, no real payments (apis-phase7-8.md) |
+| 8 | Dental students (FMD Scholar), dental companies | Missing | 🟡 Demo only (apis-phase7-8.md) |
 
 ✅ done · 🟡 screens work on demo data, waiting for the backend API · ⬜ not started
 
@@ -43,6 +43,16 @@ SMS/email/WhatsApp choices, reminders before visits.
 "Not medical advice", FMD AI with scripted replies behind the safety rules. Left: real API, a real model behind the
 same server-side rules, moderation (report/block), clinical review of the safety wording, the clinic's side of
 chats, other languages.
+
+**Phase 7** — FMD Jobs (browse, apply, post, applicants), plans and memberships with GST shown before paying
+(demo checkout, nothing charged, invoice number), Clinic OS billing (record a payment, collected today and this
+month) and reports (7 days of revenue, visits, no-shows; owners only). Left: real API, a payment gateway
+(Razorpay or similar) with webhooks and refunds, GST invoices checked by an accountant, consultations.
+
+**Phase 8** — FMD Scholar for students with the membership (notes, flashcards, quiz scored on the server, viva
+practice; questions from the website), dental company accounts (company page, products, quote requests from
+clinic owners under Suppliers, jobs). Left: real API, student ID and company checks by FMD Admin, Scholar's
+decks, research and AI help.
 
 ## Don't copy these from the full draft
 

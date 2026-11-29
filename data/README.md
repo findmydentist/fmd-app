@@ -28,11 +28,12 @@ Password for every account: `Demo@1234`. OTP for everything: `123456`.
 | 90000 00002 | Verified dentist, also a dentist at Smile Studio Dental |
 | 90000 00003 | Clinic owner (verified dentist) |
 | 90000 00004 | New dentist, not verified |
-| 90000 00005 | Patient with no email (Clinic OS asks for one) |
+| 90000 00005 | Dental student with FMD Scholar, no email (Clinic OS asks for one) |
 | 90000 00006 | Dentist under review |
 | 90000 00007 | Dentist asked for more information |
 | 90000 00008 | Dentist rejected |
 | 90000 00009 | Clinic receptionist (read-only Clinic OS) |
+| 90000 00010 | Dental company (Demo Dental Supplies) |
 
 Demo-only behaviour: a verification you submit moves to "Under review" after 20 s and is approved after 60 s
 (pull to refresh), standing in for FMD Admin.

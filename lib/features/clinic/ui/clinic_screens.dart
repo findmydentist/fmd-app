@@ -364,6 +364,19 @@ class ClinicHomeScreen extends ConsumerWidget {
         ),
         const Gap(18),
         if (Config.demo) TodaySection(k.id),
+        if (Config.demo) ...[
+          Wrap(
+            spacing: 8,
+            runSpacing: 8,
+            children: [
+              Btn.small('Billing', icon: 'rupee', onPressed: () => context.push('/clinic-billing')),
+              if (m.owner) Btn.small('Reports', icon: 'spark', onPressed: () => context.push('/clinic-reports')),
+              if (m.owner) Btn.small('Jobs', icon: 'brief', onPressed: () => context.push('/jobs')),
+              if (m.owner) Btn.small('Suppliers', icon: 'folder', onPressed: () => context.push('/suppliers')),
+            ],
+          ),
+          const Gap(12),
+        ],
         if (Config.demo && m.role != 'receptionist') ...[
           CardBox(
             onTap: () => context.push('/clinic-shared'),

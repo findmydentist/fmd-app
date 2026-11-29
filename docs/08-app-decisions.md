@@ -111,3 +111,11 @@ Where the demo is simpler than the backend, so check these against the real one:
   Records, and a dentist's My profile and Verification are reached from Home. API builds keep the Phase 1 tabs.
 - FMD AI is scripted (owner's choice). Photos are the website's CC0 / public-domain pictures; reels are FMD's own.
 - Added `video_player` for the clips.
+
+## Phases 7 and 8 (29 Nov 2026)
+
+- Jobs and Membership are reached from Home; Billing, Reports, Jobs and Suppliers from Clinic OS Today. No new
+  dock tabs.
+- Demo account 05 is now a dental student (FMD Scholar); 10 is a dental company. Scholar questions are copied
+  from the website's sample topics.
+- Checkout is a demo: it activates the membership and writes an invoice number, and charges nothing.

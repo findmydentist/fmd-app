@@ -15,6 +15,7 @@ import '../../rules/rules.dart' as rules;
 import 'assistant_script.dart';
 import 'demo_data.dart';
 
+part 'demo_business.dart';
 part 'demo_clinic_ops.dart';
 part 'demo_explore.dart';
 part 'demo_notifications.dart';
@@ -343,6 +344,10 @@ class DemoBackend implements HttpClientAdapter {
       'photo_url': a['photo'] == null ? null : '/api/v1/me/photo?v=${a['photo_v'] ?? a['photo']}',
       'mfa_method': a['mfa_enabled'] == true ? 'sms' : null,
       'mfa_methods': a['mfa_enabled'] == true ? ['sms'] : <String>[],
+      'account_kind': a['account_kind'] ?? (a['dentist_profile'] != null ? 'dentist' : 'patient'),
+      'membership': a['membership'],
+      'company': a['company'],
+      'student': a['student'],
       'dentist_profile': a['dentist_profile'] == null ? null : _dentistRead(a),
       'workspaces': [
         for (final c in _clinics)
@@ -1023,6 +1028,9 @@ class DemoBackend implements HttpClientAdapter {
     }
 
     if (seg.isNotEmpty && seg[0] == 'explore') return _exploreRoutes(m, seg.skip(1).toList(), b, q, o);
+    if (seg.isNotEmpty && seg[0] == 'jobs') return _jobRoutes(m, seg.skip(1).toList(), b, _auth(o));
+    if (seg.isNotEmpty && seg[0] == 'scholar') return _scholarRoutes(m, seg.skip(1).toList(), b, _auth(o));
+    if (seg.isNotEmpty && seg[0] == 'company') return _companyRoutes(m, seg.skip(1).toList(), b, _auth(o));
     if (seg.isNotEmpty && seg[0] == 'assistant') return _assistantRoutes(m, seg.skip(1).toList(), b, _auth(o));
 
     // Find a dentist (public)
@@ -1131,6 +1139,9 @@ class DemoBackend implements HttpClientAdapter {
         return _Res(201, _clinicRead(c));
       }
       final c = _clinic(seg[1]);
+      if (seg.length >= 3 && seg[2] == 'bills') return _billingRoutes(m, c, seg.skip(3).toList(), b, me);
+      if (seg.length == 3 && seg[2] == 'reports') return _reportRoutes(c, me);
+      if (seg.length >= 3 && seg[2] == 'suppliers') return _supplierRoutes(m, c, seg.skip(3).toList(), b, me);
       if (seg.length >= 3 && seg[2] == 'shared') return _sharedWithClinic(m, c, seg.skip(3).toList(), me);
       if (seg.length >= 3 && const ['today', 'appointments', 'patients', 'tasks'].contains(seg[2])) {
         return _opsRoutes(m, c, seg.skip(2).toList(), b, q, me);
@@ -1519,6 +1530,7 @@ class DemoBackend implements HttpClientAdapter {
       return _Res(200, _dentistRead(me));
     }
 
+    if (seg.length >= 2 && seg[1] == 'membership') return _membershipRoutes(m, seg.skip(2).toList(), b, me);
     if (seg.length >= 2 && seg[1] == 'chats') return _chatRoutes(m, seg.skip(2).toList(), b, me);
     if (seg.length >= 2 && seg[1] == 'notifications') return _notificationRoutes(m, seg.skip(2).toList(), b, me);
     if (seg.length >= 2 && seg[1] == 'records') return _recordRoutes(m, seg.skip(2).toList(), q, me, o);

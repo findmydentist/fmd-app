@@ -20,6 +20,7 @@ import 'package:fmd_app/features/booking/data/booking_repository.dart';
 import 'package:fmd_app/features/clinic/data/clinic_repository.dart';
 import 'package:fmd_app/features/clinic_ops/data/ops_repository.dart';
 import 'package:fmd_app/features/dentist_profile/data/dentist_profile_repository.dart';
+import 'package:fmd_app/features/business/business_repository.dart';
 import 'package:fmd_app/features/explore/data/explore_repository.dart';
 import 'package:fmd_app/features/find/data/find_repository.dart';
 import 'package:fmd_app/features/notifications/data/notifications_repository.dart';
@@ -560,6 +561,86 @@ void main() {
     await expectLater(dentist.read(apiProvider).get<J>('/me/chats/chat-smile'), says('Chat not found'));
     final ai = await repo.ask('my gums bleed', null);
     expect(objs(ai['messages']).last['role'], 'assistant');
+  });
+
+  test('phases 7 and 8: jobs, memberships, billing, reports, suppliers, Scholar', () async {
+    final backend = DemoBackend(data, await DemoDb.open(data), latency: Duration.zero);
+    Future<ProviderContainer> as(String mobile) async {
+      final c = await newApp(backend: backend);
+      await signIn(c, mobile);
+      return c;
+    }
+
+    expect(rupees(1281578), '₹12,81,578');
+    expect(rupees(649), '₹649');
+
+    // Plans: GST before paying; only the plan for your account.
+    final patient = await as('9000000001');
+    final plans = await patient.read(apiProvider).get<J>('/me/membership');
+    final dentistPlan = objs(plans['plans']).firstWhere((p) => p['id'] == 'dentist');
+    expect((dentistPlan['gst'], dentistPlan['total']), (99, 649));
+    await expectLater(
+      patient.read(businessRepoProvider).checkout('dentist'),
+      says("This plan isn't for your account."),
+    );
+
+    // Jobs: anyone browses; dentist roles only for verified dentists; posting only for owners and companies.
+    final jobs = await patient.read(apiProvider).get<J>('/jobs');
+    expect(jobs['can_post'], isFalse);
+    await expectLater(
+      patient.read(businessRepoProvider).apply('job-assoc', ''),
+      says('Dentist roles are for verified dentists.'),
+    );
+    await patient.read(businessRepoProvider).apply('job-assist', 'Keen to learn');
+    await expectLater(patient.read(businessRepoProvider).apply('job-assist', ''), says("You've already applied."));
+    await expectLater(
+      patient.read(businessRepoProvider).postJob({'title': 'x', 'kind': 'team'}),
+      says('Only clinic owners and dental companies can post jobs.'),
+    );
+    final dentist = await as('9000000002');
+    await dentist.read(businessRepoProvider).apply('job-assoc', '');
+    final owner = await as('9000000003');
+    final listings = objs((await owner.read(apiProvider).get<J>('/jobs'))['listings']);
+    expect(listings.firstWhere((j) => j['id'] == 'job-assoc')['applicant_count'], 2);
+
+    // Billing at the desk (any member), reports for owners only.
+    final reception = await as('9000000009');
+    final before = (await owner.read(apiProvider).get<J>('/clinics/smile-studio/bills'))['today'] as int;
+    await reception.read(businessRepoProvider).bill('smile-studio', {
+      'patient': 'Walk-in',
+      'mode': 'Cash',
+      'items': [
+        {'what': 'Consultation', 'amount': 500},
+      ],
+    });
+    expect((await owner.read(apiProvider).get<J>('/clinics/smile-studio/bills'))['today'], before + 500);
+    await expectLater(reception.read(apiProvider).get<J>('/clinics/smile-studio/reports'), throwsA(isA<ApiError>()));
+    final report = await owner.read(apiProvider).get<J>('/clinics/smile-studio/reports');
+    expect(objs(report['days']), hasLength(7));
+
+    // Suppliers: a quote request reaches the company, and its reply comes back.
+    await owner.read(businessRepoProvider).requestQuote('smile-studio', {
+      'company_id': 'demo-company',
+      'product_id': 'pr-gloves',
+      'quantity': 20,
+    });
+    final company = await as('9000000010');
+    final quotes = objs((await company.read(apiProvider).get<J>('/company'))['quotes']);
+    expect((quotes.single['clinic_name'], quotes.single['quantity']), ('Smile Studio Dental', 20));
+    await company
+        .read(businessRepoProvider)
+        .replyQuote(quotes.single['id'] as String, '₹400 a box, delivered tomorrow');
+    final back = objs((await owner.read(apiProvider).get<J>('/clinics/smile-studio/suppliers'))['quotes']);
+    expect(back.single['status'], 'answered');
+    await company.read(businessRepoProvider).postJob({'title': 'Sales trainee', 'kind': 'team'});
+    await expectLater(patient.read(apiProvider).get<J>('/company'), says('This is for dental company accounts.'));
+
+    // Scholar: students with the membership only; the quiz is scored on the server.
+    await expectLater(patient.read(apiProvider).get<J>('/scholar'), says('FMD Scholar is for dental students.'));
+    final student = await as('9000000005');
+    expect(objs((await student.read(apiProvider).get<J>('/scholar'))['topics']), hasLength(5));
+    final r = await student.read(businessRepoProvider).submitQuiz('pulpitis', [2, 0, 1, 2, 1]);
+    expect((r['score'], r['of']), (5, 5));
   });
 
   test('state persists between launches and sign-out ends the session', () async {
