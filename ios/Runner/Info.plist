@@ -6,8 +6,16 @@
 	<true/>
 	<key>CFBundleDevelopmentRegion</key>
 	<string>$(DEVELOPMENT_LANGUAGE)</string>
+	<key>NSCameraUsageDescription</key>
+	<string>FMD uses the camera to take your profile photo and photos of your registration and degree certificates.</string>
+	<key>NSPhotoLibraryUsageDescription</key>
+	<string>FMD lets you choose a profile photo or a certificate photo from your library.</string>
+	<key>NSLocationWhenInUseUsageDescription</key>
+	<string>Used once, when you tap “Use my current location”, to fill in your address. It isn't saved.</string>
+	<key>FlutterDeepLinkingEnabled</key>
+	<true/>
 	<key>CFBundleDisplayName</key>
-	<string>Fmd App</string>
+	<string>FMD</string>
 	<key>CFBundleExecutable</key>
 	<string>$(EXECUTABLE_NAME)</string>
 	<key>CFBundleIdentifier</key>
