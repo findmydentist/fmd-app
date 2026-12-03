@@ -1,0 +1,952 @@
+{
+ "password": "Demo@1234",
+ "otp": "123456",
+ "accounts": [
+  {
+   "id": "demo-patient",
+   "full_name": "Priya Sharma",
+   "phone": "+919000000001",
+   "email": "patient@demo.fmd.test",
+   "email_verified": true,
+   "mfa_enabled": false,
+   "password": "Demo@1234",
+   "date_of_birth": "1994-03-12",
+   "year_of_birth": 1994,
+   "gender": "female",
+   "address_line1": "Flat 4B, Shanti Apartments",
+   "address_line2": "12th Main, Indiranagar",
+   "landmark": null,
+   "city": "Bengaluru",
+   "state": "KA",
+   "postal_code": "560038",
+   "country": "IN",
+   "emergency_contact_name": "Rahul Sharma",
+   "emergency_contact_phone": "+919845012345",
+   "photo": null,
+   "created_at": "2026-01-15T10:00:00Z",
+   "dentist_profile": null,
+   "case": null
+  },
+  {
+   "id": "demo-dentist",
+   "full_name": "Dr. Karthik Iyer",
+   "phone": "+919000000002",
+   "email": "dentist@demo.fmd.test",
+   "email_verified": true,
+   "mfa_enabled": false,
+   "password": "Demo@1234",
+   "date_of_birth": null,
+   "year_of_birth": null,
+   "gender": "male",
+   "address_line1": null,
+   "address_line2": null,
+   "landmark": null,
+   "city": null,
+   "state": null,
+   "postal_code": null,
+   "country": "IN",
+   "emergency_contact_name": null,
+   "emergency_contact_phone": null,
+   "photo": "nikhil-joshi",
+   "created_at": "2026-01-15T10:00:00Z",
+   "dentist_profile": {
+    "public_id": "FMD-D-41002171",
+    "council": "KA",
+    "registration_no": "KSDC-A-12345",
+    "registration_year": 2012,
+    "full_name_on_certificate": null,
+    "renewal_valid_until": null,
+    "verification_status": "verified",
+    "verified_at": "2026-02-01T10:00:00Z",
+    "listed_at": "2026-02-01T10:00:00Z",
+    "degrees": [
+     {
+      "degree": "BDS",
+      "specialty": null,
+      "institute": "Government Dental College and Research Institute, Bengaluru",
+      "year": 2011
+     },
+     {
+      "degree": "MDS",
+      "specialty": "endodontics",
+      "institute": "M. S. Ramaiah Dental College, Bengaluru",
+      "year": 2015
+     }
+    ],
+    "specialties": [
+     "Conservative Dentistry & Endodontics"
+    ],
+    "about": "I focus on saving natural teeth: root canal treatment under the microscope, done gently and explained step by step. I see patients at Smile Studio Dental in Indiranagar.",
+    "about_hidden_reason": null,
+    "languages": [
+     "en",
+     "kn",
+     "ta",
+     "hi"
+    ],
+    "photo_hidden_reason": null,
+    "practice_areas": [
+     {
+      "id": "practice_area-1",
+      "kind": "practice_area",
+      "code": "root_canal",
+      "title": null,
+      "organisation": null,
+      "city": null,
+      "start_year": null,
+      "end_year": null,
+      "hidden_reason": null
+     },
+     {
+      "id": "practice_area-2",
+      "kind": "practice_area",
+      "code": "general",
+      "title": null,
+      "organisation": null,
+      "city": null,
+      "start_year": null,
+      "end_year": null,
+      "hidden_reason": null
+     }
+    ],
+    "treatments": [
+     {
+      "id": "treatment-1",
+      "kind": "treatment",
+      "code": "rct",
+      "title": null,
+      "organisation": null,
+      "city": null,
+      "start_year": null,
+      "end_year": null,
+      "hidden_reason": null
+     },
+     {
+      "id": "treatment-2",
+      "kind": "treatment",
+      "code": "consultation",
+      "title": null,
+      "organisation": null,
+      "city": null,
+      "start_year": null,
+      "end_year": null,
+      "hidden_reason": null
+     },
+     {
+      "id": "treatment-3",
+      "kind": "treatment",
+      "code": "filling_composite",
+      "title": null,
+      "organisation": null,
+      "city": null,
+      "start_year": null,
+      "end_year": null,
+      "hidden_reason": null
+     },
+     {
+      "id": "treatment-4",
+      "kind": "treatment",
+      "code": "crown_zirconia",
+      "title": null,
+      "organisation": null,
+      "city": null,
+      "start_year": null,
+      "end_year": null,
+      "hidden_reason": null
+     }
+    ],
+    "awards": [
+     {
+      "id": "award-1",
+      "kind": "award",
+      "code": null,
+      "title": "Best paper, IES national conference",
+      "organisation": "Indian Endodontic Society",
+      "city": null,
+      "start_year": 2017,
+      "end_year": null,
+      "hidden_reason": null
+     }
+    ],
+    "memberships": [
+     {
+      "id": "membership-1",
+      "kind": "membership",
+      "code": null,
+      "title": "Indian Endodontic Society",
+      "organisation": null,
+      "city": null,
+      "start_year": 2015,
+      "end_year": null,
+      "hidden_reason": null
+     }
+    ],
+    "experience": [
+     {
+      "id": "experience-1",
+      "kind": "experience",
+      "code": null,
+      "title": "Consultant endodontist",
+      "organisation": "Smile Studio Dental",
+      "city": "Bengaluru",
+      "start_year": 2019,
+      "end_year": null,
+      "hidden_reason": null
+     },
+     {
+      "id": "experience-2",
+      "kind": "experience",
+      "code": null,
+      "title": "Assistant professor",
+      "organisation": "M. S. Ramaiah Dental College",
+      "city": "Bengaluru",
+      "start_year": 2015,
+      "end_year": 2019,
+      "hidden_reason": null
+     }
+    ],
+    "suspended_reason": null,
+    "verified_registration_year": 2012
+   },
+   "case": {
+    "id": "case-karthik",
+    "status": "approved",
+    "council": "KA",
+    "registration_no": "KSDC-A-12345",
+    "registration_year": 2012,
+    "registration_type": "permanent",
+    "registration_valid_until": null,
+    "hpr_id": null,
+    "dci_id": null,
+    "name_differs": false,
+    "name_on_documents": null,
+    "submitted_at": "2026-01-28T10:00:00Z",
+    "decided_at": "2026-02-01T10:00:00Z",
+    "decision_code": null,
+    "decision_note": null,
+    "qualifications": [
+     {
+      "id": "q-k1",
+      "degree": "BDS",
+      "specialty": null,
+      "university": "Government Dental College and Research Institute, Bengaluru",
+      "year": 2011,
+      "verified": true,
+      "carried_over": false
+     },
+     {
+      "id": "q-k2",
+      "degree": "MDS",
+      "specialty": "endodontics",
+      "university": "M. S. Ramaiah Dental College, Bengaluru",
+      "year": 2015,
+      "verified": true,
+      "carried_over": false
+     }
+    ],
+    "documents": [
+     {
+      "id": "d-k1",
+      "kind": "registration_certificate",
+      "qualification_id": null,
+      "filename": "registration.jpg",
+      "content_type": "image/jpeg",
+      "size_bytes": 482113,
+      "created_at": "2026-11-20T09:00:00Z"
+     },
+     {
+      "id": "d-k2",
+      "kind": "degree_certificate",
+      "qualification_id": "q-k1",
+      "filename": "bds.jpg",
+      "content_type": "image/jpeg",
+      "size_bytes": 482113,
+      "created_at": "2026-11-20T09:00:00Z"
+     },
+     {
+      "id": "d-k3",
+      "kind": "degree_certificate",
+      "qualification_id": "q-k2",
+      "filename": "mds.jpg",
+      "content_type": "image/jpeg",
+      "size_bytes": 482113,
+      "created_at": "2026-11-20T09:00:00Z"
+     }
+    ],
+    "checks": []
+   },
+   "membership": {
+    "plan": "dentist",
+    "until": "2027-06-30"
+   }
+  },
+  {
+   "id": "demo-owner",
+   "full_name": "Dr. Ananya Rao",
+   "phone": "+919000000003",
+   "email": "owner@demo.fmd.test",
+   "email_verified": true,
+   "mfa_enabled": false,
+   "password": "Demo@1234",
+   "date_of_birth": null,
+   "year_of_birth": null,
+   "gender": "female",
+   "address_line1": null,
+   "address_line2": null,
+   "landmark": null,
+   "city": null,
+   "state": null,
+   "postal_code": null,
+   "country": "IN",
+   "emergency_contact_name": null,
+   "emergency_contact_phone": null,
+   "photo": "ananya-gupta",
+   "created_at": "2026-01-15T10:00:00Z",
+   "dentist_profile": {
+    "public_id": "FMD-D-52088433",
+    "council": "KA",
+    "registration_no": "KSDC-A-67890",
+    "registration_year": 2009,
+    "full_name_on_certificate": null,
+    "renewal_valid_until": null,
+    "verification_status": "verified",
+    "verified_at": "2026-02-01T10:00:00Z",
+    "listed_at": "2026-02-01T10:00:00Z",
+    "degrees": [
+     {
+      "degree": "BDS",
+      "specialty": null,
+      "institute": "Bapuji Dental College and Hospital, Davangere",
+      "year": 2008
+     },
+     {
+      "degree": "MDS",
+      "specialty": "prosthodontics",
+      "institute": "Bapuji Dental College and Hospital, Davangere",
+      "year": 2012
+     }
+    ],
+    "specialties": [
+     "Prosthodontics and Crown & Bridge"
+    ],
+    "about": null,
+    "about_hidden_reason": null,
+    "languages": [
+     "en",
+     "kn",
+     "te"
+    ],
+    "photo_hidden_reason": null,
+    "practice_areas": [
+     {
+      "id": "practice_area-1",
+      "kind": "practice_area",
+      "code": "implants",
+      "title": null,
+      "organisation": null,
+      "city": null,
+      "start_year": null,
+      "end_year": null,
+      "hidden_reason": null
+     },
+     {
+      "id": "practice_area-2",
+      "kind": "practice_area",
+      "code": "cosmetic",
+      "title": null,
+      "organisation": null,
+      "city": null,
+      "start_year": null,
+      "end_year": null,
+      "hidden_reason": null
+     }
+    ],
+    "treatments": [
+     {
+      "id": "treatment-1",
+      "kind": "treatment",
+      "code": "implant_single",
+      "title": null,
+      "organisation": null,
+      "city": null,
+      "start_year": null,
+      "end_year": null,
+      "hidden_reason": null
+     },
+     {
+      "id": "treatment-2",
+      "kind": "treatment",
+      "code": "crown_zirconia",
+      "title": null,
+      "organisation": null,
+      "city": null,
+      "start_year": null,
+      "end_year": null,
+      "hidden_reason": null
+     },
+     {
+      "id": "treatment-3",
+      "kind": "treatment",
+      "code": "denture_complete",
+      "title": null,
+      "organisation": null,
+      "city": null,
+      "start_year": null,
+      "end_year": null,
+      "hidden_reason": null
+     }
+    ],
+    "awards": [],
+    "memberships": [],
+    "experience": [],
+    "suspended_reason": null,
+    "verified_registration_year": 2009
+   },
+   "case": {
+    "id": "case-ananya",
+    "status": "approved",
+    "council": "KA",
+    "registration_no": "KSDC-A-67890",
+    "registration_year": 2009,
+    "registration_type": "permanent",
+    "registration_valid_until": null,
+    "hpr_id": null,
+    "dci_id": null,
+    "name_differs": false,
+    "name_on_documents": null,
+    "submitted_at": "2026-01-20T10:00:00Z",
+    "decided_at": "2026-01-23T10:00:00Z",
+    "decision_code": null,
+    "decision_note": null,
+    "qualifications": [
+     {
+      "id": "q-a1",
+      "degree": "BDS",
+      "specialty": null,
+      "university": "Bapuji Dental College and Hospital, Davangere",
+      "year": 2008,
+      "verified": true,
+      "carried_over": false
+     },
+     {
+      "id": "q-a2",
+      "degree": "MDS",
+      "specialty": "prosthodontics",
+      "university": "Bapuji Dental College and Hospital, Davangere",
+      "year": 2012,
+      "verified": true,
+      "carried_over": false
+     }
+    ],
+    "documents": [
+     {
+      "id": "d-a1",
+      "kind": "registration_certificate",
+      "qualification_id": null,
+      "filename": "registration.jpg",
+      "content_type": "image/jpeg",
+      "size_bytes": 482113,
+      "created_at": "2026-11-20T09:00:00Z"
+     }
+    ],
+    "checks": []
+   },
+   "membership": {
+    "plan": "dentist",
+    "until": "2027-06-30"
+   }
+  },
+  {
+   "id": "demo-new-dentist",
+   "full_name": "Dr. Meera Nair",
+   "phone": "+919000000004",
+   "email": "newdentist@demo.fmd.test",
+   "email_verified": true,
+   "mfa_enabled": false,
+   "password": "Demo@1234",
+   "date_of_birth": null,
+   "year_of_birth": null,
+   "gender": null,
+   "address_line1": null,
+   "address_line2": null,
+   "landmark": null,
+   "city": null,
+   "state": null,
+   "postal_code": null,
+   "country": "IN",
+   "emergency_contact_name": null,
+   "emergency_contact_phone": null,
+   "photo": "ananya-gupta",
+   "created_at": "2026-11-10T09:00:00Z",
+   "dentist_profile": {
+    "public_id": "FMD-D-63014928",
+    "council": null,
+    "registration_no": null,
+    "registration_year": null,
+    "full_name_on_certificate": null,
+    "renewal_valid_until": null,
+    "verification_status": "unverified",
+    "verified_at": null,
+    "listed_at": null,
+    "degrees": [],
+    "specialties": [],
+    "about": null,
+    "about_hidden_reason": null,
+    "languages": [],
+    "photo_hidden_reason": null,
+    "practice_areas": [],
+    "treatments": [],
+    "awards": [],
+    "memberships": [],
+    "experience": [],
+    "suspended_reason": null,
+    "verified_registration_year": null
+   },
+   "case": {
+    "id": "case-meera",
+    "status": "draft",
+    "council": null,
+    "registration_no": null,
+    "registration_year": null,
+    "registration_type": "permanent",
+    "registration_valid_until": null,
+    "hpr_id": null,
+    "dci_id": null,
+    "name_differs": false,
+    "name_on_documents": null,
+    "submitted_at": null,
+    "decided_at": null,
+    "decision_code": null,
+    "decision_note": null,
+    "qualifications": [],
+    "documents": [],
+    "checks": []
+   }
+  },
+  {
+   "id": "demo-student",
+   "full_name": "Rhea Kapoor",
+   "phone": "+919000000005",
+   "email": null,
+   "email_verified": false,
+   "mfa_enabled": false,
+   "password": "Demo@1234",
+   "date_of_birth": null,
+   "year_of_birth": null,
+   "gender": null,
+   "address_line1": null,
+   "address_line2": null,
+   "landmark": null,
+   "city": null,
+   "state": null,
+   "postal_code": null,
+   "country": "IN",
+   "emergency_contact_name": null,
+   "emergency_contact_phone": null,
+   "photo": null,
+   "created_at": "2026-01-15T10:00:00Z",
+   "dentist_profile": null,
+   "case": null,
+   "account_kind": "student",
+   "student": {
+    "college": "Manipal College of Dental Sciences",
+    "year": "Final year BDS"
+   },
+   "membership": {
+    "plan": "student",
+    "until": "2027-11-29"
+   }
+  },
+  {
+   "id": "demo-review",
+   "full_name": "Dr. Kavya Reddy",
+   "phone": "+919000000006",
+   "email": "review@demo.fmd.test",
+   "email_verified": true,
+   "mfa_enabled": false,
+   "password": "Demo@1234",
+   "date_of_birth": null,
+   "year_of_birth": null,
+   "gender": null,
+   "address_line1": null,
+   "address_line2": null,
+   "landmark": null,
+   "city": null,
+   "state": null,
+   "postal_code": null,
+   "country": "IN",
+   "emergency_contact_name": null,
+   "emergency_contact_phone": null,
+   "photo": "deepa-krishnan",
+   "created_at": "2026-01-15T10:00:00Z",
+   "dentist_profile": {
+    "public_id": "FMD-D-74022880",
+    "council": "TS",
+    "registration_no": "TSDC-4471",
+    "registration_year": 2016,
+    "full_name_on_certificate": null,
+    "renewal_valid_until": null,
+    "verification_status": "pending",
+    "verified_at": null,
+    "listed_at": null,
+    "degrees": [],
+    "specialties": [],
+    "about": null,
+    "about_hidden_reason": null,
+    "languages": [],
+    "photo_hidden_reason": null,
+    "practice_areas": [],
+    "treatments": [],
+    "awards": [],
+    "memberships": [],
+    "experience": [],
+    "suspended_reason": null,
+    "verified_registration_year": null
+   },
+   "case": {
+    "id": "case-kavya",
+    "status": "in_review",
+    "council": "TS",
+    "registration_no": "TSDC-4471",
+    "registration_year": 2016,
+    "registration_type": "permanent",
+    "registration_valid_until": null,
+    "hpr_id": null,
+    "dci_id": null,
+    "name_differs": false,
+    "name_on_documents": null,
+    "submitted_at": "2026-11-27T11:30:00Z",
+    "decided_at": null,
+    "decision_code": null,
+    "decision_note": null,
+    "qualifications": [
+     {
+      "id": "q-v1",
+      "degree": "BDS",
+      "specialty": null,
+      "university": "Panineeya Institute of Dental Sciences, Hyderabad",
+      "year": 2015,
+      "verified": false,
+      "carried_over": false
+     }
+    ],
+    "documents": [
+     {
+      "id": "d-v1",
+      "kind": "registration_certificate",
+      "qualification_id": null,
+      "filename": "registration.pdf",
+      "content_type": "image/jpeg",
+      "size_bytes": 482113,
+      "created_at": "2026-11-20T09:00:00Z"
+     },
+     {
+      "id": "d-v2",
+      "kind": "degree_certificate",
+      "qualification_id": "q-v1",
+      "filename": "bds.jpg",
+      "content_type": "image/jpeg",
+      "size_bytes": 482113,
+      "created_at": "2026-11-20T09:00:00Z"
+     }
+    ],
+    "checks": []
+   }
+  },
+  {
+   "id": "demo-needs-info",
+   "full_name": "Dr. Farah Khan",
+   "phone": "+919000000007",
+   "email": "needsinfo@demo.fmd.test",
+   "email_verified": true,
+   "mfa_enabled": false,
+   "password": "Demo@1234",
+   "date_of_birth": null,
+   "year_of_birth": null,
+   "gender": null,
+   "address_line1": null,
+   "address_line2": null,
+   "landmark": null,
+   "city": null,
+   "state": null,
+   "postal_code": null,
+   "country": "IN",
+   "emergency_contact_name": null,
+   "emergency_contact_phone": null,
+   "photo": "farah-khan",
+   "created_at": "2026-01-15T10:00:00Z",
+   "dentist_profile": {
+    "public_id": "FMD-D-85031270",
+    "council": "MH",
+    "registration_no": "MSDC-A-20931",
+    "registration_year": 2014,
+    "full_name_on_certificate": null,
+    "renewal_valid_until": null,
+    "verification_status": "pending",
+    "verified_at": null,
+    "listed_at": null,
+    "degrees": [],
+    "specialties": [],
+    "about": null,
+    "about_hidden_reason": null,
+    "languages": [],
+    "photo_hidden_reason": null,
+    "practice_areas": [],
+    "treatments": [],
+    "awards": [],
+    "memberships": [],
+    "experience": [],
+    "suspended_reason": null,
+    "verified_registration_year": null
+   },
+   "case": {
+    "id": "case-farah",
+    "status": "needs_info",
+    "council": "MH",
+    "registration_no": "MSDC-A-20931",
+    "registration_year": 2014,
+    "registration_type": "permanent",
+    "registration_valid_until": null,
+    "hpr_id": null,
+    "dci_id": null,
+    "name_differs": false,
+    "name_on_documents": null,
+    "submitted_at": "2026-11-20T10:00:00Z",
+    "decided_at": "2026-11-22T10:00:00Z",
+    "decision_code": null,
+    "decision_note": "Your registration certificate photo is cut off at the bottom. Upload a photo of the whole certificate.",
+    "qualifications": [
+     {
+      "id": "q-f1",
+      "degree": "BDS",
+      "specialty": null,
+      "university": "Government Dental College and Hospital, Mumbai",
+      "year": 2013,
+      "verified": false,
+      "carried_over": false
+     }
+    ],
+    "documents": [
+     {
+      "id": "d-f1",
+      "kind": "registration_certificate",
+      "qualification_id": null,
+      "filename": "registration.jpg",
+      "content_type": "image/jpeg",
+      "size_bytes": 482113,
+      "created_at": "2026-11-20T09:00:00Z"
+     },
+     {
+      "id": "d-f2",
+      "kind": "degree_certificate",
+      "qualification_id": "q-f1",
+      "filename": "bds.jpg",
+      "content_type": "image/jpeg",
+      "size_bytes": 482113,
+      "created_at": "2026-11-20T09:00:00Z"
+     }
+    ],
+    "checks": []
+   }
+  },
+  {
+   "id": "demo-rejected",
+   "full_name": "Dr. Rohan Mehta",
+   "phone": "+919000000008",
+   "email": "rejected@demo.fmd.test",
+   "email_verified": true,
+   "mfa_enabled": false,
+   "password": "Demo@1234",
+   "date_of_birth": null,
+   "year_of_birth": null,
+   "gender": null,
+   "address_line1": null,
+   "address_line2": null,
+   "landmark": null,
+   "city": null,
+   "state": null,
+   "postal_code": null,
+   "country": "IN",
+   "emergency_contact_name": null,
+   "emergency_contact_phone": null,
+   "photo": "dr-2",
+   "created_at": "2026-01-15T10:00:00Z",
+   "dentist_profile": {
+    "public_id": "FMD-D-96003859",
+    "council": "GJ",
+    "registration_no": "GDC-15520",
+    "registration_year": 2017,
+    "full_name_on_certificate": null,
+    "renewal_valid_until": null,
+    "verification_status": "rejected",
+    "verified_at": null,
+    "listed_at": null,
+    "degrees": [],
+    "specialties": [],
+    "about": null,
+    "about_hidden_reason": null,
+    "languages": [],
+    "photo_hidden_reason": null,
+    "practice_areas": [],
+    "treatments": [],
+    "awards": [],
+    "memberships": [],
+    "experience": [],
+    "suspended_reason": null,
+    "verified_registration_year": null
+   },
+   "case": {
+    "id": "case-rohan",
+    "status": "rejected",
+    "council": "GJ",
+    "registration_no": "GDC-15520",
+    "registration_year": 2017,
+    "registration_type": "permanent",
+    "registration_valid_until": null,
+    "hpr_id": null,
+    "dci_id": null,
+    "name_differs": false,
+    "name_on_documents": null,
+    "submitted_at": "2026-11-10T10:00:00Z",
+    "decided_at": "2026-11-14T10:00:00Z",
+    "decision_code": "registration_not_found",
+    "decision_note": "We couldn't find this registration on the council's register.",
+    "qualifications": [
+     {
+      "id": "q-r1",
+      "degree": "BDS",
+      "specialty": null,
+      "university": "Government Dental College and Hospital, Ahmedabad",
+      "year": 2016,
+      "verified": false,
+      "carried_over": false
+     }
+    ],
+    "documents": [
+     {
+      "id": "d-r1",
+      "kind": "registration_certificate",
+      "qualification_id": null,
+      "filename": "registration.jpg",
+      "content_type": "image/jpeg",
+      "size_bytes": 482113,
+      "created_at": "2026-11-20T09:00:00Z"
+     },
+     {
+      "id": "d-r2",
+      "kind": "degree_certificate",
+      "qualification_id": "q-r1",
+      "filename": "bds.jpg",
+      "content_type": "image/jpeg",
+      "size_bytes": 482113,
+      "created_at": "2026-11-20T09:00:00Z"
+     }
+    ],
+    "checks": []
+   }
+  },
+  {
+   "id": "demo-reception",
+   "full_name": "Kavitha Shetty",
+   "phone": "+919000000009",
+   "email": "frontdesk@demo.fmd.test",
+   "email_verified": true,
+   "mfa_enabled": false,
+   "password": "Demo@1234",
+   "date_of_birth": null,
+   "year_of_birth": null,
+   "gender": null,
+   "address_line1": null,
+   "address_line2": null,
+   "landmark": null,
+   "city": null,
+   "state": null,
+   "postal_code": null,
+   "country": "IN",
+   "emergency_contact_name": null,
+   "emergency_contact_phone": null,
+   "photo": null,
+   "created_at": "2026-01-15T10:00:00Z",
+   "dentist_profile": null,
+   "case": null
+  },
+  {
+   "id": "demo-company",
+   "full_name": "Nisha Rao",
+   "phone": "+919000000010",
+   "email": "company@demo.fmd.test",
+   "email_verified": true,
+   "mfa_enabled": false,
+   "password": "Demo@1234",
+   "date_of_birth": null,
+   "year_of_birth": null,
+   "gender": null,
+   "address_line1": null,
+   "address_line2": null,
+   "landmark": null,
+   "city": null,
+   "state": null,
+   "postal_code": null,
+   "country": "IN",
+   "emergency_contact_name": null,
+   "emergency_contact_phone": null,
+   "photo": null,
+   "created_at": "2026-01-15T10:00:00Z",
+   "dentist_profile": null,
+   "case": null,
+   "account_kind": "company",
+   "company": {
+    "name": "Demo Dental Supplies",
+    "city": "Bengaluru",
+    "about": "Consumables, instruments and sterilisation supplies for clinics across Karnataka. Next-day delivery in Bengaluru."
+   },
+   "membership": {
+    "plan": "company",
+    "until": "2027-03-31"
+   }
+  }
+ ],
+ "clinics": [
+  {
+   "id": "smile-studio",
+   "name": "Smile Studio Dental",
+   "city": "Bengaluru",
+   "phone": "+918041235678",
+   "email": "hello@smilestudio.demo",
+   "gstin": null,
+   "timezone": "Asia/Kolkata",
+   "status": "active",
+   "created_at": "2026-01-25T10:00:00Z",
+   "members": [
+    {
+     "user_id": "demo-owner",
+     "role": "owner",
+     "status": "active",
+     "created_at": "2026-01-25T10:00:00Z"
+    },
+    {
+     "user_id": "demo-dentist",
+     "role": "dentist",
+     "status": "active",
+     "created_at": "2026-01-26T10:00:00Z"
+    },
+    {
+     "user_id": "demo-reception",
+     "role": "receptionist",
+     "status": "active",
+     "created_at": "2026-01-27T10:00:00Z"
+    }
+   ],
+   "invitations": [
+    {
+     "id": "inv-1",
+     "token": "demo-invite-smile-studio",
+     "email": "neha.kulkarni@example.com",
+     "role": "dentist",
+     "expires_at": "2026-12-05T10:00:00Z",
+     "created_at": "2026-11-28T10:00:00Z"
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,235 @@
+{
+ "plans": [
+  {
+   "id": "patient",
+   "name": "Patient",
+   "yearly": 0,
+   "features": [
+    "FMD AI",
+    "Find and book dentists",
+    "Records vault",
+    "Explore and chats"
+   ],
+   "note": "No payment needed"
+  },
+  {
+   "id": "dentist",
+   "name": "Dentist",
+   "yearly": 550,
+   "features": [
+    "Verified public profile",
+    "Posts in Explore",
+    "Post and apply for jobs",
+    "Everything patients get"
+   ],
+   "note": "One profile per registration"
+  },
+  {
+   "id": "student",
+   "name": "Dental student",
+   "yearly": 400,
+   "features": [
+    "FMD Scholar included",
+    "Quizzes, flashcards and viva practice",
+    "Apply for internships",
+    "Everything patients get"
+   ],
+   "note": "Student ID checked by FMD"
+  },
+  {
+   "id": "company",
+   "name": "Dental company",
+   "yearly": 2000,
+   "features": [
+    "Company page",
+    "Products for clinics",
+    "Post jobs",
+    "Quote requests from clinics"
+   ],
+   "note": "Company checked by FMD first"
+  }
+ ],
+ "jobs": [
+  {
+   "id": "job-assoc",
+   "by": "smile-studio",
+   "by_name": "Smile Studio Dental",
+   "kind": "dentist",
+   "title": "Associate dentist",
+   "city": "Bengaluru · Indiranagar",
+   "type": "Full time",
+   "pay": "₹60,000 – ₹90,000 a month",
+   "about": "General dentistry and root canals, 5 days a week. Mentoring from our endodontist.",
+   "days_ago": 1,
+   "applicants": [
+    {
+     "name": "Dr. Arjun Desai",
+     "note": "4 years in general practice."
+    }
+   ]
+  },
+  {
+   "id": "job-locum",
+   "by": "smile-studio",
+   "by_name": "Smile Studio Dental",
+   "kind": "dentist",
+   "title": "Visiting implantologist",
+   "city": "Bengaluru · Indiranagar",
+   "type": "Visiting, 2 days a month",
+   "pay": "Per case",
+   "about": "Placement of single implants, planned with our team.",
+   "days_ago": 5,
+   "applicants": []
+  },
+  {
+   "id": "job-assist",
+   "by": "smile-studio",
+   "by_name": "Smile Studio Dental",
+   "kind": "team",
+   "title": "Chairside assistant",
+   "city": "Bengaluru · Indiranagar",
+   "type": "Full time",
+   "pay": "₹18,000 – ₹24,000 a month",
+   "about": "Four-handed dentistry, sterilisation and patient care.",
+   "days_ago": 2,
+   "applicants": [
+    {
+     "name": "Kiran S",
+     "note": "Diploma in dental mechanics."
+    }
+   ]
+  },
+  {
+   "id": "job-intern",
+   "by": "demo-company",
+   "by_name": "Demo Dental Supplies",
+   "kind": "team",
+   "title": "Clinical product trainee",
+   "city": "Bengaluru",
+   "type": "Internship, 3 months",
+   "pay": "₹15,000 a month",
+   "about": "Train clinic teams on sterilisation equipment. Final-year BDS students welcome.",
+   "days_ago": 3,
+   "applicants": []
+  }
+ ],
+ "products": [
+  {
+   "id": "pr-gloves",
+   "name": "Nitrile gloves, medium (box of 100)",
+   "price": "₹420",
+   "unit": "box"
+  },
+  {
+   "id": "pr-pouch",
+   "name": "Self-sealing sterilisation pouches (200)",
+   "price": "₹650",
+   "unit": "pack"
+  },
+  {
+   "id": "pr-composite",
+   "name": "Universal composite kit, 4 shades",
+   "price": "₹3,900",
+   "unit": "kit"
+  },
+  {
+   "id": "pr-autoclave",
+   "name": "Class B autoclave, 18 L",
+   "price": "Ask for a quote",
+   "unit": "unit"
+  }
+ ],
+ "fees": {
+  "Consultation": 500,
+  "Check-up": 500,
+  "Scaling & polishing": 1800,
+  "Filling": 2500,
+  "Root canal visit": 6500,
+  "Crown": 9000,
+  "Extraction": 3500,
+  "X-ray": 400
+ },
+ "bills": [
+  {
+   "patient": "Rohan Gupta",
+   "items": [
+    [
+     "Scaling & polishing",
+     1800
+    ]
+   ],
+   "mode": "UPI",
+   "days_ago": 0
+  },
+  {
+   "patient": "Divya Pillai",
+   "items": [
+    [
+     "Check-up",
+     500
+    ],
+    [
+     "X-ray",
+     400
+    ]
+   ],
+   "mode": "Card",
+   "days_ago": 0
+  },
+  {
+   "patient": "Arjun Mehta",
+   "items": [
+    [
+     "Root canal visit",
+     6500
+    ]
+   ],
+   "mode": "UPI",
+   "days_ago": 1
+  },
+  {
+   "patient": "Lakshmi Narayan",
+   "items": [
+    [
+     "Crown",
+     9000
+    ]
+   ],
+   "mode": "Card",
+   "days_ago": 2
+  },
+  {
+   "patient": "Vikram Patel",
+   "items": [
+    [
+     "Consultation",
+     500
+    ]
+   ],
+   "mode": "Cash",
+   "days_ago": 3
+  },
+  {
+   "patient": "Priya Sharma",
+   "items": [
+    [
+     "Scaling & polishing",
+     1800
+    ]
+   ],
+   "mode": "UPI",
+   "days_ago": 5
+  },
+  {
+   "patient": "Ravi Nair",
+   "items": [
+    [
+     "Crown",
+     9000
+    ]
+   ],
+   "mode": "UPI",
+   "days_ago": 6
+  }
+ ]
+}

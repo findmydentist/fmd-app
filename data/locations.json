@@ -1,0 +1,625 @@
+{
+ "FMD-D-11434160": {
+  "name": "Calm Tooth Dental Studio",
+  "area": "HSR Layout",
+  "address": "No. 377/8, 14th Cross, Sector 6",
+  "pincode": "560102",
+  "city": "Bengaluru"
+ },
+ "FMD-D-12728949": {
+  "name": "Tiny Teeth Children's Dental",
+  "area": "Indiranagar",
+  "address": "No. 91/9, 100 Feet Road, HAL 2nd Stage",
+  "pincode": "560038",
+  "city": "Bengaluru"
+ },
+ "FMD-D-14747285": {
+  "name": "Aligned Orthodontics",
+  "area": "Koramangala",
+  "address": "No. 41A, 5th Cross, 6th Block",
+  "pincode": "560034",
+  "city": "Bengaluru"
+ },
+ "FMD-D-14749260": {
+  "name": "Smile Atelier",
+  "area": "Indiranagar",
+  "address": "No. 107/7, CMH Road, 1st Stage",
+  "pincode": "560038",
+  "city": "Bengaluru"
+ },
+ "FMD-D-15529000": {
+  "name": "Endo Care Sadashivanagar",
+  "area": "Sadashivanagar",
+  "address": "No. 221, Palace Cross Road",
+  "pincode": "560080",
+  "city": "Bengaluru"
+ },
+ "FMD-D-15562607": {
+  "name": "Ivory Peak Implant Studio",
+  "area": "Whitefield",
+  "address": "No. 122/5, ITPL Main Road",
+  "pincode": "560066",
+  "city": "Bengaluru"
+ },
+ "FMD-D-16682362": {
+  "name": "Murali Dental Clinic",
+  "area": "HRBR Layout",
+  "address": "No. 332, 5th Cross, 2nd Block",
+  "pincode": "560043",
+  "city": "Bengaluru"
+ },
+ "FMD-D-17427258": {
+  "name": "Yelahanka Dental Point",
+  "area": "Yelahanka",
+  "address": "No. 79A, Old Town Main Road",
+  "pincode": "560064",
+  "city": "Bengaluru"
+ },
+ "FMD-D-17510908": {
+  "name": "Hebbal Dental Care",
+  "area": "Hebbal",
+  "address": "No. 356, 1st Main, Kempapura",
+  "pincode": "560024",
+  "city": "Bengaluru"
+ },
+ "FMD-D-18380192": {
+  "name": "Smile Arc Dental Studio",
+  "area": "Indiranagar",
+  "address": "No. 50C, 12th Main, HAL 2nd Stage",
+  "pincode": "560038",
+  "city": "Bengaluru"
+ },
+ "FMD-D-23384341": {
+  "name": "Noor Dental Clinic",
+  "area": "Banaswadi",
+  "address": "No. 246/7, Banaswadi Main Road",
+  "pincode": "560043",
+  "city": "Bengaluru"
+ },
+ "FMD-D-24061953": {
+  "name": "Block Four Dental Lounge",
+  "area": "Koramangala",
+  "address": "No. 311/7, 1st Main, 1st Block",
+  "pincode": "560034",
+  "city": "Bengaluru"
+ },
+ "FMD-D-24066527": {
+  "name": "Sprout Kids Dental & Braces",
+  "area": "Sarjapur Road",
+  "address": "No. 350/8, Kasavanahalli Main Road",
+  "pincode": "560035",
+  "city": "Bengaluru"
+ },
+ "FMD-D-25059791": {
+  "name": "Pulp & Crown Dental",
+  "area": "BTM Layout",
+  "address": "No. 20B, 16th Main, 2nd Stage",
+  "pincode": "560076",
+  "city": "Bengaluru"
+ },
+ "FMD-D-25349597": {
+  "name": "Phase One Oral Surgery & Implants",
+  "area": "Electronic City",
+  "address": "No. 25A, Doddathoguru Road",
+  "pincode": "560100",
+  "city": "Bengaluru"
+ },
+ "FMD-D-26776944": {
+  "name": "Crown & Root Dental Care",
+  "area": "Basavanagudi",
+  "address": "No. 27/8, DVG Road",
+  "pincode": "560004",
+  "city": "Bengaluru"
+ },
+ "FMD-D-26837096": {
+  "name": "Lakeview Dental Bellandur",
+  "area": "Bellandur",
+  "address": "No. 230, Green Glen Layout",
+  "pincode": "560103",
+  "city": "Bengaluru"
+ },
+ "FMD-D-29879180": {
+  "name": "Oral Diagnostics & Radiology Centre",
+  "area": "Marathahalli",
+  "address": "No. 94, Kundalahalli Gate Road",
+  "pincode": "560037",
+  "city": "Bengaluru"
+ },
+ "FMD-D-31063054": {
+  "name": "Sahakar Root Canal Clinic",
+  "area": "Sahakar Nagar",
+  "address": "No. 23B, A Block, 2nd Main",
+  "pincode": "560092",
+  "city": "Bengaluru"
+ },
+ "FMD-D-31235925": {
+  "name": "Richmond Implant & Smile Centre",
+  "area": "Richmond Town",
+  "address": "No. 108/3, Richmond Road",
+  "pincode": "560025",
+  "city": "Bengaluru"
+ },
+ "FMD-D-31615767": {
+  "name": "Healthy Gums Clinic",
+  "area": "RT Nagar",
+  "address": "No. 69A, Main Road, RT Nagar",
+  "pincode": "560032",
+  "city": "Bengaluru"
+ },
+ "FMD-D-32930411": {
+  "name": "E-City Dental & Implants",
+  "area": "Electronic City",
+  "address": "No. 427, Velankani Drive, Phase 1",
+  "pincode": "560100",
+  "city": "Bengaluru"
+ },
+ "FMD-D-33246733": {
+  "name": "Kamath & Son Dental",
+  "area": "Rajajinagar",
+  "address": "No. 89C, West of Chord Road, 3rd Stage",
+  "pincode": "560010",
+  "city": "Bengaluru"
+ },
+ "FMD-D-35455581": {
+  "name": "Apex Root Canal Centre",
+  "area": "CV Raman Nagar",
+  "address": "No. 31C, Kaggadasapura Main Road",
+  "pincode": "560093",
+  "city": "Bengaluru"
+ },
+ "FMD-D-35493322": {
+  "name": "Rao Family Dental Clinic",
+  "area": "Jayanagar",
+  "address": "No. 56A, 11th Main, 4th Block",
+  "pincode": "560011",
+  "city": "Bengaluru"
+ },
+ "FMD-D-36150942": {
+  "name": "Silver Smiles Dental",
+  "area": "CV Raman Nagar",
+  "address": "No. 604, DRDO Township Road",
+  "pincode": "560093",
+  "city": "Bengaluru"
+ },
+ "FMD-D-36502321": {
+  "name": "Mouth & Jaw Diagnostic Clinic",
+  "area": "Jayanagar",
+  "address": "No. 101/7, 36th Cross, 5th Block",
+  "pincode": "560011",
+  "city": "Bengaluru"
+ },
+ "FMD-D-37314511": {
+  "name": "Gumleaf Periodontal Clinic",
+  "area": "Basavanagudi",
+  "address": "No. 128/6, Bull Temple Road",
+  "pincode": "560004",
+  "city": "Bengaluru"
+ },
+ "FMD-D-37872934": {
+  "name": "Happy Tooth Kids Clinic",
+  "area": "Yelahanka",
+  "address": "No. 202/3, 4th Main, New Town",
+  "pincode": "560064",
+  "city": "Bengaluru"
+ },
+ "FMD-D-38117565": {
+  "name": "First Block Dental",
+  "area": "Koramangala",
+  "address": "No. 64B, 17th Main, 3rd Block",
+  "pincode": "560034",
+  "city": "Bengaluru"
+ },
+ "FMD-D-38183706": {
+  "name": "Anitha Dental & Oral Pathology Clinic",
+  "area": "Rajajinagar",
+  "address": "No. 888, 10th Main, 2nd Block",
+  "pincode": "560010",
+  "city": "Bengaluru"
+ },
+ "FMD-D-39139402": {
+  "name": "Canal Craft Endodontics",
+  "area": "Marathahalli",
+  "address": "No. 39B, Munnekollal Main Road",
+  "pincode": "560037",
+  "city": "Bengaluru"
+ },
+ "FMD-D-39184980": {
+  "name": "Rose Gum Care Centre",
+  "area": "Vijayanagar",
+  "address": "No. 250, MC Layout, 1st Main",
+  "pincode": "560040",
+  "city": "Bengaluru"
+ },
+ "FMD-D-39843157": {
+  "name": "Kamath Dental Corner",
+  "area": "Basavanagudi",
+  "address": "No. 57/6, Gandhi Bazaar Main Road",
+  "pincode": "560004",
+  "city": "Bengaluru"
+ },
+ "FMD-D-40092734": {
+  "name": "Al Shifa Dental Surgery",
+  "area": "Frazer Town",
+  "address": "No. 35C, Coles Road",
+  "pincode": "560005",
+  "city": "Bengaluru"
+ },
+ "FMD-D-43667430": {
+  "name": "BraceUp Orthodontic Studio",
+  "area": "Jayanagar",
+  "address": "No. 267, 9th Main, 3rd Block",
+  "pincode": "560011",
+  "city": "Bengaluru"
+ },
+ "FMD-D-45931031": {
+  "name": "Nandi Dental Care",
+  "area": "Rajarajeshwari Nagar",
+  "address": "No. 504, BEML Layout, 5th Stage",
+  "pincode": "560098",
+  "city": "Bengaluru"
+ },
+ "FMD-D-46075670": {
+  "name": "Metro Dental Yeshwanthpur",
+  "area": "Yeshwanthpur",
+  "address": "No. 659, BK Nagar Main Road",
+  "pincode": "560022",
+  "city": "Bengaluru"
+ },
+ "FMD-D-47490098": {
+  "name": "Restore Dental Kalyan Nagar",
+  "area": "Kalyan Nagar",
+  "address": "No. 632, 2nd Main, HRBR 1st Block",
+  "pincode": "560043",
+  "city": "Bengaluru"
+ },
+ "FMD-D-48547643": {
+  "name": "Sri Lakshmi Dental Clinic",
+  "area": "Yeshwanthpur",
+  "address": "No. 54B, Tumkur Road",
+  "pincode": "560022",
+  "city": "Bengaluru"
+ },
+ "FMD-D-49474424": {
+  "name": "Play Corner Family Dental",
+  "area": "Whitefield",
+  "address": "No. 279/6, Hope Farm Junction",
+  "pincode": "560066",
+  "city": "Bengaluru"
+ },
+ "FMD-D-49741296": {
+  "name": "Little Pearls Dental",
+  "area": "JP Nagar",
+  "address": "No. 824, 9th Cross, 3rd Phase",
+  "pincode": "560078",
+  "city": "Bengaluru"
+ },
+ "FMD-D-49986894": {
+  "name": "Jawline Oral Surgery Centre",
+  "area": "Malleshwaram",
+  "address": "No. 91C, 8th Cross",
+  "pincode": "560003",
+  "city": "Bengaluru"
+ },
+ "FMD-D-50403056": {
+  "name": "Sparkle Bay Cosmetic Dentistry",
+  "area": "Indiranagar",
+  "address": "No. 49, Double Road, HAL 2nd Stage",
+  "pincode": "560038",
+  "city": "Bengaluru"
+ },
+ "FMD-D-50414726": {
+  "name": "Wiggly Tooth Paediatric Dentistry",
+  "area": "Bellandur",
+  "address": "No. 651, Bellandur Main Road",
+  "pincode": "560103",
+  "city": "Bengaluru"
+ },
+ "FMD-D-50584304": {
+  "name": "Sector Two Maxillofacial Clinic",
+  "area": "HSR Layout",
+  "address": "No. 37C, 19th Main, Sector 4",
+  "pincode": "560102",
+  "city": "Bengaluru"
+ },
+ "FMD-D-50861473": {
+  "name": "Naik Dental Care",
+  "area": "Vijayanagar",
+  "address": "No. 334, Service Road, Hampi Nagar",
+  "pincode": "560040",
+  "city": "Bengaluru"
+ },
+ "FMD-D-51748750": {
+  "name": "Night Owl Dental",
+  "area": "BTM Layout",
+  "address": "No. 38/5, 7th Cross, 2nd Stage",
+  "pincode": "560076",
+  "city": "Bengaluru"
+ },
+ "FMD-D-51787104": {
+  "name": "Orchid Dental Whitefield",
+  "area": "Whitefield",
+  "address": "No. 299/2, Varthur Road, Siddapura",
+  "pincode": "560066",
+  "city": "Bengaluru"
+ },
+ "FMD-D-52287269": {
+  "name": "Crescent Dental Care",
+  "area": "Frazer Town",
+  "address": "No. 54C, Mosque Road",
+  "pincode": "560005",
+  "city": "Bengaluru"
+ },
+ "FMD-D-53535257": {
+  "name": "Fresh Gum Periodontal Care",
+  "area": "Old Airport Road",
+  "address": "No. 377, HAL Old Airport Road, Murugeshpalya",
+  "pincode": "560017",
+  "city": "Bengaluru"
+ },
+ "FMD-D-53671412": {
+  "name": "Patil Dental Care",
+  "area": "Electronic City",
+  "address": "No. 99A, Hosur Road, Phase 1",
+  "pincode": "560100",
+  "city": "Bengaluru"
+ },
+ "FMD-D-53974021": {
+  "name": "Lakeside Family Dental",
+  "area": "Ulsoor",
+  "address": "No. 49B, Ulsoor Road",
+  "pincode": "560008",
+  "city": "Bengaluru"
+ },
+ "FMD-D-55929995": {
+  "name": "Pearl Tree Dental",
+  "area": "Kammanahalli",
+  "address": "No. 552, Kammanahalli Main Road",
+  "pincode": "560084",
+  "city": "Bengaluru"
+ },
+ "FMD-D-57849402": {
+  "name": "Fine Bite Prosthodontics",
+  "area": "Whitefield",
+  "address": "No. 225/4, Borewell Road",
+  "pincode": "560066",
+  "city": "Bengaluru"
+ },
+ "FMD-D-58579154": {
+  "name": "Pavithra Dental Clinic",
+  "area": "Basavanagudi",
+  "address": "No. 58B, Ramakrishna Ashram Road",
+  "pincode": "560004",
+  "city": "Bengaluru"
+ },
+ "FMD-D-61319997": {
+  "name": "Firm Gums Clinic",
+  "area": "Ulsoor",
+  "address": "No. 44C, Kensington Road",
+  "pincode": "560008",
+  "city": "Bengaluru"
+ },
+ "FMD-D-64529535": {
+  "name": "Even Smile Orthodontics",
+  "area": "Basaveshwaranagar",
+  "address": "No. 228, Shankar Mutt Road",
+  "pincode": "560079",
+  "city": "Bengaluru"
+ },
+ "FMD-D-64608071": {
+  "name": "Pai Dental Prosthetics",
+  "area": "Hebbal",
+  "address": "No. 304, Bellary Road",
+  "pincode": "560024",
+  "city": "Bengaluru"
+ },
+ "FMD-D-65429948": {
+  "name": "TechPark Dental Point",
+  "area": "Electronic City",
+  "address": "No. 85/8, Neeladri Road, Phase 1",
+  "pincode": "560100",
+  "city": "Bengaluru"
+ },
+ "FMD-D-65727627": {
+  "name": "Glow Smile Studio",
+  "area": "Koramangala",
+  "address": "No. 253/4, 80 Feet Road, 4th Block",
+  "pincode": "560034",
+  "city": "Bengaluru"
+ },
+ "FMD-D-66778861": {
+  "name": "Ahmed Dental Surgery",
+  "area": "RT Nagar",
+  "address": "No. 400, 2nd Block, Dinnur Main Road",
+  "pincode": "560032",
+  "city": "Bengaluru"
+ },
+ "FMD-D-69373097": {
+  "name": "Airport Road Dental Centre",
+  "area": "Old Airport Road",
+  "address": "No. 175/3, Wind Tunnel Road, Murugeshpalya",
+  "pincode": "560017",
+  "city": "Bengaluru"
+ },
+ "FMD-D-69411641": {
+  "name": "Arekere Smiles",
+  "area": "Bannerghatta Road",
+  "address": "No. 279, Hulimavu Main Road",
+  "pincode": "560076",
+  "city": "Bengaluru"
+ },
+ "FMD-D-71337632": {
+  "name": "Kulkarni Dental Care",
+  "area": "CV Raman Nagar",
+  "address": "No. 15, Nagavarapalya Main Road",
+  "pincode": "560093",
+  "city": "Bengaluru"
+ },
+ "FMD-D-72877735": {
+  "name": "Shilpa Dental Clinic",
+  "area": "Yelahanka",
+  "address": "No. 97C, 16th B Cross, New Town",
+  "pincode": "560064",
+  "city": "Bengaluru"
+ },
+ "FMD-D-73100407": {
+  "name": "Lumiere Smile Studio",
+  "area": "MG Road",
+  "address": "No. 67B, Church Street",
+  "pincode": "560001",
+  "city": "Bengaluru"
+ },
+ "FMD-D-73364726": {
+  "name": "Hegde Dental Studio",
+  "area": "HSR Layout",
+  "address": "No. 53A, 24th Main, Sector 1",
+  "pincode": "560102",
+  "city": "Bengaluru"
+ },
+ "FMD-D-73525308": {
+  "name": "Hill Bloom Dental",
+  "area": "Domlur",
+  "address": "No. 154, Domlur Layout, 1st Main",
+  "pincode": "560071",
+  "city": "Bengaluru"
+ },
+ "FMD-D-73607788": {
+  "name": "Bubblegum Children's Dental",
+  "area": "Jayanagar",
+  "address": "No. 80B, 30th Cross, 4th Block",
+  "pincode": "560011",
+  "city": "Bengaluru"
+ },
+ "FMD-D-75038480": {
+  "name": "Pebble Dental Clinic",
+  "area": "Basaveshwaranagar",
+  "address": "No. 60B, 8th Main, 3rd Stage",
+  "pincode": "560079",
+  "city": "Bengaluru"
+ },
+ "FMD-D-76434854": {
+  "name": "ClearPath Orthodontics",
+  "area": "Bannerghatta Road",
+  "address": "No. 89/1, Arekere Main Road",
+  "pincode": "560076",
+  "city": "Bengaluru"
+ },
+ "FMD-D-79635325": {
+  "name": "Greenleaf Gum & Implant Clinic",
+  "area": "Whitefield",
+  "address": "No. 323/9, Whitefield Main Road",
+  "pincode": "560066",
+  "city": "Bengaluru"
+ },
+ "FMD-D-79894601": {
+  "name": "Sunflower Family Dentistry",
+  "area": "JP Nagar",
+  "address": "No. 73B, 15th Cross, 6th Phase",
+  "pincode": "560078",
+  "city": "Bengaluru"
+ },
+ "FMD-D-84078649": {
+  "name": "Molar Point Dental",
+  "area": "Rajajinagar",
+  "address": "No. 197/9, Dr Rajkumar Road, 4th Block",
+  "pincode": "560010",
+  "city": "Bengaluru"
+ },
+ "FMD-D-85979310": {
+  "name": "Das Dental Clinic",
+  "area": "Kanakapura Road",
+  "address": "No. 382/2, Doddakallasandra",
+  "pincode": "560062",
+  "city": "Bengaluru"
+ },
+ "FMD-D-89631146": {
+  "name": "Sri Venkateswara Dental Clinic",
+  "area": "KR Puram",
+  "address": "No. 448, Old Madras Road",
+  "pincode": "560036",
+  "city": "Bengaluru"
+ },
+ "FMD-D-89921393": {
+  "name": "Sri Manjunatha Dental Clinic",
+  "area": "Kanakapura Road",
+  "address": "No. 216/7, Konanakunte Cross",
+  "pincode": "560062",
+  "city": "Bengaluru"
+ },
+ "FMD-D-90264399": {
+  "name": "Willow Dental Sarjapur",
+  "area": "Sarjapur Road",
+  "address": "No. 88, Doddakannelli",
+  "pincode": "560035",
+  "city": "Bengaluru"
+ },
+ "FMD-D-92458204": {
+  "name": "Gentle Giraffe Kids Dental",
+  "area": "Banaswadi",
+  "address": "No. 1, OMBR Layout, 2nd Main",
+  "pincode": "560043",
+  "city": "Bengaluru"
+ },
+ "FMD-D-94796252": {
+  "name": "Raghunath Dental Clinic",
+  "area": "Malleshwaram",
+  "address": "No. 385/1, Margosa Road, 15th Cross",
+  "pincode": "560003",
+  "city": "Bengaluru"
+ },
+ "FMD-D-96236540": {
+  "name": "Shree Dental Clinic",
+  "area": "Banashankari",
+  "address": "No. 749, 50 Feet Road, 2nd Stage",
+  "pincode": "560070",
+  "city": "Bengaluru"
+ },
+ "FMD-D-96259520": {
+  "name": "Mandible Oral Surgery Centre",
+  "area": "Banashankari",
+  "address": "No. 573, 27th Cross, 2nd Stage",
+  "pincode": "560070",
+  "city": "Bengaluru"
+ },
+ "FMD-D-97597846": {
+  "name": "Straight Lines Orthodontics",
+  "area": "Sarjapur Road",
+  "address": "No. 299/8, Kaikondrahalli",
+  "pincode": "560035",
+  "city": "Bengaluru"
+ },
+ "FMD-D-98117221": {
+  "name": "Rootwise Endodontic Clinic",
+  "area": "HSR Layout",
+  "address": "No. 86/7, 27th Main, Sector 2",
+  "pincode": "560102",
+  "city": "Bengaluru"
+ },
+ "FMD-D-98301757": {
+  "name": "Domlur Dental Studio",
+  "area": "Domlur",
+  "address": "No. 252/7, Inner Ring Road, Domlur",
+  "pincode": "560071",
+  "city": "Bengaluru"
+ },
+ "FMD-D-98878152": {
+  "name": "Twin Roots Dental Specialities",
+  "area": "JP Nagar",
+  "address": "No. 610, 24th Main, 2nd Phase",
+  "pincode": "560078",
+  "city": "Bengaluru"
+ },
+ "FMD-D-99421173": {
+  "name": "Sadiq Dental Clinic",
+  "area": "Frazer Town",
+  "address": "No. 448, MM Road",
+  "pincode": "560005",
+  "city": "Bengaluru"
+ },
+ "FMD-D-99658147": {
+  "name": "Little Molars Family Dental",
+  "area": "Marathahalli",
+  "address": "No. 147/1, Outer Ring Road",
+  "pincode": "560037",
+  "city": "Bengaluru"
+ }
+}

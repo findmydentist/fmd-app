@@ -62,8 +62,9 @@ staff confirm identity by hand), `GEOCODER=nominatim`, only `+91` phone numbers.
 
 ## Decisions still open
 
-1. How the app authenticates (cookie jar vs token response): see 02-backend.md "Blockers".
-2. Clinic OS in the app for receptionists, or owners and dentists only?
+Decided 29 Nov 2026 (08-app-decisions.md): the app authenticates with a cookie jar in secure storage;
+receptionists get Clinic OS read-only; v1 is dark only.
+
 3. Students and companies: not in version 1 (no backend).
 4. Payments: no backend yet; check app store rules before choosing in-app vs web checkout.
 

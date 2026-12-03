@@ -3,16 +3,56 @@
 The prototype's "Full idea" mode (about 140 screens, 5 roles) is the long-term map. Build each part only when
 its backend exists. Ask the backend team for the order; this is a suggestion.
 
-| Phase | What | Backend today |
-|---|---|---|
-| 1 | Sign-in, account, Find a dentist, dentist verification and profile, Clinic OS basics | **Ready** (03-phase1-screens.md) |
-| 2 | Booking and appointments (patient), clinic locations and timings | Missing |
-| 3 | Clinic OS: today, calendar, patients, tasks | Missing |
-| 4 | Patient records and sharing (vault, access history) | Missing |
-| 5 | Notifications and push | Missing |
-| 6 | Explore (posts, clips, Moments), chat, FMD AI assistant | Missing |
-| 7 | Jobs and consultations, billing, reports, memberships and payments | Missing |
-| 8 | Dental students (FMD Scholar), dental companies | Missing |
+| Phase | What | Backend today | App status (29 Nov 2026) |
+|---|---|---|---|
+| 1 | Sign-in, account, Find a dentist, dentist verification and profile, Clinic OS basics | **Ready** (03-phase1-screens.md) | ✅ Built; works against the real local backend or demo data |
+| 2 | Booking and appointments (patient), clinic locations and timings | Missing | 🟡 Demo only (apis-phase2.md) |
+| 3 | Clinic OS: today, calendar, patients, tasks | Missing | 🟡 Demo only (apis-phase3.md) |
+| 4 | Patient records and sharing (vault, access history) | Missing | 🟡 Demo only (apis-phase4.md) |
+| 5 | Notifications and push | Missing | 🟡 In-app only, demo (apis-phase5.md); no push yet |
+| 6 | Explore (posts, clips, Moments), chat, FMD AI assistant | Missing | 🟡 Demo only, scripted AI (apis-phase6.md) |
+| 7 | Jobs and consultations, billing, reports, memberships and payments | Missing | 🟡 Demo only, no real payments (apis-phase7-8.md) |
+| 8 | Dental students (FMD Scholar), dental companies | Missing | 🟡 Demo only (apis-phase7-8.md) |
+
+✅ done · 🟡 screens work on demo data, waiting for the backend API · ⬜ not started
+
+**Keep this table up to date** whenever a phase changes.
+
+### Status in detail
+
+**Phase 1** — built. Left: backend changes before production (`../BLOCKERS.md`), iOS never built on a device,
+release signing key.
+
+**Phase 2** — book, reschedule, cancel; clinic location and weekly timings (owner edits; they drive the open
+times). Left: real API, more than one location per clinic, reminders (Phase 5).
+
+**Phase 3** — today's counts, calendar (confirm, check in, complete, no-show, cancel, book at the desk), patients
+(search, filters, add, record, notes), tasks. FMD bookings with clinic dentists appear in the clinic calendar.
+Left: real API; consent, access history and retention for patient data (DPDP Act); branches, treatment plans,
+dental chart and files (on the website, not in the app).
+
+**Phase 4** — private record library with thumbnails and a zoom viewer, upload, share with a dentist or clinic
+for 7 or 30 days, stop at any time, access history; clinics see what is shared with them. Left: real API, secure
+file storage and links, treatment journeys, warranty certificates, export.
+
+**Phase 5** — bell with unread count, inbox, per-category settings, events from bookings, records, verification,
+invites and sign-ins; never any health details. Left: real API, **push** (Firebase/APNs project and backend),
+SMS/email/WhatsApp choices, reminders before visits.
+
+**Phase 6** — Explore (feed, Moments, Discover, Clips, posting by verified dentists and clinic owners), chats with
+"Not medical advice", FMD AI with scripted replies behind the safety rules. Left: real API, a real model behind the
+same server-side rules, moderation (report/block), clinical review of the safety wording, the clinic's side of
+chats, other languages.
+
+**Phase 7** — FMD Jobs (browse, apply, post, applicants), plans and memberships with GST shown before paying
+(demo checkout, nothing charged, invoice number), Clinic OS billing (record a payment, collected today and this
+month) and reports (7 days of revenue, visits, no-shows; owners only). Left: real API, a payment gateway
+(Razorpay or similar) with webhooks and refunds, GST invoices checked by an accountant, consultations.
+
+**Phase 8** — FMD Scholar for students with the membership (notes, flashcards, quiz scored on the server, viva
+practice; questions from the website), dental company accounts (company page, products, quote requests from
+clinic owners under Suppliers, jobs). Left: real API, student ID and company checks by FMD Admin, Scholar's
+decks, research and AI help.
 
 ## Don't copy these from the full draft
 

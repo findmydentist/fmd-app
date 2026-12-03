@@ -1,0 +1,121 @@
+# App decisions and doc/backend gaps
+
+Written while building Phase 1 (29 Nov 2026). When the docs and the backend code disagreed, the code won.
+
+## Decisions (owner, 29 Nov 2026)
+
+| Question (01-context "still open") | Decision |
+|---|---|
+| Auth: cookie jar or token response | **Cookie jar.** `PersistCookieJar` stored in `flutter_secure_storage`; one shared refresh (`lib/core/api/api_client.dart`). A token response stays a backend option (BLOCKERS.md #2). |
+| Light theme in v1 | **Dark only.** All colours live in `lib/app/theme/tokens.dart`, so a light twin is one file. |
+| Receptionists in Clinic OS | **Yes, read-only,** exactly as the server allows: Home, Staff (read-only) and Settings (read-only). |
+| Welcome screen line "Book appointments and keep your records in one place" | **Dropped** (no booking yet). The patient Home line is shortened to "Find trusted dentists near you." for the same reason. |
+| App id | `io.findmydentist.fmd_app` (Android application id and iOS bundle id). |
+
+## Structure changes from 06-flutter-structure.md
+
+- **Models are hand-written** in `lib/core/models/`, one class per schema in `server/app/schemas/*`, reading only
+  the fields the app uses. They're small, have no code generation step, and the live tests parse real responses.
+  Generate them from `/openapi.json` if they grow.
+- **State:** `features/*/data/` holds both the repository and its Riverpod providers (no separate `state/`
+  folder: they're a few lines each).
+- **`features/home/`** was added for B1.
+- **Clinic OS routes** are `/clinic/home`, `/clinic/staff` and `/clinic/settings`, with the chosen workspace in
+  app state (`activeClinicProvider`). go_router doesn't allow a path parameter as a tab branch's first location.
+- Flutter 3.50 moved Material and Cupertino into `package:material_ui` and `package:cupertino_ui`.
+- No `app_links` package: Flutter's built-in deep linking hands `/invite/<token>` to go_router.
+
+## Where the docs and the backend differ
+
+| Docs say | Backend does | App does |
+|---|---|---|
+| 03 B2: 429 "Too many searches from your connection. Wait a minute and try again." | `providers.py _limit`: "Too many searches. Wait a minute and try again." | Shows the server's message. |
+| 04 / rules.js: identity requirement label "Identity (our team will confirm it by hand)" | That label only with `KYC_PROVIDER=manual` (production). The local default is `log`, which says "Identity and selfie check" and passes at once. | `tool/run_local_backend.sh` sets `manual`. The identity step also handles automatic providers. |
+| 02: refresh failure is "401 + cleared cookies" | The message is "Your session has ended. Log in again." | Log in shows that message after a session the server ended. |
+| 02: `login` is "phone or email" | `auth_service._find` normalises the phone itself; the web sends the field as typed. | Sends it as typed, like the web. |
+| 04: "Password needs …" | The server's own message is "Password must include …". | The client check runs first, so users see "Password needs …". |
+| 03 C5: the web says invitees use "this mobile number" | Invites go by email. | Says email. |
+| 01: a staging environment | No staging URL in the backend repo. | `env/staging.json` is a placeholder (BLOCKERS.md #8). |
+
+## Wording the docs don't give (app-only)
+
+These are the only strings not copied from the docs, the prototype or the backend team's apps:
+
+- Code screen with fewer than 6 digits: "Enter the 6-digit OTP."
+- Offline: "You're offline" / "Check your connection and try again."; other load failures: "Couldn't load this" + the API message.
+- Not a member of a clinic (404 on a clinic route): "You don't have access to this clinic" / "You may have been removed from it, or the link is for another account." → Back to FMD Main.
+- Location errors use the web's sentences, with "this site in your browser" changed to "FMD in your phone's settings".
+- Devices: the app's own sessions read "FMD app on Android 15 (Xiaomi 23076RN4BI)".
+- A verification case that hasn't been started (a patient who just added a registration): "Start your application" / "Four short steps, about 10 minutes." / Start verification.
+- Non-manual identity (never in production): "Test mode: the identity check passes at once.", "Start identity check", "I've finished: check again".
+
+## Quality notes
+
+- The blurry-photo warning uses the variance of the Laplacian on a 480 px grey copy, with a fixed threshold
+  (`blurThreshold` in `lib/features/verification/ui/upload_slot.dart`). Tune it on real certificate photos.
+- Profile photos are cropped to a centre square on the phone before upload (the web shows "a square crop").
+- iOS has never been built here (Linux); CI builds it unsigned on macOS.
+
+## Demo mode (owner, 29 Nov 2026)
+
+For now the app runs on demo data; the real APIs are synced later. `FMD_DATA=demo` (default) answers the
+endpoints in `apis.md` on the phone (`lib/core/api/demo/`, data in `data/`) through the same client the real
+API uses. `FMD_DATA=api` talks to the backend.
+
+Where the demo is simpler than the backend, so check these against the real one:
+
+- Search and suggestions are recorded backend answers; anything not recorded is a plain word match (no concern
+  vocabulary or typo fixing).
+- OTP is always 123456; no SMS or email is sent. Only the 30 s resend limit is applied.
+- Uploaded certificates are not kept (only their names), so "get document file" answers 404.
+- Location lookup returns one recorded address.
+- A submitted verification is moved to "in review" after 20 s and approved after 60 s, in place of FMD Admin.
+- FMD Admin and the Persona webhook are not served.
+
+## Website look and Phase 2 (owner, 29 Nov 2026)
+
+- **UI reference is now the website's phone view** (`fmd-website/web`): its Obsidian Royal values, light primary
+  buttons, logo + menu top bar and labelled bottom tab bar. This replaces the floating icon-only dock of
+  05-design.md. Screen layouts inside are still Phase 1's.
+- **Phase 2 (booking) started in demo mode** against proposed endpoints (`apis-phase2.md`). Hidden in `api` builds.
+- Not copied from the website: ratings and reviews, follow and posts, fees (07-roadmap.md "Don't copy"; the
+  backend has none of them), Explore and FMD AI tabs (Phase 6).
+
+## Bottom bar, profiles, Find and Phase 2 completed (owner, 29 Nov 2026)
+
+- **No top bar.** The bottom bar is the `phone_prototype` floating dock (icons only, five columns). This replaces
+  the website tab bar noted above.
+- **Find a dentist and the profile pages** follow the website's phone view: search card, area, Available today,
+  treatment circles, large cards, and a cover + avatar header. Still not copied: reviews, fees, follow, posts.
+- **Phase 2** (demo, `apis-phase2.md`): book, reschedule, cancel; clinic location and weekly timings (owner
+  edits in Clinic OS → Settings), shown on the dentist's profile and driving the open times.
+- Clinic names and areas of the demo dentists come from the backend's test directory (`data/locations.json`).
+
+## Phase 3: Clinic OS day (29 Nov 2026)
+
+- Demo only (`apis-phase3.md`): today's counts, calendar with check-in, patients with notes, tasks, laid out like
+  the website's clinic pages. FMD Manager (AI), money and billing, reports and branches are later phases.
+- Clinic OS dock (demo): Today, Calendar, Patients, Tasks, Settings. Staff is reached from Today.
+- A demo clinic now confirms its own dentists' FMD requests; other dentists' requests still auto-confirm.
+- Receptionists run the desk but don't see clinical notes or visit details. Confirm this with the owner.
+
+## Phase 4: records (29 Nov 2026)
+
+- Patients get a Records tab (demo); dentists reach it from Home (their dock is full).
+- Sharing is for 7 or 30 days only. The website also offers "until I stop"; left out, to keep shares limited in time.
+- Record images are the website's mock documents (`fmd-website/web/public/img/records`). All demo data.
+
+## Phase 6: Explore, chat, FMD AI (29 Nov 2026)
+
+- Demo tabs now match the website's phone view: Home, Find, Explore, FMD AI, Me (in the draft's dock). Visits,
+  Records, and a dentist's My profile and Verification are reached from Home. API builds keep the Phase 1 tabs.
+- FMD AI is scripted (owner's choice). Photos are the website's CC0 / public-domain pictures; reels are FMD's own.
+- Added `video_player` for the clips.
+
+## Phases 7 and 8 (29 Nov 2026)
+
+- Jobs and Membership are reached from Home; Billing, Reports, Jobs and Suppliers from Clinic OS Today. No new
+  dock tabs.
+- Demo account 05 is now a dental student (FMD Scholar); 10 is a dental company. Scholar questions are copied
+  from the website's sample topics.
+- Checkout is a demo: it activates the membership and writes an invoice number, and charges nothing.

@@ -1,0 +1,84 @@
+// Phase 6: Explore, chats and FMD AI. The backend has NO such API yet; these are the proposed endpoints
+// (docs/apis-phase6.md), answered only by the demo backend and shown in demo builds only.
+import 'package:dio/dio.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+
+import '../../../core/models/json.dart';
+import '../../../core/state.dart';
+
+typedef FeedQuery = ({String tab, String q});
+
+final feedProvider = FutureProvider.autoDispose.family<J, FeedQuery>((ref, f) {
+  ref.watch(sessionProvider.select((s) => s.value?.id));
+  return ref.read(apiProvider).get<J>('/explore/feed', query: {'tab': f.tab, 'q': f.q});
+});
+
+Future<List<J>> _list(Ref ref, String path) async => objs(await ref.read(apiProvider).get<List<dynamic>>(path));
+
+final momentsProvider = FutureProvider.autoDispose<List<J>>((ref) => _list(ref, '/explore/moments'));
+final topicsProvider = FutureProvider.autoDispose<List<J>>((ref) => _list(ref, '/explore/topics'));
+final clipsProvider = FutureProvider.autoDispose<List<J>>((ref) => _list(ref, '/explore/clips'));
+final commentsProvider = FutureProvider.autoDispose.family<List<J>, String>(
+  (ref, id) => _list(ref, '/explore/posts/$id/comments'),
+);
+final chatsProvider = FutureProvider.autoDispose<List<J>>((ref) {
+  ref.watch(sessionProvider.select((s) => s.value?.id));
+  return _list(ref, '/me/chats');
+});
+final chatProvider = FutureProvider.autoDispose.family<J, String>(
+  (ref, id) => ref.read(apiProvider).get<J>('/me/chats/$id'),
+);
+
+final exploreRepoProvider = Provider((ref) => ExploreRepository(ref));
+
+class ExploreRepository {
+  ExploreRepository(this._ref);
+  final Ref _ref;
+
+  Future<void> _post(String path, [Object? body]) => _ref.read(apiProvider).post<dynamic>(path, body);
+
+  Future<void> like(String post) => _post('/explore/posts/$post/like');
+  Future<void> keep(String post) => _post('/explore/posts/$post/keep');
+  Future<void> likeClip(String clip) => _post('/explore/clips/$clip/like');
+  Future<void> seen(String creator) => _post('/explore/moments/$creator/seen');
+
+  Future<void> follow(String creator) async {
+    await _post('/explore/creators/$creator/follow');
+    _ref.invalidate(feedProvider);
+  }
+
+  Future<void> comment(String post, String text) async {
+    await _post('/explore/posts/$post/comments', {'text': text});
+    _ref.invalidate(commentsProvider(post));
+  }
+
+  Future<void> publish({required String caption, required String path, required String filename}) async {
+    await _post(
+      '/explore/posts',
+      FormData.fromMap({'caption': caption, 'file': MultipartFile.fromFileSync(path, filename: filename)}),
+    );
+    _ref.invalidate(feedProvider);
+  }
+
+  Future<String> openChat(String creator) async =>
+      (await _ref.read(apiProvider).post<J>('/me/chats', {'creator_id': creator}))['id'] as String;
+
+  Future<void> send(String chat, String text) async {
+    await _post('/me/chats/$chat/messages', {'text': text});
+    _ref
+      ..invalidate(chatProvider(chat))
+      ..invalidate(chatsProvider);
+  }
+
+  Future<J> ask(String text, String? conversation) =>
+      _ref.read(apiProvider).post<J>('/assistant/messages', {'text': text, 'conversation_id': conversation});
+}
+
+/// A question handed to FMD AI from elsewhere ("Ask FMD AI" on a post).
+final aiDraftProvider = NotifierProvider<AiDraft, String?>(AiDraft.new);
+
+class AiDraft extends Notifier<String?> {
+  @override
+  String? build() => null;
+  void set(String? text) => state = text;
+}

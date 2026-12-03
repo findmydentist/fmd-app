@@ -1,0 +1,77 @@
+{
+ "owner": "demo-patient",
+ "records": [
+  {
+   "id": "rec-xray",
+   "title": "Full mouth X-ray (OPG)",
+   "type": "xray",
+   "days_ago": 24,
+   "asset": "xray",
+   "mime": "image/webp",
+   "clinic": "Smile Studio Dental",
+   "dentist": "Dr. Karthik Iyer",
+   "note": null,
+   "source": "clinic"
+  },
+  {
+   "id": "rec-plan",
+   "title": "Treatment plan: root canal and crown",
+   "type": "plan",
+   "days_ago": 20,
+   "asset": "treatment-plan",
+   "mime": "image/webp",
+   "clinic": "Smile Studio Dental",
+   "dentist": "Dr. Karthik Iyer",
+   "note": "Version 2, replaces version 1.",
+   "source": "clinic"
+  },
+  {
+   "id": "rec-report",
+   "title": "Consultation report",
+   "type": "report",
+   "days_ago": 24,
+   "asset": "consultation",
+   "mime": "image/webp",
+   "clinic": "Smile Studio Dental",
+   "dentist": "Dr. Karthik Iyer",
+   "note": null,
+   "source": "clinic"
+  },
+  {
+   "id": "rec-rx",
+   "title": "Prescription",
+   "type": "prescription",
+   "days_ago": 24,
+   "asset": "prescription",
+   "mime": "image/webp",
+   "clinic": "Smile Studio Dental",
+   "dentist": "Dr. Karthik Iyer",
+   "note": "Take only as your dentist directed.",
+   "source": "clinic"
+  },
+  {
+   "id": "rec-photos",
+   "title": "Intra-oral photos",
+   "type": "photo",
+   "days_ago": 20,
+   "asset": "intraoral",
+   "mime": "image/webp",
+   "clinic": "Smile Studio Dental",
+   "dentist": "Dr. Ananya Rao",
+   "note": null,
+   "source": "clinic"
+  },
+  {
+   "id": "rec-history",
+   "title": "Dental history summary",
+   "type": "report",
+   "days_ago": 200,
+   "asset": "history",
+   "mime": "image/webp",
+   "clinic": "Smile Studio Dental",
+   "dentist": "Dr. Ananya Rao",
+   "note": null,
+   "source": "clinic"
+  }
+ ]
+}
